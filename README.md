@@ -81,9 +81,9 @@ Demo exhibits: `starry-night` (artwork, 3 pictures), `rex` (fossil, in care, one
 
 ## Still open
 
-1. **This app's own name and id are not confirmed by Glenn.** They are my choice: name "Visitor page", app id
-   `exhibit-view`, folder `smartlinks-app-exhibit-view` (in `src/lib/display.ts` and
-   `public/app.manifest.json`). What it reads from Core Exhibits is settled (told by the Exhibits session,
+1. **Names and ids: settled, nothing to do.** This app's name "Visitor page" and app id `exhibit-view` were
+   confirmed on 2026-12-02 (they sit in `src/lib/display.ts` and `public/app.manifest.json`). What it reads
+   from Core Exhibits is settled too (told by the Exhibits session,
    2026-12-02: Glenn confirmed the name and ids, and the contract in prove `server/docs/design/exhibits.md`
    stands as written): app config id `exhibits`, facet `exhibit-kind`, values under `product.data.exhibit`.
    Those sit in `src/lib/exhibit.ts`.
