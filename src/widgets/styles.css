@@ -1,0 +1,8 @@
+/*
+ * Styles for the home-page panels (the widgets bundle), shipped as dist/widgets.css and declared in the
+ * manifest (widgets.files.css). See ../embedded.css for how it is kept from touching the host's page.
+ */
+@import "../embedded.css";
+
+@source "../components/exhibit";
+@source ".";

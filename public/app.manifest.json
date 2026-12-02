@@ -2,8 +2,8 @@
   "$schema": "https://smartlinks.app/schemas/app-manifest-v1.json",
   "meta": {
     "name": "Visitor page",
-    "description": "The page a visitor sees for one exhibit: its picture and gallery, name, short description and the details its kind has. Display settings per kind of exhibit, and per exhibit.",
-    "version": "0.1.1",
+    "description": "What a visitor sees of a collection's exhibits: one exhibit's page (its picture and gallery, name, short description and the details its kind has), Explore (every exhibit by kind, by place or by searching) and panels for a home page. Display settings per kind of exhibit, and per exhibit.",
+    "version": "0.3.0",
     "platformRevision": "R5",
     "moduleFormat": "dual",
     "sharedDependencies": "v7",
@@ -13,7 +13,8 @@
     "appId": "smartlinks-app-exhibit-view",
     "globals": {
       "registry": "__SMARTLINKS__",
-      "containers": "SmartLinksContainers__exhibitView"
+      "widgets": "SmartLinksWidgets__smartlinksAppExhibitView",
+      "containers": "SmartLinksContainers__smartlinksAppExhibitView"
     }
   },
   "admin": "app.admin.json",
@@ -23,10 +24,27 @@
       "title": "One exhibit",
       "route": "/",
       "params": {
-        "required": [
-          "collectionId",
-          "productId"
-        ]
+        "required": ["collectionId", "productId"]
+      }
+    },
+    {
+      "id": "explore",
+      "title": "Explore",
+      "route": "/explore",
+      "params": {
+        "required": ["collectionId"],
+        "optional": ["kind", "place", "link"]
+      }
+    }
+  ],
+  "linkable": [
+    {
+      "id": "explore",
+      "title": "Explore",
+      "path": "/explore",
+      "answers": ["browse", "place"],
+      "accepts": {
+        "optional": ["kind", "place", "link"]
       }
     }
   ],
@@ -54,6 +72,54 @@
       "description": "How exhibits of one kind are shown: which details sit at the top, the layout and the gallery."
     }
   ],
+  "widgets": {
+    "files": {
+      "js": {
+        "umd": "widgets.umd.js",
+        "esm": "widgets.esm.js"
+      },
+      "css": "widgets.css"
+    },
+    "components": [
+      {
+        "name": "ExploreByKind",
+        "description": "Explore by kind: a strip of the kinds of exhibit that have something in them. Tapping one opens Explore narrowed to it. Shown only where the host can open Explore.",
+        "sizes": ["compact", "standard", "large"],
+        "props": {
+          "required": ["collectionId", "appId"],
+          "optional": ["links", "size", "lang", "className"]
+        }
+      },
+      {
+        "name": "ExhibitsOnShow",
+        "description": "On show: a few exhibits that are on show, as a row to swipe through. Tapping one opens it; the row ends in \"See all\" where the host can open Explore.",
+        "sizes": ["compact", "standard", "large"],
+        "props": {
+          "required": ["collectionId", "appId"],
+          "optional": ["links", "onNavigate", "size", "lang", "className", "kind", "count"]
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "title": "Only one kind",
+              "description": "Show exhibits of this kind only. Left empty, any kind.",
+              "order": 1
+            },
+            "count": {
+              "type": "number",
+              "title": "How many",
+              "description": "How many exhibits to show, from 1 to 12. Left empty, it follows the panel's size.",
+              "minimum": 1,
+              "maximum": 12,
+              "order": 2
+            }
+          }
+        }
+      }
+    ]
+  },
   "containers": {
     "files": {
       "js": {
@@ -65,20 +131,12 @@
     "components": [
       {
         "name": "PublicContainer",
-        "description": "The visitor's page for one exhibit, drawn from the product and its kind's details.",
+        "description": "The visitor's screens: one exhibit's page when there is a product, and Explore (path /explore, or a collection on its own).",
         "audience": "public",
         "scope": "product",
         "props": {
-          "required": [
-            "collectionId",
-            "appId",
-            "productId"
-          ],
-          "optional": [
-            "proofId",
-            "lang",
-            "className"
-          ]
+          "required": ["collectionId", "appId"],
+          "optional": ["productId", "proofId", "lang", "className", "links", "onNavigate", "initialPath", "kind", "place", "link"]
         }
       }
     ]

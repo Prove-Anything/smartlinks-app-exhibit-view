@@ -1,0 +1,54 @@
+/*
+ * The stylesheet base for the pieces a host mounts INSIDE ITS OWN PAGE: the embedded screens
+ * (containers.css) and the home-page panels (widgets.css). The host's page already has a reset and its
+ * own styles, so this:
+ *   - has no reset (Tailwind's theme + utilities only, no preflight);
+ *   - is scoped by the build: every rule is prefixed with .exhibit-view, the wrapper each piece renders,
+ *     so it styles that piece and nothing of the host's (vite.config.container.ts, vite.config.widget.ts);
+ *   - takes its colours and fonts from the host's theme tokens (tokens.css maps them), with the app's
+ *     own palette as the fallback.
+ * Each sheet that imports this names the files whose classes it carries (its @source lines).
+ */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@proveanything/smartlinks/theme.css";
+@import "./tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* What index.css's base layer gives the page, applied to the wrapper instead of <body>. The background
+   is left to the host: this is a piece of its page.
+   In a layer so that, unscoped (the dev server), the utilities still win; the build unwraps layers and
+   scopes every rule, and there the utilities win by being one class more specific. */
+@layer base {
+  .exhibit-view {
+    color: var(--color-foreground);
+    font-family: var(--sl-font-body, inherit);
+    line-height: 1.5;
+  }
+  .exhibit-view h1,
+  .exhibit-view h2 {
+    font-family: var(--sl-font-heading, var(--sl-font-body, inherit));
+  }
+  .exhibit-view *,
+  .exhibit-view *::before,
+  .exhibit-view *::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--color-border);
+  }
+  .exhibit-view img {
+    max-width: 100%;
+  }
+  .exhibit-view button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+  }
+  .exhibit-view input {
+    font: inherit;
+  }
+}

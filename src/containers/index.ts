@@ -7,9 +7,9 @@ import { registerBundle } from '../lib/smartlinks-registry';
 import { PublicContainer as _PublicContainer } from './PublicContainer';
 
 export const CONTAINER_MANIFEST: ContainerManifest = {
-  version: '0.1.0',
+  version: '0.3.0',
   reactVersion: '19.x',
-  containers: [{ name: 'PublicContainer', description: "The visitor's page for one exhibit" }],
+  containers: [{ name: 'PublicContainer', description: "The visitor's screens: one exhibit's page, and Explore" }],
 };
 
 // The file names here are the ones before the build adds content hashes (scripts/hash-bundles.mjs).

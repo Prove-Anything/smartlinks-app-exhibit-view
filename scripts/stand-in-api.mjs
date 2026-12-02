@@ -11,9 +11,12 @@
 //   - saving a config replaces it whole.
 // Everything is kept in memory: restart it to get the sample collection back.
 //
-// The sample collection ("demo-museum") has an artwork, a fossil that is off show, an exhibit of a kind
-// the business made itself, an exhibit with no kind, an exhibit away on loan and a gift-shop product
-// that is not an exhibit. Its pictures are drawn here as SVG, so nothing is fetched from anywhere.
+// The sample collection ("demo-museum") has artworks, fossils (one off show), exhibits of a kind the
+// business made itself, an exhibit with no kind, an exhibit away on loan, a kind with nothing in it,
+// two viewpoints that list points of interest (and a walk that lists three stops) and
+// a gift-shop product that is not an exhibit. It also has places: two floors, three rooms (one empty)
+// and a store room the public is not shown. Its pictures are drawn here as SVG, so nothing is fetched
+// from anywhere.
 //
 // Zero dependencies: Node built-ins only.
 // =============================================================================
@@ -48,6 +51,7 @@ const PICTURES = {
   'vase-1': ['vase-1', 800, 1100],
   'mug-1': ['mug-1', 1000, 1000], 'mug-2': ['mug-2', 1000, 1000],
 };
+const sizeOf = (name) => PICTURES[name] ?? [name, 1000, 1000];
 const img = (name) => ({ id: `asset-${name}`, url: `http://127.0.0.1:${PORT}/pictures/${name}.svg`, thumbnail: `http://127.0.0.1:${PORT}/pictures/${name}.svg` });
 
 // --- The sample collection ---------------------------------------------------------------------------
@@ -85,6 +89,23 @@ const exhibitsConfig = {
         f('insuredFor', 'Insured for', 'text', { private: true }),
       ],
     },
+    instrument: { icon: 'music', fields: [f('maker', 'Maker'), f('dateMade', 'Date made')] },
+    // Core Exhibits' two ready-made kinds for "one stop, several things it points at".
+    viewpoint: {
+      icon: 'binoculars',
+      listHeading: 'What you can see',
+      fields: [
+        f('facing', 'Facing', 'choice', { options: ['North', 'East', 'South', 'West', 'All round'] }),
+        f('level', 'Floor or height'),
+      ],
+    },
+    'point-of-interest': {
+      icon: 'map-pin',
+      fields: [
+        f('whatItIs', 'What it is'), f('built', 'Built or dates from'), f('height', 'Height'), f('distance', 'How far away'),
+        f('latitude', 'Latitude', 'number'), f('longitude', 'Longitude', 'number'),
+      ],
+    },
   },
 };
 
@@ -94,6 +115,10 @@ const kindFacet = {
     { key: 'artwork', name: 'Artwork', icon: 'palette' },
     { key: 'specimen', name: 'Fossil or specimen', icon: 'bone' },
     { key: 'ship-model', name: 'Ship model', icon: 'shapes' },
+    // A kind with nothing in it yet.
+    { key: 'instrument', name: 'Instrument', icon: 'music' },
+    { key: 'viewpoint', name: 'Viewpoint', icon: 'binoculars' },
+    { key: 'point-of-interest', name: 'Point of interest', icon: 'map-pin' },
   ],
 };
 
@@ -168,6 +193,145 @@ const products = new Map([
     facets: { 'exhibit-kind': ['artwork'] },
     data: { oneOfAKind: true, exhibit: { status: 'on_loan', statusKind: 'on_loan', details: { artist: 'Unknown maker', dateMade: '1920s', medium: 'Blown glass' } } },
   }),
+  product('keeper', 'Portrait of a lighthouse keeper', {
+    schemaType: 'exhibit',
+    description: 'The keeper sat for this in his own lamp room, over one winter.',
+    heroImage: img('keeper-1'),
+    facets: { 'exhibit-kind': ['artwork'] },
+    data: { oneOfAKind: true, exhibit: { ref: 'A.1950.2', statusKind: 'on_show', details: { artist: 'Tomas Reyes', dateMade: '1902', medium: 'Oil on board' } } },
+  }),
+  product('storm', 'Storm study', {
+    schemaType: 'exhibit',
+    description: 'A quick sketch in chalk, made on the sea wall during the gale of 1911.',
+    heroImage: img('storm-1'),
+    facets: { 'exhibit-kind': ['artwork'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { artist: 'Ines Okafor', dateMade: '1911', medium: 'Chalk on paper' } } },
+  }),
+  product('ammonite', 'Giant ammonite', {
+    schemaType: 'exhibit',
+    description: 'Nearly a metre across, found by a schoolgirl on the beach below the cliffs.',
+    heroImage: img('ammonite-1'),
+    facets: { 'exhibit-kind': ['specimen'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { species: 'Titanites giganteus', commonName: 'Giant ammonite', period: 'Late Jurassic' } } },
+  }),
+  product('skull', 'Ichthyosaur skull', {
+    schemaType: 'exhibit',
+    description: 'The eye socket is as wide as a dinner plate.',
+    heroImage: img('skull-1'),
+    facets: { 'exhibit-kind': ['specimen'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { species: 'Temnodontosaurus platyodon', period: 'Early Jurassic' } } },
+  }),
+  // No picture at all.
+  product('tug', 'Model of the tug Brigit', {
+    schemaType: 'exhibit',
+    description: 'Built by the tug’s own engineer in his retirement.',
+    facets: { 'exhibit-kind': ['ship-model'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { ship: 'Brigit (1934)', scale: '1:24' } } },
+  }),
+  // An exhibit that lists others: a viewpoint and what you can see from it. Its list holds, in order,
+  // points of interest with an icon, with a picture, with both and with neither, one that is not on show
+  // and one that no longer exists (both must be left out).
+  product('view-east', 'East view', {
+    schemaType: 'exhibit',
+    description: 'From the lamp room you look straight down the estuary. On a clear day you can see the hills beyond the far shore.',
+    heroImage: img('view-east-1'),
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: {
+        statusKind: 'on_show', icon: 'fa-light fa-binoculars',
+        details: { facing: 'East', level: 'The lamp room, 41 metres up' },
+        includes: ['spire', 'harbour-bridge', 'river', 'dome', 'old-fort', 'no-longer-here', 'wharf', 'hill'],
+      },
+    },
+  }),
+  // The same landmark is seen from two viewpoints.
+  product('view-west', 'West view', {
+    schemaType: 'exhibit',
+    description: 'Inland, over the rooftops of the old town.',
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { facing: 'West' }, includes: ['spire', 'hill'] } },
+  }),
+  // Its list can't be read (the stand-in fails any query that asks for "always-fails").
+  product('view-north', 'North view', {
+    schemaType: 'exhibit',
+    description: 'Out to sea.',
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { facing: 'North' }, includes: ['always-fails', 'spire'] } },
+  }),
+  // Everything it lists is away or gone: no list is shown at all.
+  product('view-south', 'South view', {
+    schemaType: 'exhibit',
+    description: 'Closed in by the new sea wall.',
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { facing: 'South' }, includes: ['old-fort', 'no-longer-here'] } },
+  }),
+  // A list on an exhibit whose kind has no heading for one (it has no kind at all): a plain heading is used.
+  product('walk', 'The harbour walk', {
+    schemaType: 'exhibit',
+    description: 'Three stops, about forty minutes on foot.',
+    facets: {},
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', includes: ['view-east', 'clipper', 'ammonite'] } },
+  }),
+  product('spire', 'The Spire', {
+    schemaType: 'exhibit',
+    description: 'The tallest building on the far shore: seventy-two floors of glass, finished in 2012.',
+    heroImage: img('spire-1'),
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: {
+        statusKind: 'on_show', icon: 'fa-light fa-building',
+        details: { whatItIs: 'A skyscraper', built: '2012', height: '310 metres', distance: '2 miles east', latitude: 51.5045, longitude: -0.0865 },
+      },
+    },
+  }),
+  product('harbour-bridge', 'Harbour Bridge', {
+    schemaType: 'exhibit',
+    description: 'It opens about eight hundred times a year. Watch for the lights turning red.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: { statusKind: 'on_show', icon: 'fa-light fa-bridge', details: { whatItIs: 'A lifting bridge', built: '1894', latitude: 51.5055, longitude: -0.0754 } },
+    },
+  }),
+  // An icon and no position: no camera view for it.
+  product('river', 'The River Wend', {
+    schemaType: 'exhibit',
+    description: 'Tidal for another eleven miles upstream.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', icon: 'fa-light fa-water', details: { whatItIs: 'A river' } } },
+  }),
+  // A picture and no icon.
+  product('dome', 'The Old Exchange', {
+    schemaType: 'exhibit',
+    description: 'The green copper dome was the highest point in the town for two hundred years.',
+    heroImage: img('dome-1'),
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { whatItIs: 'A trading hall', built: '1720–24', latitude: 51.5134, longitude: -0.0886 } } },
+  }),
+  product('old-fort', 'The sea fort', {
+    schemaType: 'exhibit',
+    description: 'Hidden by scaffolding until the spring.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'in_care', icon: 'fa-light fa-chess-rook', details: { whatItIs: 'A fort' } } },
+  }),
+  product('wharf', 'Whitlow’s Wharf', {
+    schemaType: 'exhibit',
+    description: 'Where the clipper Aurora was built, and where every plank of the museum’s model came from. The long brick sheds are the old sail lofts; the crane at the end still works.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: { statusKind: 'on_show', icon: 'fa-light fa-anchor', details: { whatItIs: 'A shipyard', built: '1840s', distance: 'Half a mile', latitude: 51.5031, longitude: -0.0712 } },
+    },
+  }),
+  // Neither a picture nor an icon: its kind's icon is used.
+  product('hill', 'Beacon Hill', {
+    schemaType: 'exhibit',
+    description: 'A fire was lit here to warn of ships.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { whatItIs: 'A hill', height: '214 metres' } } },
+  }),
   // Not an exhibit: something the gift shop sells.
   product('mug', 'Museum mug', {
     schemaType: 'ownable-product',
@@ -177,6 +341,27 @@ const products = new Map([
     data: { price: '£12' },
   }),
 ].map((p) => [p.id, p]));
+
+// Places: containers of type "place". An exhibit's single item sits in one.
+const place = (id, name, rest = {}) => ({ id, collectionId: COLLECTION, containerType: 'place', name, status: 'active', metadata: {}, ...rest });
+const places = [
+  place('floor-0', 'Ground floor'),
+  place('floor-1', 'Upper floor'),
+  place('room-sea', 'Sea Gallery', { parentContainerId: 'floor-0', description: 'Paintings and models of the harbour and its ships.' }),
+  place('room-fossil', 'Fossil Hall', { parentContainerId: 'floor-0' }),
+  place('room-corridor', 'Long Corridor', { parentContainerId: 'floor-1' }), // nothing in it
+  place('store-2', 'Store room 2', { metadata: { publicListing: false } }), // not shown to the public
+  { ...place('pallet-9', 'Pallet 9'), containerType: 'pallet' }, // not a place
+];
+const inPlace = {
+  'room-sea': ['starry-night', 'keeper', 'storm', 'clipper', 'tug', 'mug'],
+  'room-fossil': ['ammonite', 'skull', 'crate'],
+  'room-corridor': [],
+  'store-2': ['rex'],
+};
+const placeItems = (id) => (inPlace[id] ?? []).map((productId, i) => ({
+  id: `ci-${id}-${i}`, containerId: id, collectionId: COLLECTION, itemType: 'proof', itemId: `item-${productId}`, productId, proofId: `item-${productId}`, addedAt: '2026-11-01T10:00:00Z',
+}));
 
 /** Saved app configs: "<appId>" for the collection, "<appId>/<productId>" for one product. */
 const configs = new Map([['exhibits', exhibitsConfig]]);
@@ -201,6 +386,19 @@ const readBody = (req) => new Promise((resolve) => {
 });
 const publicProduct = ({ admin, ...rest }) => rest; // eslint-disable-line no-unused-vars
 
+/** The products a query matches: by type, by words in the name or description, by ids, by a facet's value. */
+function matching(query = {}) {
+  const types = Array.isArray(query?.schemaType) ? query.schemaType.map((t) => String(t).toLowerCase()) : null;
+  const search = String(query?.search ?? '').trim().toLowerCase();
+  const ids = Array.isArray(query?.productIds) ? query.productIds : null;
+  const facetEquals = query?.facetEquals && typeof query.facetEquals === 'object' ? Object.entries(query.facetEquals) : [];
+  return [...products.values()].filter((p) =>
+    (!types || types.includes(String(p.schemaType).toLowerCase())) &&
+    (!ids || ids.includes(p.id)) &&
+    (!search || `${p.name} ${p.description ?? ''}`.toLowerCase().includes(search)) &&
+    facetEquals.every(([key, want]) => [].concat(want).some((w) => [].concat(p.facets?.[key] ?? []).includes(w))));
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const path = decodeURIComponent(url.pathname);
@@ -208,7 +406,7 @@ createServer(async (req, res) => {
   console.log(`${req.method} ${path}${url.search}`);
 
   const pic = path.match(/^\/pictures\/([\w-]+)\.svg$/);
-  if (pic && PICTURES[pic[1]]) return send(res, 200, picture(...PICTURES[pic[1]]), 'image/svg+xml');
+  if (pic) return send(res, 200, picture(...sizeOf(pic[1])), 'image/svg+xml');
 
   const m = path.match(/^\/api\/v1\/(public|admin)\/collection\/([^/]+)(\/.*)?$/);
   if (!m) return notFound(res, 'Route');
@@ -220,11 +418,15 @@ createServer(async (req, res) => {
   let r = rest.match(/^\/products\/query$/);
   if (r && req.method === 'POST') {
     const body = await readBody(req);
-    const types = body?.query?.schemaType;
-    const items = [...products.values()]
-      .filter((p) => !Array.isArray(types) || types.includes(p.schemaType))
-      .map((p) => (admin ? p : publicProduct(p)));
-    return send(res, 200, { items, page: { limit: 200, offset: 0, returned: items.length, hasMore: false } });
+    // A list that can't be read, for checking what the page says then (the exhibit "view-north" lists it).
+    if (Array.isArray(body?.query?.productIds) && body.query.productIds.includes('always-fails')) {
+      return send(res, 500, { code: 500, message: 'stand-in: this list always fails' });
+    }
+    const all = matching(body?.query);
+    const limit = Math.max(1, Math.min(200, Number(body?.page?.limit) || 50));
+    const offset = Math.max(0, Number(body?.page?.offset) || 0);
+    const items = all.slice(offset, offset + limit).map((p) => (admin ? p : publicProduct(p)));
+    return send(res, 200, { items, page: { limit, offset, returned: items.length, total: all.length, hasMore: offset + limit < all.length } });
   }
   r = rest.match(/^\/products\/([^/]+)$/);
   if (r && req.method === 'GET') {
@@ -241,11 +443,47 @@ createServer(async (req, res) => {
     const { values, ...facet } = kindFacet;
     return send(res, 200, url.searchParams.get('includeValues') === 'true' ? { ...facet, values } : facet);
   }
+  r = rest.match(/^\/facets\/([^/]+)\/values$/);
+  if (r && req.method === 'GET') {
+    if (r[1] !== kindFacet.key) return notFound(res, 'Facet');
+    const { values, ...facet } = kindFacet;
+    return send(res, 200, { facet, items: values });
+  }
+  // How many products have each value, among the products a query matches.
+  r = rest.match(/^\/facets\/query$/);
+  if (r && req.method === 'POST') {
+    const body = await readBody(req);
+    const matched = matching(body?.query);
+    const counts = new Map();
+    for (const p of matched) for (const v of [].concat(p.facets?.[kindFacet.key] ?? [])) counts.set(v, (counts.get(v) ?? 0) + 1);
+    const { values, ...facet } = kindFacet;
+    const buckets = values.filter((v) => counts.has(v.key)).map((v) => ({ facetKey: facet.key, valueKey: v.key, name: v.name, count: counts.get(v.key) }));
+    return send(res, 200, { items: [{ facet, values }], buckets, meta: { matchedProducts: matched.length } });
+  }
   r = rest.match(/^\/facets\/([^/]+)\/values\/([^/]+)$/);
   if (r && req.method === 'GET') {
     const item = r[1] === kindFacet.key ? kindFacet.values.find((v) => v.key === r[2]) : undefined;
     const { values, ...facet } = kindFacet; // eslint-disable-line no-unused-vars
     return item ? send(res, 200, { facet, item }) : notFound(res, 'Facet value');
+  }
+
+  // Places
+  r = rest.match(/^\/containers$/);
+  if (r && req.method === 'GET') {
+    const type = url.searchParams.get('containerType');
+    const list = places.filter((c) => (!type || c.containerType === type) && (admin || c.metadata?.publicListing !== false));
+    return send(res, 200, { containers: list });
+  }
+  r = rest.match(/^\/containers\/([^/]+)$/);
+  if (r && req.method === 'GET') {
+    const c = places.find((x) => x.id === r[1]);
+    return c ? send(res, 200, c) : notFound(res, 'Container');
+  }
+  r = rest.match(/^\/containers\/([^/]+)\/items$/);
+  if (r && req.method === 'GET') {
+    // "room-broken" always fails, to see what Explore says when a place can't be read.
+    if (r[1] === 'room-broken') return send(res, 500, { errorText: 'Stand-in: this one always fails' });
+    return places.some((x) => x.id === r[1]) ? send(res, 200, { items: placeItems(r[1]) }) : notFound(res, 'Container');
   }
 
   // App config: the collection's, or one product's
