@@ -24,6 +24,11 @@ export type TranslationKey =
   | 'exhibit.findWhere'
   | 'exhibit.moreOfKind'
   | 'exhibit.exploreAll'
+  | 'exhibit.cameraView'
+  | 'exhibit.listed'
+  | 'exhibit.listFailed'
+  | 'exhibit.backTo'
+  | 'exhibit.back'
   // An exhibit as a card
   | 'card.notOnShow'
   // Explore

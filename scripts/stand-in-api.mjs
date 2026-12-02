@@ -12,7 +12,8 @@
 // Everything is kept in memory: restart it to get the sample collection back.
 //
 // The sample collection ("demo-museum") has artworks, fossils (one off show), exhibits of a kind the
-// business made itself, an exhibit with no kind, an exhibit away on loan, a kind with nothing in it and
+// business made itself, an exhibit with no kind, an exhibit away on loan, a kind with nothing in it,
+// two viewpoints that list points of interest (and a walk that lists three stops) and
 // a gift-shop product that is not an exhibit. It also has places: two floors, three rooms (one empty)
 // and a store room the public is not shown. Its pictures are drawn here as SVG, so nothing is fetched
 // from anywhere.
@@ -89,6 +90,22 @@ const exhibitsConfig = {
       ],
     },
     instrument: { icon: 'music', fields: [f('maker', 'Maker'), f('dateMade', 'Date made')] },
+    // Core Exhibits' two ready-made kinds for "one stop, several things it points at".
+    viewpoint: {
+      icon: 'binoculars',
+      listHeading: 'What you can see',
+      fields: [
+        f('facing', 'Facing', 'choice', { options: ['North', 'East', 'South', 'West', 'All round'] }),
+        f('level', 'Floor or height'),
+      ],
+    },
+    'point-of-interest': {
+      icon: 'map-pin',
+      fields: [
+        f('whatItIs', 'What it is'), f('built', 'Built or dates from'), f('height', 'Height'), f('distance', 'How far away'),
+        f('latitude', 'Latitude', 'number'), f('longitude', 'Longitude', 'number'),
+      ],
+    },
   },
 };
 
@@ -100,6 +117,8 @@ const kindFacet = {
     { key: 'ship-model', name: 'Ship model', icon: 'shapes' },
     // A kind with nothing in it yet.
     { key: 'instrument', name: 'Instrument', icon: 'music' },
+    { key: 'viewpoint', name: 'Viewpoint', icon: 'binoculars' },
+    { key: 'point-of-interest', name: 'Point of interest', icon: 'map-pin' },
   ],
 };
 
@@ -209,6 +228,110 @@ const products = new Map([
     facets: { 'exhibit-kind': ['ship-model'] },
     data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { ship: 'Brigit (1934)', scale: '1:24' } } },
   }),
+  // An exhibit that lists others: a viewpoint and what you can see from it. Its list holds, in order,
+  // points of interest with an icon, with a picture, with both and with neither, one that is not on show
+  // and one that no longer exists (both must be left out).
+  product('view-east', 'East view', {
+    schemaType: 'exhibit',
+    description: 'From the lamp room you look straight down the estuary. On a clear day you can see the hills beyond the far shore.',
+    heroImage: img('view-east-1'),
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: {
+        statusKind: 'on_show', icon: 'fa-light fa-binoculars',
+        details: { facing: 'East', level: 'The lamp room, 41 metres up' },
+        includes: ['spire', 'harbour-bridge', 'river', 'dome', 'old-fort', 'no-longer-here', 'wharf', 'hill'],
+      },
+    },
+  }),
+  // The same landmark is seen from two viewpoints.
+  product('view-west', 'West view', {
+    schemaType: 'exhibit',
+    description: 'Inland, over the rooftops of the old town.',
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { facing: 'West' }, includes: ['spire', 'hill'] } },
+  }),
+  // Its list can't be read (the stand-in fails any query that asks for "always-fails").
+  product('view-north', 'North view', {
+    schemaType: 'exhibit',
+    description: 'Out to sea.',
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { facing: 'North' }, includes: ['always-fails', 'spire'] } },
+  }),
+  // Everything it lists is away or gone: no list is shown at all.
+  product('view-south', 'South view', {
+    schemaType: 'exhibit',
+    description: 'Closed in by the new sea wall.',
+    facets: { 'exhibit-kind': ['viewpoint'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { facing: 'South' }, includes: ['old-fort', 'no-longer-here'] } },
+  }),
+  // A list on an exhibit whose kind has no heading for one (it has no kind at all): a plain heading is used.
+  product('walk', 'The harbour walk', {
+    schemaType: 'exhibit',
+    description: 'Three stops, about forty minutes on foot.',
+    facets: {},
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', includes: ['view-east', 'clipper', 'ammonite'] } },
+  }),
+  product('spire', 'The Spire', {
+    schemaType: 'exhibit',
+    description: 'The tallest building on the far shore: seventy-two floors of glass, finished in 2012.',
+    heroImage: img('spire-1'),
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: {
+        statusKind: 'on_show', icon: 'fa-light fa-building',
+        details: { whatItIs: 'A skyscraper', built: '2012', height: '310 metres', distance: '2 miles east', latitude: 51.5045, longitude: -0.0865 },
+      },
+    },
+  }),
+  product('harbour-bridge', 'Harbour Bridge', {
+    schemaType: 'exhibit',
+    description: 'It opens about eight hundred times a year. Watch for the lights turning red.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: { statusKind: 'on_show', icon: 'fa-light fa-bridge', details: { whatItIs: 'A lifting bridge', built: '1894', latitude: 51.5055, longitude: -0.0754 } },
+    },
+  }),
+  // An icon and no position: no camera view for it.
+  product('river', 'The River Wend', {
+    schemaType: 'exhibit',
+    description: 'Tidal for another eleven miles upstream.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', icon: 'fa-light fa-water', details: { whatItIs: 'A river' } } },
+  }),
+  // A picture and no icon.
+  product('dome', 'The Old Exchange', {
+    schemaType: 'exhibit',
+    description: 'The green copper dome was the highest point in the town for two hundred years.',
+    heroImage: img('dome-1'),
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { whatItIs: 'A trading hall', built: '1720–24', latitude: 51.5134, longitude: -0.0886 } } },
+  }),
+  product('old-fort', 'The sea fort', {
+    schemaType: 'exhibit',
+    description: 'Hidden by scaffolding until the spring.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'in_care', icon: 'fa-light fa-chess-rook', details: { whatItIs: 'A fort' } } },
+  }),
+  product('wharf', 'Whitlow’s Wharf', {
+    schemaType: 'exhibit',
+    description: 'Where the clipper Aurora was built, and where every plank of the museum’s model came from. The long brick sheds are the old sail lofts; the crane at the end still works.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: {
+      oneOfAKind: true,
+      exhibit: { statusKind: 'on_show', icon: 'fa-light fa-anchor', details: { whatItIs: 'A shipyard', built: '1840s', distance: 'Half a mile', latitude: 51.5031, longitude: -0.0712 } },
+    },
+  }),
+  // Neither a picture nor an icon: its kind's icon is used.
+  product('hill', 'Beacon Hill', {
+    schemaType: 'exhibit',
+    description: 'A fire was lit here to warn of ships.',
+    facets: { 'exhibit-kind': ['point-of-interest'] },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { whatItIs: 'A hill', height: '214 metres' } } },
+  }),
   // Not an exhibit: something the gift shop sells.
   product('mug', 'Museum mug', {
     schemaType: 'ownable-product',
@@ -295,6 +418,10 @@ createServer(async (req, res) => {
   let r = rest.match(/^\/products\/query$/);
   if (r && req.method === 'POST') {
     const body = await readBody(req);
+    // A list that can't be read, for checking what the page says then (the exhibit "view-north" lists it).
+    if (Array.isArray(body?.query?.productIds) && body.query.productIds.includes('always-fails')) {
+      return send(res, 500, { code: 500, message: 'stand-in: this list always fails' });
+    }
     const all = matching(body?.query);
     const limit = Math.max(1, Math.min(200, Number(body?.page?.limit) || 50));
     const offset = Math.max(0, Number(body?.page?.offset) || 0);

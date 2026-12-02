@@ -8,6 +8,11 @@
 //              (data id `exhibits`): kinds[<kind key>].fields. The VALUES are on the product:
 //              data.exhibit.details[field.key]
 //   status   = data.exhibit.status + statusKind. Only the kind matters here: "on_show" or not.
+//   a list   = data.exhibit.includes: other exhibits' product ids, in order (a viewpoint and what you can
+//              see from it, a showcase and its objects). Its heading is the kind's `listHeading` in Core
+//              Exhibits' config. Each listed exhibit is its own product and may be listed by several.
+//   icon     = data.exhibit.icon: a Font Awesome class, for a card with no picture.
+//   position = details.latitude + details.longitude, where a kind has them (a point of interest).
 //
 // This app only READS all of that. It never writes to the product, and no kind is named in its code:
 // whatever fields a kind has are what gets drawn.
@@ -37,6 +42,8 @@ export interface FieldDef {
 export interface KindSettings {
   icon?: string;
   fields?: FieldDef[];
+  /** A kind whose exhibits list others says what to call the list ("What you can see"). */
+  listHeading?: string;
 }
 
 /** Core Exhibits' app config, as far as this app reads it. */
@@ -74,7 +81,49 @@ export const isExhibit = (p: ExhibitProduct | undefined | null): boolean =>
 
 /** `product.data.exhibit`. */
 export const exhibitFields = (p: ExhibitProduct | undefined | null) =>
-  bag(bag(p?.data).exhibit) as { ref?: unknown; statusKind?: unknown; details?: unknown };
+  bag(bag(p?.data).exhibit) as { ref?: unknown; statusKind?: unknown; details?: unknown; includes?: unknown; icon?: unknown };
+
+/** The exhibits this one lists (product ids), in the saved order, each once and never itself. */
+export const includesOf = (p: ExhibitProduct | undefined | null): string[] => {
+  const ids = exhibitFields(p).includes;
+  if (!Array.isArray(ids)) return [];
+  const seen = new Set<string>(p?.id ? [p.id] : []);
+  return ids.filter((id): id is string => typeof id === 'string' && id.length > 0 && !seen.has(id) && !!seen.add(id));
+};
+
+/** The heading the kind gives its exhibits' lists, when it has one. */
+export const listHeadingOf = (config: ExhibitsConfig | undefined | null, kindKey: string | undefined): string | undefined => {
+  const heading = kindKey ? (bag(config?.kinds)[kindKey] as KindSettings | undefined)?.listHeading : undefined;
+  return typeof heading === 'string' && heading.trim() ? heading.trim() : undefined;
+};
+
+/** The icon the kind was given (an icon name), when it has one. */
+export const kindIconOf = (config: ExhibitsConfig | undefined | null, kindKey: string | undefined): string | undefined => {
+  const icon = kindKey ? (bag(config?.kinds)[kindKey] as KindSettings | undefined)?.icon : undefined;
+  return typeof icon === 'string' && icon ? icon : undefined;
+};
+
+/**
+ * The exhibit's own icon: Font Awesome classes ("fa-light fa-landmark"). Only Font Awesome's own class
+ * names are let through, so whatever was saved can't restyle the card.
+ */
+export const iconOf = (p: ExhibitProduct | undefined | null): string | undefined => {
+  const icon = exhibitFields(p).icon;
+  if (typeof icon !== 'string') return undefined;
+  const classes = icon.split(/\s+/).filter((c) => /^fa[a-z0-9-]*$/i.test(c));
+  return classes.some((c) => /^fa-[a-z0-9]/i.test(c)) ? classes.join(' ') : undefined;
+};
+
+/** Where it is in the world, when its details say (decimal degrees). A map or a camera view reads the same two. */
+export const positionOf = (p: ExhibitProduct | undefined | null): { latitude: number; longitude: number } | undefined => {
+  const details = bag(exhibitFields(p).details);
+  const number = (v: unknown): number => (typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : NaN);
+  const latitude = number(details.latitude);
+  const longitude = number(details.longitude);
+  return Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
+    ? { latitude, longitude }
+    : undefined;
+};
 
 /** The kind's key, and its name when the product read already carries it. Facets arrive as keys or as full values. */
 export const kindOf = (p: ExhibitProduct | undefined | null): { key: string; name?: string } | undefined => {

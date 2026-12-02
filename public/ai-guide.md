@@ -62,7 +62,23 @@ How a page's look is worked out, choice by choice, nearest first:
 2. its kind's entry under `kinds`,
 3. `defaults`,
 4. built in: picture first, other pictures shown, kind shown, own number hidden, the kind's first two public
-   details at the top.
+   details at the top, a position's two numbers (latitude, longitude) not shown, picture cards for a list.
+
+### An exhibit that lists others
+
+A viewpoint lists what you can see from it; a showcase lists its objects. The list itself
+(`product.data.exhibit.includes`) and its heading (the kind's `listHeading`) are set in Exhibits. This app
+draws it under the exhibit's own facts, and only decides **how**: the choice `listLayout`, saved like any
+other choice (usually on the kind, for example `"kinds": { "viewpoint": { "listLayout": "icons" } }`).
+
+| `listLayout` | On screen | What it is |
+| --- | --- | --- |
+| `cards` (built in) | Picture cards | its picture where it has one, otherwise its icon; its name and short description |
+| `icons` | Icon cards | a small icon, its name and a line of description; good for a long list |
+| `list` | A plain list | one to a row |
+
+A listed exhibit that isn't on show, or no longer exists, is left out; with none left there is no list.
+Tapping one opens that exhibit, and its page offers the way back ("Back to East view").
 
 `featured` holds at most 4 keys. A key that is no longer in the kind's list is ignored.
 
@@ -135,4 +151,7 @@ something of that kind is on show.
 | A detail is missing from the page | it has no value, it is marked private, or it is set to "Not shown" | check the value in Exhibits, then the kind's and the exhibit's settings |
 | A change to a kind did not reach one exhibit | that exhibit is set to "Its own way" | set it back to "The usual way", or change it on its own screen |
 | No details at all | the exhibit has no kind, or the product is not an exhibit | give it a kind in Exhibits |
+| An exhibit is missing from another's list | it isn't on show, or it was removed | change its status in Exhibits, or take it off the list there |
+| A card in a list shows its kind's icon, not its own | it has no icon of its own, or the page it is on doesn't load Font Awesome | give it an icon in Exhibits |
+| No "See it in the camera view" | the exhibit has no latitude and longitude, or the site has nothing that shows a camera view | not a fault; add its position in Exhibits |
 | "Not on show at the moment" | its status in Exhibits is not "on show" | change the status in Exhibits |

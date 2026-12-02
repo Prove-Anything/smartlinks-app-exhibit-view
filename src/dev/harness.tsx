@@ -29,11 +29,19 @@ import { DEFAULT_APP_ID } from '../lib/display';
 
 initializeAPI();
 
-type Mode = 'none' | 'browse' | 'map';
+type Mode = 'none' | 'browse' | 'map' | 'camera';
 type Screen =
   | { at: 'home' }
   | { at: 'app'; path: string; params: Record<string, string>; productId?: string }
-  | { at: 'map'; about: Record<string, string> };
+  | { at: 'map'; about: Record<string, string> }
+  | { at: 'camera'; about: Record<string, string> };
+
+const ANSWERED: Record<Mode, string[]> = {
+  none: [],
+  browse: ['item', 'browse', 'place'],
+  map: ['item', 'browse', 'place', 'where'],
+  camera: ['item', 'browse', 'place', 'where', 'camera'],
+};
 
 const query = new URLSearchParams(window.location.search);
 const COLLECTION = query.get('collectionId') || 'demo-museum';
@@ -60,7 +68,7 @@ const Harness = () => {
 
   const links = useMemo<VisitorLinks | undefined>(() => {
     if (mode === 'none') return undefined;
-    const answered = mode === 'map' ? ['item', 'browse', 'place', 'where'] : ['item', 'browse', 'place'];
+    const answered = ANSWERED[mode];
     return {
       canOpen: (name) => answered.includes(name),
       open: (name, about) => {
@@ -73,6 +81,7 @@ const Harness = () => {
         // Portal opens a product itself; browse and place go to this app's Explore deep link; where goes to the map.
         if (name === 'item') setScreen({ at: 'app', path: '/', params: {}, productId: params.product });
         else if (name === 'where') setScreen({ at: 'map', about: params });
+        else if (name === 'camera') setScreen({ at: 'camera', about: params });
         else setScreen({ at: 'app', path: '/explore', params: { ...params, link: name } });
         return true;
       },
@@ -99,6 +108,7 @@ const Harness = () => {
             ['none', 'an older host (none)'],
             ['browse', 'browsing only'],
             ['map', 'with a map'],
+            ['camera', 'with a map and a camera view'],
           ] as const
         ).map(([id, label]) => (
           <button key={id} type="button" className={button(mode === id)} onClick={() => setMode(id)} data-harness-mode={id}>
@@ -114,6 +124,9 @@ const Harness = () => {
         </button>
         <button type="button" className={button(false)} onClick={() => setScreen({ at: 'app', path: '/', params: {}, productId: 'rex' })} data-harness-go="off-show">
           One not on show
+        </button>
+        <button type="button" className={button(false)} onClick={() => setScreen({ at: 'app', path: '/', params: {}, productId: 'view-east' })} data-harness-go="viewpoint">
+          A viewpoint
         </button>
         <button type="button" className={button(false)} onClick={() => setScreen({ at: 'app', path: '/explore', params: {} })} data-harness-go="explore">
           Explore
@@ -158,6 +171,13 @@ const Harness = () => {
           <div className="mx-auto max-w-md px-4 py-10 text-center" data-harness="map">
             <h1 className="text-xl font-semibold">Pretend map</h1>
             <p className="mt-2 text-sm text-muted-foreground">Another piece answered “where”. It was asked about:</p>
+            <pre className="mt-3 rounded-md bg-muted p-3 text-left text-xs">{JSON.stringify(screen.about, null, 2)}</pre>
+          </div>
+        )}
+        {screen.at === 'camera' && (
+          <div className="mx-auto max-w-md px-4 py-10 text-center" data-harness="camera">
+            <h1 className="text-xl font-semibold">Pretend camera view</h1>
+            <p className="mt-2 text-sm text-muted-foreground">Another piece answered “camera”. It was asked about:</p>
             <pre className="mt-3 rounded-md bg-muted p-3 text-left text-xs">{JSON.stringify(screen.about, null, 2)}</pre>
           </div>
         )}

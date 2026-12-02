@@ -7,9 +7,10 @@ import { useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as SL from '@proveanything/smartlinks';
 import {
-  EXHIBITS_APP_ID, KIND_FACET, SCHEMA_TYPE, isExhibit, kindOf, picturesOf, publicFields,
+  EXHIBITS_APP_ID, KIND_FACET, SCHEMA_TYPE, includesOf, isExhibit, kindOf, listHeadingOf, picturesOf, publicFields, showStateOf,
   type ExhibitProduct, type ExhibitsConfig, type FieldDef,
 } from '@/lib/exhibit';
+import { listedItem, madeUpListed, type ListedItem } from '@/lib/listed';
 import type { CollectionDisplayConfig, ExhibitDisplayConfig } from '@/lib/display';
 import { isNotFound } from '@/hooks/useExhibitPage';
 
@@ -41,6 +42,8 @@ export interface Kind {
   icon?: string;
   /** The fields a visitor may see, in the kind's own order. Private fields never reach these screens. */
   fields: FieldDef[];
+  /** Set when exhibits of this kind list others: what the list is called ("What you can see"). */
+  listHeading?: string;
 }
 
 export interface Wording {
@@ -84,6 +87,7 @@ export const useKinds = (collectionId: string | undefined) => {
           name: v.name || v.key,
           icon: configQ.data?.kinds?.[v.key]?.icon ?? v.icon ?? undefined,
           fields: publicFields(configQ.data, v.key),
+          listHeading: listHeadingOf(configQ.data, v.key),
         }))
         .sort((a, b) => a.name.localeCompare(b.name)),
     [facetQ.data, configQ.data],
@@ -124,6 +128,19 @@ export const useExhibits = (collectionId: string | undefined) =>
 export const pickSample = (exhibits: ExhibitProduct[] | undefined, kindKey?: string): ExhibitProduct | undefined => {
   const pool = (exhibits ?? []).filter((e) => (kindKey ? kindOf(e)?.key === kindKey : true));
   return pool.find((e) => picturesOf(e).length > 1) ?? pool.find((e) => picturesOf(e).length > 0) ?? pool[0];
+};
+
+/**
+ * What the preview lists under an exhibit that lists others: the real ones where it has some that are on
+ * show, otherwise made-up ones, so the way the list is drawn can be seen either way.
+ */
+export const previewListed = (sample: ExhibitProduct | undefined, exhibits: ExhibitProduct[] | undefined, kinds: Kind[]): ListedItem[] => {
+  const byId = new Map((exhibits ?? []).map((e) => [e.id, e] as const));
+  const real = includesOf(sample)
+    .map((id) => byId.get(id))
+    .filter((e): e is ExhibitProduct => !!e && showStateOf(e) === 'on_show')
+    .map((e) => ({ ...listedItem(e), kindIcon: kinds.find((k) => k.key === kindOf(e)?.key)?.icon }));
+  return real.length > 0 ? real : madeUpListed();
 };
 
 /** A made-up exhibit of a kind that has none yet, so its settings can still be seen at work. */

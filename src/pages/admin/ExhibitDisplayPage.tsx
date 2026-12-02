@@ -6,10 +6,10 @@ import { toast } from 'sonner';
 import { AdminPageHeader } from '@proveanything/smartlinks-utils-ui';
 import { useAdminContext } from '@/hooks/useAdminContext';
 import { isNotFound } from '@/hooks/useExhibitPage';
-import { useAdminProduct, useCollectionDisplay, useExhibitDisplay, useKinds, useSaveExhibitDisplay } from '@/hooks/useDisplayAdmin';
+import { previewListed, useAdminProduct, useCollectionDisplay, useExhibitDisplay, useExhibits, useKinds, useSaveExhibitDisplay } from '@/hooks/useDisplayAdmin';
 import { cleanChoices, hasChoices, place, resolveDisplay, type DisplaySettings } from '@/lib/display';
-import { isExhibit, kindOf } from '@/lib/exhibit';
-import { ChoiceCards, DetailPlacer, GeneralControls, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { includesOf, isExhibit, kindOf } from '@/lib/exhibit';
+import { ChoiceCards, DetailPlacer, GeneralControls, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
 import { Preview } from '@/components/admin/Preview';
 
 interface State {
@@ -26,6 +26,8 @@ export const ExhibitDisplayPage = () => {
   const displayQ = useCollectionDisplay(collectionId, appId);
   const ownQ = useExhibitDisplay(collectionId, appId, productId);
   const save = useSaveExhibitDisplay(collectionId, appId, productId);
+  // Only to draw the exhibits it lists in the preview: the page doesn't wait for them.
+  const exhibitsQ = useExhibits(collectionId);
 
   const product = productQ.data;
   const exhibit = isExhibit(product);
@@ -87,6 +89,12 @@ export const ExhibitDisplayPage = () => {
       },
     );
 
+  // It lists others when its kind does, or when it has been given a list of its own.
+  const lists = exhibit && (!!kind?.listHeading || includesOf(product).length > 0);
+  const listed = lists ? { heading: kind?.listHeading ?? 'More to see', items: previewListed(product, exhibitsQ.data, kindsQ.kinds) } : undefined;
+  const steps = ['Its details', 'Layout and pictures', 'Its list'].filter((s) => (s === 'Its details' ? fields.length > 0 : s === 'Its list' ? lists : true));
+  const step = (name: string) => `${steps.indexOf(name) + 2}. ${name}`;
+
   const usualText = !exhibit
     ? 'Shown with the general settings.'
     : kind
@@ -136,19 +144,25 @@ export const ExhibitDisplayPage = () => {
           </Section>
 
           {state.own && fields.length > 0 && (
-            <Section title="2. Its details" hint="Choose where each detail goes. The ones at the top are shown large, under the name.">
+            <Section title={step('Its details')} hint="Choose where each detail goes. The ones at the top are shown large, under the name.">
               <DetailPlacer fields={fields} settings={effective} one={wording.one} onPlace={(key, to) => change(place(effective, fields, key, to))} />
             </Section>
           )}
 
           {state.own && (
-            <Section title={fields.length > 0 ? '3. Layout and pictures' : '2. Layout and pictures'}>
+            <Section title={step('Layout and pictures')}>
               <GeneralControls idPrefix="exhibit" settings={effective} onChange={change} kindNote={exhibit && !!kind} refNote={exhibit} />
+            </Section>
+          )}
+
+          {state.own && lists && (
+            <Section title={step('Its list')} hint="How the ones it lists are shown. Which ones it lists is set in Exhibits.">
+              <ListLayoutPicker value={effective.listLayout} onChange={(listLayout) => change({ listLayout })} />
             </Section>
           )}
         </div>
 
-        <Preview product={product} exhibit={exhibit} kindName={kind?.name} fields={fields} settings={effective} note="Changes show here before you save." />
+        <Preview product={product} exhibit={exhibit} kindName={kind?.name} fields={fields} settings={effective} listed={listed} note="Changes show here before you save." />
       </div>
     </div>
   );

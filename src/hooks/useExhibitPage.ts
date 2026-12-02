@@ -33,6 +33,8 @@ export interface ExhibitPage {
   kindName?: string;
   fields: FieldDef[];
   settings: DisplaySettings;
+  /** Core Exhibits' settings, when they could be read: each kind's icon and the heading for its lists. */
+  config?: ExhibitsConfig;
 }
 
 export function useExhibitPage(collectionId: string | undefined, productId: string | undefined, appId: string): ExhibitPage {
@@ -112,5 +114,6 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
     kindName: kind?.name ?? kindNameQ.data ?? undefined,
     fields,
     settings,
+    config: fieldsQ.data,
   };
 }

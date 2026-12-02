@@ -5,9 +5,9 @@ import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { AdminPageHeader } from '@proveanything/smartlinks-utils-ui';
 import { useAdminContext } from '@/hooks/useAdminContext';
-import { madeUpExhibit, pickSample, useCollectionDisplay, useExhibits, useKinds, useSaveCollectionDisplay } from '@/hooks/useDisplayAdmin';
+import { madeUpExhibit, pickSample, previewListed, useCollectionDisplay, useExhibits, useKinds, useSaveCollectionDisplay } from '@/hooks/useDisplayAdmin';
 import { cleanChoices, generalOf, hasGeneral, place, resolveDisplay, type DisplayChoices, type DisplaySettings } from '@/lib/display';
-import { BackLink, ChoiceCards, DetailPlacer, GeneralControls, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { BackLink, ChoiceCards, DetailPlacer, GeneralControls, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
 import { Preview } from '@/components/admin/Preview';
 import { KindIcon } from '@/components/exhibit/KindIcon';
 
@@ -64,7 +64,13 @@ export const KindPage = () => {
   const change = (patch: Partial<DisplaySettings>) => setDraft({ own: state.own, settings: { ...effective, ...patch } });
 
   const onSave = () => {
-    const choices: DisplayChoices = { featured: effective.featured, hidden: effective.hidden, ...(state.own ? generalOf(effective) : {}) };
+    const choices: DisplayChoices = {
+      featured: effective.featured,
+      hidden: effective.hidden,
+      // Only a kind whose exhibits list others has a list to lay out.
+      ...(kind.listHeading ? { listLayout: effective.listLayout } : {}),
+      ...(state.own ? generalOf(effective) : {}),
+    };
     save.mutate(
       (current) => ({ ...current, kinds: { ...(current.kinds ?? {}), [kind.key]: choices } }),
       {
@@ -119,6 +125,15 @@ export const KindPage = () => {
               </div>
             )}
           </Section>
+
+          {kind.listHeading && (
+            <Section
+              title="3. Its list"
+              hint={<>Each {wording.one} of this kind lists others, under “{kind.listHeading}”. Choose how that list is shown. Which ones it lists, and the heading, are set in Exhibits.</>}
+            >
+              <ListLayoutPicker value={effective.listLayout} onChange={(listLayout) => change({ listLayout })} />
+            </Section>
+          )}
         </div>
 
         <Preview
@@ -127,6 +142,7 @@ export const KindPage = () => {
           kindName={kind.name}
           fields={kind.fields}
           settings={effective}
+          listed={kind.listHeading ? { heading: kind.listHeading, items: previewListed(real, exhibitsQ.data, kindsQ.kinds) } : undefined}
           note={real ? <>Shown with “{real.name}”.</> : <>A made-up example: there is no {wording.one} of this kind yet.</>}
         />
       </div>

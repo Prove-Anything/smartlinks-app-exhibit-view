@@ -1,11 +1,15 @@
 // The visitor's page for one exhibit. Told which collection and product by the address (as a page) or by
 // the host (as an embedded component): the page itself is the same either way.
-import { Compass, ImageOff, MapPin, ScanLine, WifiOff } from 'lucide-react';
+import { useMemo } from 'react';
+import { ArrowLeft, Camera, Compass, ImageOff, MapPin, ScanLine, WifiOff } from 'lucide-react';
 import { useLanguage } from '@/i18n';
-import { useContextParams } from '@/hooks/useContextParams';
+import { useContextParams, useOpenExhibit } from '@/hooks/useContextParams';
 import { useExhibitPage } from '@/hooks/useExhibitPage';
-import { kindOf, showStateOf } from '@/lib/exhibit';
+import { useListed } from '@/hooks/useListed';
+import { includesOf, kindOf, listHeadingOf, positionOf, showStateOf } from '@/lib/exhibit';
 import { canOpen, open, useHost } from '@/lib/host';
+import { listedItem, type ListedItem } from '@/lib/listed';
+import { cameFrom, forgetCameFrom, rememberCameFrom } from '@/lib/trail';
 import { ExhibitView } from '@/components/exhibit/ExhibitView';
 import { ActionButton, Message } from '@/components/exhibit/Message';
 
@@ -25,8 +29,18 @@ export const ExhibitPage = () => {
   const { collectionId, productId, appId } = useContextParams();
   const { t, lang } = useLanguage();
   const { links } = useHost();
+  const openExhibit = useOpenExhibit();
 
   const page = useExhibitPage(collectionId, productId, appId);
+
+  // The exhibits this one lists (a viewpoint and what you can see from it). Read beside the page, not
+  // before it: the exhibit's own facts show at once, and its list fills in under them.
+  const includes = useMemo(() => (page.exhibit ? includesOf(page.product) : []), [page.exhibit, page.product]);
+  const listedQ = useListed(collectionId, includes);
+  const items = useMemo(() => (listedQ.data ?? []).map((e) => listedItem(e, page.config)), [listedQ.data, page.config]);
+
+  // Did the visitor get here from another exhibit's list? Then that is the way back.
+  const from = useMemo(() => cameFrom(collectionId, productId), [collectionId, productId]);
 
   if (!collectionId || !productId) {
     return <Message icon={<ScanLine className="h-10 w-10" aria-hidden />} title={t('state.none.title')} body={t('state.none.body')} />;
@@ -46,18 +60,28 @@ export const ExhibitPage = () => {
     );
   }
 
+  const product = page.product;
+
   // Where to go from here, asked of the host by name: it knows whether anything answers. With no map there
-  // is no "Find where it is"; with no host that links by name (an older one), there are no buttons at all.
-  const kindKey = page.exhibit ? kindOf(page.product)?.key : undefined;
-  const findable = canOpen(links, 'where') && showStateOf(page.product) === 'on_show';
+  // is no "Find where it is", with no camera view no "See it in the camera view"; with no host that links
+  // by name (an older one), there are no buttons at all.
+  const kindKey = page.exhibit ? kindOf(product)?.key : undefined;
+  const findable = canOpen(links, 'where') && showStateOf(product) === 'on_show';
+  const inCamera = page.exhibit && !!positionOf(product) && canOpen(links, 'camera');
   const browsable = canOpen(links, 'browse');
   const actions =
-    findable || browsable ? (
+    findable || inCamera || browsable ? (
       <div className="flex flex-wrap gap-2">
         {findable && (
           <ActionButton onClick={() => open(links, 'where', { product: productId })}>
             <MapPin className="h-4 w-4" aria-hidden />
             {t('exhibit.findWhere')}
+          </ActionButton>
+        )}
+        {inCamera && (
+          <ActionButton quiet={findable} onClick={() => open(links, 'camera', { product: productId })}>
+            <Camera className="h-4 w-4" aria-hidden />
+            {t('exhibit.cameraView')}
           </ActionButton>
         )}
         {browsable && (
@@ -69,7 +93,46 @@ export const ExhibitPage = () => {
       </div>
     ) : undefined;
 
+  const lead = from ? (
+    <button
+      type="button"
+      onClick={() => {
+        forgetCameFrom(collectionId, productId);
+        openExhibit(from.id);
+      }}
+      className="-ml-1 inline-flex min-h-9 items-center gap-1.5 rounded-md px-1 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
+      <span className="min-w-0 truncate">{from.name ? t('exhibit.backTo', { name: from.name }) : t('exhibit.back')}</span>
+    </button>
+  ) : undefined;
+
+  const listed =
+    includes.length > 0
+      ? {
+          heading: listHeadingOf(page.config, kindKey) ?? t('exhibit.listed'),
+          items,
+          pending: listedQ.isPending,
+          failed: listedQ.isError ? { text: t('exhibit.listFailed'), retryLabel: t('common.retry'), retry: () => void listedQ.refetch() } : undefined,
+          onOpen: (item: ListedItem) => {
+            rememberCameFrom(collectionId, item.id, { id: productId, name: product.name?.trim() || '' });
+            openExhibit(item.id);
+          },
+        }
+      : undefined;
+
   return (
-    <ExhibitView product={page.product} exhibit={page.exhibit} kindName={page.kindName} fields={page.fields} settings={page.settings} lang={lang} t={t} actions={actions} />
+    <ExhibitView
+      product={product}
+      exhibit={page.exhibit}
+      kindName={page.kindName}
+      fields={page.fields}
+      settings={page.settings}
+      lang={lang}
+      t={t}
+      actions={actions}
+      lead={lead}
+      listed={listed}
+    />
   );
 };

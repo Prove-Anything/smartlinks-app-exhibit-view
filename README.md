@@ -7,9 +7,9 @@ Exhibits themselves (name, pictures, kind, details, status) are managed in Core 
 (`C:\code\smartlinks-core-exhibits`). This app only shows them. Long stories, timelines and games are other
 apps and are not part of it.
 
-Version 0.2.0 (2026-12-02). Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
+Version 0.3.0 (2026-12-02). Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
 **In Forge since 2026-12-02** (imported by hand under the id `smartlinks-app-exhibit-view`; 0.1.1, the first
-version, was released to beta from there). **0.2.0 has not been released from Forge.**
+version, was released to beta from there). **0.2.0 and 0.3.0 have not been released from Forge.**
 
 ## What it does
 
@@ -30,6 +30,33 @@ version, was released to beta from there). **0.2.0 has not been released from Fo
 - Two buttons, shown only where the host can do what they ask (see "Named links"): **Find where it is**, and
   **See more like this** (back to Explore, narrowed to the exhibit's kind; "Explore everything" for an exhibit
   with no kind).
+
+**An exhibit that lists other exhibits** (added in 0.3.0: a viewpoint and what you can see from it, a
+showcase and its objects)
+
+- The list is `product.data.exhibit.includes` (product ids, in order). It is drawn under the exhibit's own
+  facts, in the saved order, under the kind's heading (`kinds[<kind key>].listHeading` in Core Exhibits'
+  settings, "What you can see"). With no heading saved it says "More to see".
+- Each one shows its picture or its icon, its name and its short description. Three ways to draw them, a
+  display setting of the kind (and of one exhibit): **picture cards** (the picture where it has one, otherwise
+  its icon; the default), **icon cards** (a small icon, the name and a line of description, two to a row on a
+  phone) and **a plain list**.
+- A listed exhibit that no longer exists, or isn't on show, is left out. If none is left, there is no list and
+  no heading. If the list can't be read, the page still shows, with "This list didn't load. Try again".
+- Tapping one opens it through `links.open('item', { product })`; with no `links` prop, through
+  `onNavigate({ productId })`; on the app's own page, its own exhibit page.
+- **The way back:** the page a visitor lands on says "Back to East view" at the top when they came from that
+  exhibit's list. It works through several steps (a walk, its viewpoint, what you see from it). The step is
+  kept in the tab's own storage for half an hour (two product ids and a name; nothing is sent anywhere),
+  because the host opens the listed exhibit and the app is mounted afresh for it.
+- **The icon** is `product.data.exhibit.icon`, a Font Awesome class. The host's page loads Font Awesome
+  (Portal does; this app's own pages load the same kit). Where it isn't loaded, the kind's icon is drawn
+  instead, so a card is never blank. Only Font Awesome's own class names are let through.
+- **See it in the camera view:** on an exhibit that has a position (`details.latitude` and
+  `details.longitude`), shown only when `links.canOpen('camera')`, calling `links.open('camera', { product })`.
+  Nothing answers `camera` yet, so it stays hidden until an augmented-reality piece does.
+- The two position numbers are left off the page until someone chooses otherwise (they are for a map or a
+  camera view to read). The kind's settings can put them back.
 
 **Explore** (added in 0.2.0: path `/explore`, or the app opened with a collection and no exhibit)
 
@@ -64,14 +91,16 @@ version, was released to beta from there). **0.2.0 has not been released from Fo
 - For the whole collection: picture first or words first, show the other pictures, show the kind above the
   name, show the business's own number.
 - Kind by kind: where each detail goes (at the top, in the list, not shown; up to 4 at the top), and
-  optionally its own layout.
+  optionally its own layout. A kind whose exhibits list others also has "Its list": picture cards, icon cards
+  or a plain list.
 - For one exhibit (opened with a `productId`, as Core Exhibits does under "Content and display"): the usual
   way for its kind, or its own way.
 - A live preview beside every screen, drawn by the same component as the visitor's page.
 
 Saved as this app's own config. Collection: `{ defaults, kinds: { [kindKey]: choices } }`. Exhibit:
 `{ display: choices }`. The nearest wins, choice by choice: exhibit, then kind, then defaults, then built in
-(picture first, first two public details at the top). See `public/ai-guide.md`.
+(picture first, first two public details at the top, picture cards for a list). The list's layout is the
+choice `listLayout`: `cards`, `icons` or `list`. See `public/ai-guide.md`.
 
 ## Named links (added in 0.2.0)
 
@@ -84,7 +113,12 @@ Portal lets the pieces of a site open each other by name, without knowing each o
 - **It asks for `where`, `browse` and `item`.** "Find where it is" calls
   `links.open('where', { product })` and is shown only when `links.canOpen('where')` and the exhibit is on
   show. A place in Explore has "Find it on the map" on the same rule, with `{ place }`. The way back to Explore
-  is `links.open('browse', { kind })`. A card in a panel opens its exhibit with `links.open('item', { product })`.
+  is `links.open('browse', { kind })`. A card in a panel, and a card in an exhibit's list, opens its exhibit
+  with `links.open('item', { product })`.
+- **It asks for `camera`** (0.3.0): "See it in the camera view" calls `links.open('camera', { product })`, on
+  an exhibit with a position, only when `links.canOpen('camera')`. `camera` is not one of the names Portal
+  lists, but an app may answer a name of its own: the button appears when one declares
+  `"answers": ["camera"]`.
 - **It never names another app's id or path.**
 - **With no `links` prop** (an older host) the exhibit page shows neither button, "Explore by kind" shows
   nothing, and "On show" opens an exhibit the ordinary way (`onNavigate({ productId })`) with no "See all".
@@ -129,15 +163,23 @@ npm run dev -- --port 5318
 - Settings: `http://127.0.0.1:5318/admin.html#/?collectionId=demo-museum` (add `&productId=<id>` for one
   exhibit)
 - The pretend Portal: `http://127.0.0.1:5318/harness.html`. Its bar switches the host being pretended (an
-  older one with no `links`, one that only browses, one with a map that answers `where`), opens the home page
-  with the panels, an exhibit or Explore, and lists everything the app asked of it. To start somewhere:
-  `?links=none|browse|map`, `&open=explore|exhibit|collection`, `&kind=`, `&place=`, `&link=`, `&productId=`.
+  older one with no `links`, one that only browses, one with a map that answers `where`, one that also has a
+  camera view answering `camera`), opens the home page with the panels, an exhibit, a viewpoint or Explore,
+  and lists everything the app asked of it. To start somewhere: `?links=none|browse|map|camera`,
+  `&open=explore|exhibit|collection`, `&kind=`, `&place=`, `&link=`, `&productId=`.
 
 Demo exhibits: `starry-night` (artwork, 3 pictures), `keeper`, `storm` (artworks), `ammonite`, `skull`
 (fossils), `rex` (fossil, in care, one empty detail), `clipper` (a business's own kind with every field type
 and a private value that must not show), `tug` (same kind, no picture), `crate` (no kind), `vase` (on loan),
 `mug` (not an exhibit), `broken` (always fails), anything else (not found). There is also a kind with nothing
 in it (`instrument`).
+
+Demo exhibits that list others: `view-east` (a viewpoint; lists six points of interest that show, one that
+isn't on show and one that no longer exists), `view-west` (lists `spire` too), `view-north` (its list always
+fails), `view-south` (everything it lists is away: no list), `walk` (no kind, so the plain heading; lists
+`view-east`, for a way back of two steps). Points of interest: `spire` (picture and icon, position),
+`harbour-bridge` (icon, position), `river` (icon, no position), `dome` (picture, no icon), `wharf` (icon, long
+description), `hill` (neither picture nor icon), `old-fort` (not on show).
 
 Demo places: `floor-0` Ground floor with `room-sea` Sea Gallery and `room-fossil` Fossil Hall; `floor-1`
 Upper floor with `room-corridor` Long Corridor (empty); `store-2` (not public, holds `rex`); `pallet-9` (not a
@@ -162,13 +204,24 @@ place); `room-broken` (its contents always fail).
     `onNavigate`; with `links`, each kind opens Explore narrowed to it, "See all" keeps the panel's kind, a
     card asks for `item`; the panel for an empty kind shows nothing; standard and compact sizes.
   - **A place's "Find it on the map":** shown only with the pretend map, which was asked about `{ place }`.
+  - **An exhibit's list (0.3.0), on a phone-sized screen:** the viewpoint's six cards in the saved order under
+    "What you can see", with the one not on show and the one that no longer exists left out; picture cards,
+    icon cards and the plain list, each chosen on the kind's settings screen, seen in its preview, saved, and
+    followed by the visitor's page; a card with a picture, with an icon, with both and with neither; the plain
+    heading for an exhibit whose kind has none; a list that fails ("This list didn't load. Try again") and
+    one with nothing left to show (no list); a tap asking the host for `item`, or `onNavigate` with no
+    `links`, or the app's own page; "Back to East view" on the page landed on, two steps deep and back
+    again, and no way back on a page opened directly.
+  - **"See it in the camera view":** hidden with no `links`, with a host that browses and with the map only;
+    shown with a pretend camera view answering `camera`, which was asked about `{ product }`; not shown for
+    a point of interest with no position, nor for the viewpoint.
 - From the first version: every demo exhibit on the exhibit page (phone width, wide, dark); the three
   settings screens, saving at each level and seeing the visitor's page follow; the 4-at-the-top limit; a save
   that fails (keeps the changes, offers "Try again") and then works.
 
 ## Still open
 
-1. **0.2.0 is not released.** It is on `main`; releasing it is done in Forge. To appear under "Content and
+1. **0.2.0 and 0.3.0 are not released.** They are on `main`; releasing it is done in Forge. To appear under "Content and
    display" in Core Exhibits the app must be installed with the product-level flag on; that is set when it is
    published, not in the manifest.
    **The app's id:** `exhibit-view` was the id agreed on 2026-12-02, but the Forge import gave it the
@@ -198,5 +251,14 @@ place); `room-broken` (its contents always fail).
    beyond the panel's own two.
 9. Settings screens are English only. Kind names, detail labels and place names are shown as they were saved
    (not translated).
-10. `npm run lint` reports 7 errors, all in files copied unchanged from the starter (`useDarkMode`,
+10. **An exhibit's icon needs Font Awesome on the page.** Portal loads it, and so do this app's own pages. The
+    fall-back to the kind's icon where it isn't loaded is written but was not seen at work (the kit loaded
+    every time here). The icons seen were the kit's light style, as Core Exhibits saves them.
+11. **The way back is remembered in the tab**, not passed by the host: `item` carries only the product. A
+    visitor who opens a listed exhibit from a list, and within half an hour scans that same exhibit's own
+    label in the same tab, is still offered the way back to the list.
+12. **`camera` is a new name.** It is not one of the four Portal lists (`item`, `browse`, `place`, `where`),
+    but Portal lets an app answer a name of its own, so the button appears as soon as an installed app
+    declares `"answers": ["camera"]`. Nothing was needed from Portal, and nothing was changed there.
+13. `npm run lint` reports 7 errors, all in files copied unchanged from the starter (`useDarkMode`,
     `useSmartLinksTheme`, `types/smartlinks`). The files written for this app are clean.
