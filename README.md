@@ -7,9 +7,9 @@ Exhibits themselves (name, pictures, kind, details, status) are managed in Core 
 (`C:\code\smartlinks-core-exhibits`). This app only shows them. Long stories, timelines and games are other
 apps and are not part of it.
 
-Version 0.3.0 (2026-12-02). Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
+Version 0.4.0 (2026-12-02). Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
 **In Forge since 2026-12-02** (imported by hand under the id `smartlinks-app-exhibit-view`; 0.1.1, the first
-version, was released to beta from there). **0.2.0 and 0.3.0 have not been released from Forge.**
+version, was released to beta from there). **0.2.0, 0.3.0 and 0.4.0 have not been released from Forge.**
 
 ## What it does
 
@@ -57,6 +57,39 @@ showcase and its objects)
   Nothing answers `camera` yet, so it stays hidden until an augmented-reality piece does.
 - The two position numbers are left off the page until someone chooses otherwise (they are for a map or a
   camera view to read). The kind's settings can put them back.
+
+**What it tells a guide** (added in 0.4.0)
+
+Portal's voice and text guide knows what a visitor is looking at only from words the screen on show gives it
+(the SDK's `SL.ai.content.provide`; a framed app answers the message `smartlinks:ai-content-request`, which
+the SDK does for it). The guide can't read an exhibit's own facts any other way. So both screens now say what
+they show, in plain lines a guide could read aloud:
+
+- **An exhibit's page:** its name; its kind, by name; whether it is on show (the same wording as the page);
+  its short description; then each detail the page shows as "Label: value", the ones at the top first; the
+  business's own number only where the page shows it. For example:
+  "Night over the harbour. Kind: Artwork. On show now. Painted from the artist's window… Artist: Ines Okafor.
+  Date made: c. 1889. Medium: Oil on canvas."
+- **An exhibit that lists others:** the list follows, under the same heading as on the page, one line each:
+  its name, its short description (cut at about 260 characters), and the one or two details its own kind puts
+  at the top. For example: "What you can see: The Spire. The tallest building on the far shore… What it is:
+  A skyscraper. Built or dates from: 2012." Only the ones the page shows are named (not one that is away or
+  gone).
+- **Explore:** what it is narrowed to ("This screen shows one kind only: Artwork", "…what is in one place:
+  Sea Gallery, in Ground floor", "…what was found for “harbour”", "…everything that is on show", "…the places
+  to choose from"), then the names in view with how many there are, the place's description, and what else
+  the visitor could choose (the other kinds, the places). A search that finds something not on show says so
+  beside its name; an empty kind, place or search says the same line the screen says.
+- **What never goes in:** anything kept inside the business (`admin` is never read, and a detail marked
+  private or set to "not shown" is left out, as on the page), ids, field keys, and a kind's key (a kind with
+  no name here is "one kind", never its key).
+- It answers from what the screen has already read, at once: the host waits well under a second. While a
+  screen is still loading, or shows "couldn't find this page", it says nothing and the host goes by the
+  page's visible text, as before. At most 12,000 characters, cut at a word. At most 150 names on Explore
+  (then the count and "…").
+- The words carry no app id: the host knows which piece is on screen and says so itself.
+- In English, French and German for the framing words; names, labels and descriptions are as they were saved.
+- The home-page panels say nothing of their own.
 
 **Explore** (added in 0.2.0: path `/explore`, or the app opened with a collection and no exhibit)
 
@@ -136,6 +169,7 @@ Portal lets the pieces of a site open each other by name, without knowing each o
 | `src/lib/format.ts` | how a value is drawn, by field type |
 | `src/lib/host.ts` | the host's `links` prop, typed locally, and safe ways to ask it |
 | `src/lib/explore.ts`, `src/hooks/useExplore.ts` | Explore's reading, searching and places |
+| `src/lib/guideText.ts`, `src/hooks/useGuideContent.ts` | what a screen tells a guide, in words, and handing it to the SDK |
 | `src/components/exhibit/` | the exhibit page (`ExhibitView`, `Pictures`), the cards and the quiet messages |
 | `src/pages/ExhibitPage.tsx`, `src/hooks/useExhibitPage.ts` | one exhibit's page and its loading |
 | `src/pages/ExplorePage.tsx`, `src/pages/VisitorRoutes.tsx` | Explore, and which screen an address opens |
@@ -165,7 +199,8 @@ npm run dev -- --port 5318
 - The pretend Portal: `http://127.0.0.1:5318/harness.html`. Its bar switches the host being pretended (an
   older one with no `links`, one that only browses, one with a map that answers `where`, one that also has a
   camera view answering `camera`), opens the home page with the panels, an exhibit, a viewpoint or Explore,
-  and lists everything the app asked of it. To start somewhere: `?links=none|browse|map|camera`,
+  and lists everything the app asked of it. **What a guide is told** asks the screen on show the way Portal's
+  guide does and prints the answer under it. To start somewhere: `?links=none|browse|map|camera`,
   `&open=explore|exhibit|collection`, `&kind=`, `&place=`, `&link=`, `&productId=`.
 
 Demo exhibits: `starry-night` (artwork, 3 pictures), `keeper`, `storm` (artworks), `ammonite`, `skull`
@@ -212,6 +247,15 @@ place); `room-broken` (its contents always fail).
     one with nothing left to show (no list); a tap asking the host for `item`, or `onNavigate` with no
     `links`, or the app's own page; "Back to East view" on the page landed on, two steps deep and back
     again, and no way back on a page opened directly.
+  - **What a guide is told (0.4.0):** asked through the SDK the way Portal asks a component in its own page,
+    and by message of a framed page, and read for: the viewpoint with its six points of interest (the one
+    not on show and the one that is gone were not named); an artwork (none of its three team-only values
+    appeared); the exhibit with no kind (name, on show, description, nothing else); one not on show; an
+    exhibit with no kind that lists three others of three kinds; Explore showing everything, one kind, a kind
+    that doesn't exist, the places, a room, a floor, an empty room, a place that isn't public, and a search
+    with results, with none and finding one not on show. No id or key in any of them. After a tap on a
+    listed exhibit the answer was that exhibit's; on the home page, and on "couldn't find this page",
+    nothing. French and German framing words seen.
   - **"See it in the camera view":** hidden with no `links`, with a host that browses and with the map only;
     shown with a pretend camera view answering `camera`, which was asked about `{ product }`; not shown for
     a point of interest with no position, nor for the viewpoint.
@@ -221,7 +265,7 @@ place); `room-broken` (its contents always fail).
 
 ## Still open
 
-1. **0.2.0 and 0.3.0 are not released.** They are on `main`; releasing it is done in Forge. To appear under "Content and
+1. **0.2.0, 0.3.0 and 0.4.0 are not released.** They are on `main`; releasing it is done in Forge. To appear under "Content and
    display" in Core Exhibits the app must be installed with the product-level flag on; that is set when it is
    published, not in the manifest.
    **The app's id:** `exhibit-view` was the id agreed on 2026-12-02, but the Forge import gave it the
@@ -260,5 +304,9 @@ place); `room-broken` (its contents always fail).
 12. **`camera` is a new name.** It is not one of the four Portal lists (`item`, `browse`, `place`, `where`),
     but Portal lets an app answer a name of its own, so the button appears as soon as an installed app
     declares `"answers": ["camera"]`. Nothing was needed from Portal, and nothing was changed there.
-13. `npm run lint` reports 7 errors, all in files copied unchanged from the starter (`useDarkMode`,
+13. **What a guide is told was not heard from a real guide.** It was read as text, from the pretend host and
+    from a framed page; Portal's guide was not run against it. A listed exhibit brings the details its
+    kind's settings put at the top, not ones chosen for that one exhibit alone. A list is read only once it
+    has loaded: asked in the moment before, the guide gets the exhibit without its list.
+14. `npm run lint` reports 7 errors, all in files copied unchanged from the starter (`useDarkMode`,
     `useSmartLinksTheme`, `types/smartlinks`). The files written for this app are clean.

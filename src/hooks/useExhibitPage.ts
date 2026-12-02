@@ -35,6 +35,8 @@ export interface ExhibitPage {
   settings: DisplaySettings;
   /** Core Exhibits' settings, when they could be read: each kind's icon and the heading for its lists. */
   config?: ExhibitsConfig;
+  /** This collection's display settings, when they could be read: how each kind's exhibits are shown. */
+  display?: CollectionDisplayConfig;
 }
 
 export function useExhibitPage(collectionId: string | undefined, productId: string | undefined, appId: string): ExhibitPage {
@@ -115,5 +117,6 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
     fields,
     settings,
     config: fieldsQ.data,
+    display: collectionQ.data,
   };
 }

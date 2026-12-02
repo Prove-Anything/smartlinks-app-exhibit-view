@@ -6,7 +6,10 @@ import { useLanguage } from '@/i18n';
 import { useContextParams, useOpenExhibit } from '@/hooks/useContextParams';
 import { useExhibitPage } from '@/hooks/useExhibitPage';
 import { useListed } from '@/hooks/useListed';
-import { includesOf, kindOf, listHeadingOf, positionOf, showStateOf } from '@/lib/exhibit';
+import { useGuideContent } from '@/hooks/useGuideContent';
+import { resolveDisplay } from '@/lib/display';
+import { includesOf, kindOf, listHeadingOf, positionOf, publicFields, showStateOf } from '@/lib/exhibit';
+import { exhibitWords } from '@/lib/guideText';
 import { canOpen, open, useHost } from '@/lib/host';
 import { listedItem, type ListedItem } from '@/lib/listed';
 import { cameFrom, forgetCameFrom, rememberCameFrom } from '@/lib/trail';
@@ -41,6 +44,45 @@ export const ExhibitPage = () => {
 
   // Did the visitor get here from another exhibit's list? Then that is the way back.
   const from = useMemo(() => cameFrom(collectionId, productId), [collectionId, productId]);
+
+  // What this page shows, in words, for a guide that talks to the visitor: asked for when the guide needs
+  // it, answered from what the page has already read. Only what the page itself shows goes in.
+  useGuideContent(() => {
+    const shown = page.product;
+    if (!collectionId || !productId || page.status !== 'ready' || !shown) return null;
+    const ownKind = page.exhibit ? kindOf(shown)?.key : undefined;
+    const others = listedQ.data ?? [];
+    return exhibitWords({
+      product: shown,
+      exhibit: page.exhibit,
+      kindName: page.kindName,
+      fields: page.fields,
+      settings: page.settings,
+      lang,
+      listed:
+        others.length > 0
+          ? {
+              heading: listHeadingOf(page.config, ownKind) ?? t('exhibit.listed'),
+              // Each listed exhibit brings the details its own kind puts at the top of a page.
+              items: others.map((e) => {
+                const key = kindOf(e)?.key;
+                const fields = publicFields(page.config, key);
+                return { product: e, fields, settings: resolveDisplay(fields, page.display?.defaults, key ? page.display?.kinds?.[key] : undefined) };
+              }),
+            }
+          : undefined,
+      words: {
+        yes: t('exhibit.yes'),
+        no: t('exhibit.no'),
+        kind: (name) => t('guide.kind', { name }),
+        onShow: t('guide.onShow'),
+        notOnShow: t('exhibit.notOnShow'),
+        onLoan: t('exhibit.onLoan'),
+        gone: t('exhibit.gone'),
+        reference: t('exhibit.reference'),
+      },
+    });
+  });
 
   if (!collectionId || !productId) {
     return <Message icon={<ScanLine className="h-10 w-10" aria-hidden />} title={t('state.none.title')} body={t('state.none.body')} />;

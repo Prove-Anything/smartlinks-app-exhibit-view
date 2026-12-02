@@ -13,11 +13,16 @@
 //   browsing only        `links`, and this app answers browse and place (no map installed)
 //   with a map           the same, plus a pretend map that answers "where"
 //
+// "What a guide is told" asks the screen what it shows, the way Portal's voice and text guide does (the
+// SDK's `ai.content.request`, with the short wait Portal gives a component in its own page), and prints
+// the answer under the screen.
+//
 // Everything asked of the host is listed at the bottom. This is a developer's tool: ids are shown here.
 // =============================================================================
 import { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
+import * as SL from '@proveanything/smartlinks';
 import '@proveanything/smartlinks/baseline.css';
 import '../index.css';
 import { initializeAPI } from '../utils/smartlinks/initialization';
@@ -65,6 +70,13 @@ const Harness = () => {
   });
   const [log, setLog] = useState<string[]>([]);
   const note = (line: string) => setLog((l) => [...l, line]);
+
+  // What the screen tells a guide. Null: it said nothing, and Portal would go by the page's visible text.
+  const [told, setTold] = useState<{ title?: string | null; content?: string | null } | null | undefined>(undefined);
+  const askGuide = async () => {
+    const answer = await SL.ai.content.request({ timeoutMs: 600 }).catch(() => null);
+    setTold(answer ?? null);
+  };
 
   const links = useMemo<VisitorLinks | undefined>(() => {
     if (mode === 'none') return undefined;
@@ -131,6 +143,10 @@ const Harness = () => {
         <button type="button" className={button(false)} onClick={() => setScreen({ at: 'app', path: '/explore', params: {} })} data-harness-go="explore">
           Explore
         </button>
+        <span className="mx-1 text-muted-foreground">|</span>
+        <button type="button" className={button(false)} onClick={() => void askGuide()} data-harness-go="guide">
+          What a guide is told
+        </button>
       </header>
 
       <main data-harness="screen">
@@ -182,6 +198,22 @@ const Harness = () => {
           </div>
         )}
       </main>
+
+      {told !== undefined && (
+        <aside className="border-t border-border bg-muted px-3 py-2 text-xs" data-harness="guide">
+          <strong>What a guide is told</strong>
+          {told === null ? (
+            <p className="text-muted-foreground" data-harness="guide-nothing">Nothing: the host would go by the page's visible text.</p>
+          ) : (
+            <>
+              <p className="mt-1">
+                Title: <span data-harness="guide-title">{told.title ?? ''}</span> · <span data-harness="guide-length">{(told.content ?? '').length}</span> characters
+              </p>
+              <pre className="mt-1 whitespace-pre-wrap rounded-md bg-background p-3 font-mono" data-harness="guide-content">{told.content ?? ''}</pre>
+            </>
+          )}
+        </aside>
+      )}
 
       <footer className="border-t border-border bg-muted px-3 py-2 text-xs" data-harness="log">
         <strong>Asked of the host</strong>
