@@ -3,7 +3,7 @@
   "meta": {
     "name": "Visitor page",
     "description": "What a visitor sees of a collection's exhibits: one exhibit's page (its picture and gallery, name, short description and the details its kind has), Explore (every exhibit by kind, by place or by searching) and panels for a home page. Display settings per kind of exhibit, and per exhibit.",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "platformRevision": "R5",
     "moduleFormat": "dual",
     "sharedDependencies": "v7",
@@ -24,7 +24,10 @@
       "title": "One exhibit",
       "route": "/",
       "params": {
-        "required": ["collectionId", "productId"]
+        "required": [
+          "collectionId",
+          "productId"
+        ]
       }
     },
     {
@@ -32,8 +35,14 @@
       "title": "Explore",
       "route": "/explore",
       "params": {
-        "required": ["collectionId"],
-        "optional": ["kind", "place", "link"]
+        "required": [
+          "collectionId"
+        ],
+        "optional": [
+          "kind",
+          "place",
+          "link"
+        ]
       }
     }
   ],
@@ -42,9 +51,16 @@
       "id": "explore",
       "title": "Explore",
       "path": "/explore",
-      "answers": ["browse", "place"],
+      "answers": [
+        "browse",
+        "place"
+      ],
       "accepts": {
-        "optional": ["kind", "place", "link"]
+        "optional": [
+          "kind",
+          "place",
+          "link"
+        ]
       }
     }
   ],
@@ -84,19 +100,46 @@
       {
         "name": "ExploreByKind",
         "description": "Explore by kind: a strip of the kinds of exhibit that have something in them. Tapping one opens Explore narrowed to it. Shown only where the host can open Explore.",
-        "sizes": ["compact", "standard", "large"],
+        "sizes": [
+          "compact",
+          "standard",
+          "large"
+        ],
         "props": {
-          "required": ["collectionId", "appId"],
-          "optional": ["links", "size", "lang", "className"]
+          "required": [
+            "collectionId",
+            "appId"
+          ],
+          "optional": [
+            "links",
+            "size",
+            "lang",
+            "className"
+          ]
         }
       },
       {
         "name": "ExhibitsOnShow",
         "description": "On show: a few exhibits that are on show, as a row to swipe through. Tapping one opens it; the row ends in \"See all\" where the host can open Explore.",
-        "sizes": ["compact", "standard", "large"],
+        "sizes": [
+          "compact",
+          "standard",
+          "large"
+        ],
         "props": {
-          "required": ["collectionId", "appId"],
-          "optional": ["links", "onNavigate", "size", "lang", "className", "kind", "count"]
+          "required": [
+            "collectionId",
+            "appId"
+          ],
+          "optional": [
+            "links",
+            "onNavigate",
+            "size",
+            "lang",
+            "className",
+            "kind",
+            "count"
+          ]
         },
         "settings": {
           "type": "object",
@@ -135,8 +178,22 @@
         "audience": "public",
         "scope": "product",
         "props": {
-          "required": ["collectionId", "appId"],
-          "optional": ["productId", "proofId", "lang", "className", "links", "onNavigate", "initialPath", "kind", "place", "link"]
+          "required": [
+            "collectionId",
+            "appId"
+          ],
+          "optional": [
+            "productId",
+            "proofId",
+            "lang",
+            "className",
+            "links",
+            "onNavigate",
+            "initialPath",
+            "kind",
+            "place",
+            "link"
+          ]
         }
       }
     ]
