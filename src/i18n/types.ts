@@ -37,6 +37,13 @@ export type TranslationKey =
   | 'page.next'
   | 'page.back'
   | 'page.step'
+  | 'rich.transcript'
+  | 'rich.before'
+  | 'rich.after'
+  | 'rich.slide'
+  | 'guide.recording'
+  | 'guide.recordingSays'
+  | 'guide.compare'
   // An exhibit as a card
   | 'card.notOnShow'
   // Explore

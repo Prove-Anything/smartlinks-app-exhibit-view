@@ -18,6 +18,7 @@
 // they hold field KEYS and layout choices, never an exhibit's values.
 // =============================================================================
 import type { FieldDef } from '@/lib/exhibit';
+import { isRich } from '@/lib/rich';
 
 /** This app's id when the host doesn't say (it normally does, in the page's address). */
 export const DEFAULT_APP_ID = 'smartlinks-app-exhibit-view';
@@ -42,15 +43,27 @@ export const HEROES: Hero[] = ['whole', 'banner'];
  *   details   the other details
  *   listed    the exhibits it lists
  */
-export type SectionId = 'top' | 'about' | 'links' | 'pictures' | 'details' | 'listed';
-/** Every section, in the order they come until someone chooses. */
-export const SECTION_IDS: SectionId[] = ['top', 'about', 'links', 'pictures', 'details', 'listed'];
+export type BuiltInSection = 'top' | 'about' | 'links' | 'pictures' | 'details' | 'listed';
+/**
+ * A section is one of those, or one of the kind's richer details (a timeline, a quote, an audio guide):
+ * `detail:<the field's key>`. Which of those a page has depends on its kind, so they are never in the general
+ * settings: a page gets them from its kind's fields (`sectionsFor`).
+ */
+export type SectionId = BuiltInSection | `detail:${string}`;
+/** Every section every page has, in the order they come until someone chooses. */
+export const SECTION_IDS: BuiltInSection[] = ['top', 'about', 'links', 'pictures', 'details', 'listed'];
+const RICH = 'detail:';
+export const richSection = (key: string): SectionId => `${RICH}${key}`;
+/** The field a section draws, when it is a richer detail's. */
+export const richKeyOf = (id: string): string | undefined => (id.startsWith(RICH) && id.length > RICH.length ? id.slice(RICH.length) : undefined);
 export interface SectionChoice {
   id: SectionId;
   off?: boolean;
 }
 /** The sections a business can name. The buttons have no heading; the list is named in Exhibits. */
-export const NAMEABLE: SectionId[] = ['top', 'about', 'pictures', 'details'];
+export const NAMEABLE: BuiltInSection[] = ['top', 'about', 'pictures', 'details'];
+/** A richer detail's section is called what the detail is called: that name is set in Exhibits. */
+export const isNameable = (id: SectionId): id is BuiltInSection => (NAMEABLE as SectionId[]).includes(id);
 /** A section's name is a heading: a few words. */
 export const MAX_LABEL = 40;
 
@@ -99,7 +112,7 @@ export interface DisplayChoices {
   /** The sections, in order. One not named here keeps its usual place at the end. */
   sections?: SectionChoice[];
   /** Names the business has given sections ("About the work"). */
-  labels?: Partial<Record<SectionId, string>>;
+  labels?: Partial<Record<BuiltInSection, string>>;
   /** The page's own colour, as #rrggbb. Empty: the site's own. */
   accent?: string;
   type?: TypeStyle;
@@ -131,13 +144,28 @@ const BUILT_IN = {
   hero: 'whole', mode: 'scroll', accent: '', type: 'site',
 } as const;
 
-const isSection = (v: unknown): v is SectionId => SECTION_IDS.includes(v as SectionId);
+const isBuiltIn = (v: unknown): v is BuiltInSection => SECTION_IDS.includes(v as BuiltInSection);
+const isSection = (v: unknown): v is SectionId => isBuiltIn(v) || (typeof v === 'string' && v.length <= 120 && richKeyOf(v) !== undefined);
 
 /** Every section once: the saved ones in their saved order, then any the save doesn't mention. */
 export const allSections = (saved: SectionChoice[] | undefined): Array<Required<SectionChoice>> => {
   const out: Array<Required<SectionChoice>> = [];
   for (const s of saved ?? []) if (isSection(s.id) && !out.some((o) => o.id === s.id)) out.push({ id: s.id, off: !!s.off });
   for (const id of SECTION_IDS) if (!out.some((o) => o.id === id)) out.push({ id, off: false });
+  return out;
+};
+
+/**
+ * The sections of a page of this kind: `allSections`, with the kind's richer details in. One the save
+ * places stays where it was put; one it doesn't mention (a detail added to the kind since, or a kind
+ * following the general settings) comes after the description, in the kind's own order. A section for a
+ * detail the kind no longer has is dropped.
+ */
+export const sectionsFor = (saved: SectionChoice[] | undefined, fields: FieldDef[]): Array<Required<SectionChoice>> => {
+  const rich = fields.filter(isRich).map((f) => richSection(f.key));
+  const out = allSections(saved).filter((s) => richKeyOf(s.id) === undefined || rich.includes(s.id));
+  const missing = rich.filter((id) => !out.some((s) => s.id === id)).map((id) => ({ id, off: false }));
+  if (missing.length > 0) out.splice(out.findIndex((s) => s.id === 'about') + 1, 0, ...missing);
   return out;
 };
 
@@ -152,9 +180,9 @@ const cleanSections = (v: unknown): SectionChoice[] | undefined => {
   return out;
 };
 
-const cleanLabels = (v: unknown): Partial<Record<SectionId, string>> | undefined => {
+const cleanLabels = (v: unknown): Partial<Record<BuiltInSection, string>> | undefined => {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
-  const out: Partial<Record<SectionId, string>> = {};
+  const out: Partial<Record<BuiltInSection, string>> = {};
   for (const id of NAMEABLE) {
     const label = (v as Record<string, unknown>)[id];
     if (typeof label === 'string' && label.trim()) out[id] = label.trim().slice(0, MAX_LABEL);
@@ -200,11 +228,13 @@ export const resolveDisplay = (fields: FieldDef[], ...levels: Array<DisplayChoic
   const merged: DisplayChoices = {};
   for (const level of levels) Object.assign(merged, cleanChoices(level));
   const known = new Set(fields.map((f) => f.key));
+  // The details that can sit at the top or in the list. A richer one is a section of its own.
+  const plain = fields.filter((f) => !isRich(f));
   // Until someone chooses, a position's two numbers are left off the page: they are there for a map or a
   // camera view to read, not for a visitor. A business that wants them shown moves them back.
   const hidden = (merged.hidden ?? POSITION_KEYS).filter((k) => known.has(k));
-  const featured = (merged.featured ?? fields.slice(0, FEATURED_BY_DEFAULT).map((f) => f.key))
-    .filter((k, i, all) => known.has(k) && !hidden.includes(k) && all.indexOf(k) === i)
+  const featured = (merged.featured ?? plain.slice(0, FEATURED_BY_DEFAULT).map((f) => f.key))
+    .filter((k, i, all) => plain.some((f) => f.key === k) && !hidden.includes(k) && all.indexOf(k) === i)
     .slice(0, MAX_FEATURED);
   return {
     layout: merged.layout ?? BUILT_IN.layout,
@@ -216,7 +246,7 @@ export const resolveDisplay = (fields: FieldDef[], ...levels: Array<DisplayChoic
     listLayout: merged.listLayout ?? BUILT_IN.listLayout,
     hero: merged.hero ?? BUILT_IN.hero,
     mode: merged.mode ?? BUILT_IN.mode,
-    sections: allSections(merged.sections),
+    sections: sectionsFor(merged.sections, fields),
     labels: merged.labels ?? {},
     accent: merged.accent ?? BUILT_IN.accent,
     type: merged.type ?? BUILT_IN.type,

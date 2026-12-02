@@ -12,6 +12,7 @@ import { includesOf, kindOf, listHeadingOf, positionOf, publicFields, showStateO
 import { exhibitWords } from '@/lib/guideText';
 import { canOpen, open, useHost } from '@/lib/host';
 import { listedItem, type ListedItem } from '@/lib/listed';
+import { includeNotesOf } from '@/lib/rich';
 import { cameFrom, forgetCameFrom, rememberCameFrom } from '@/lib/trail';
 import { ExhibitView } from '@/components/exhibit/ExhibitView';
 import { ActionButton, Message } from '@/components/exhibit/Message';
@@ -42,7 +43,9 @@ export const ExhibitPage = () => {
   const listedOn = sectionOn(page.settings, 'listed');
   const includes = useMemo(() => (page.exhibit && listedOn ? includesOf(page.product) : []), [page.exhibit, page.product, listedOn]);
   const listedQ = useListed(collectionId, includes);
-  const items = useMemo(() => (listedQ.data ?? []).map((e) => listedItem(e, page.config)), [listedQ.data, page.config]);
+  // What this exhibit says about each one it lists ("About 3 miles east"): true from here only.
+  const notes = useMemo(() => includeNotesOf(page.product), [page.product]);
+  const items = useMemo(() => (listedQ.data ?? []).map((e) => ({ ...listedItem(e, page.config), note: notes[e.id] })), [listedQ.data, page.config, notes]);
 
   // Did the visitor get here from another exhibit's list? Then that is the way back.
   const from = useMemo(() => cameFrom(collectionId, productId), [collectionId, productId]);
@@ -69,7 +72,7 @@ export const ExhibitPage = () => {
               items: others.map((e) => {
                 const key = kindOf(e)?.key;
                 const fields = publicFields(page.config, key);
-                return { product: e, fields, settings: resolveDisplay(fields, page.display?.defaults, key ? page.display?.kinds?.[key] : undefined) };
+                return { product: e, note: notes[e.id], fields, settings: resolveDisplay(fields, page.display?.defaults, key ? page.display?.kinds?.[key] : undefined) };
               }),
             }
           : undefined,
@@ -82,6 +85,11 @@ export const ExhibitPage = () => {
         onLoan: t('exhibit.onLoan'),
         gone: t('exhibit.gone'),
         reference: t('exhibit.reference'),
+        recording: t('guide.recording'),
+        recordingSays: t('guide.recordingSays'),
+        compare: (before, after) => t('guide.compare', { before, after }),
+        before: t('rich.before'),
+        after: t('rich.after'),
       },
     });
   });

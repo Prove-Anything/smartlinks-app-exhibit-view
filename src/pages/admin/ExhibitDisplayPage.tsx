@@ -11,6 +11,7 @@ import { cleanChoices, hasChoices, place, resolveDisplay, type DisplaySettings }
 import { includesOf, isExhibit, kindOf } from '@/lib/exhibit';
 import { ChoiceCards, DetailPlacer, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
 import { GeneralControls } from '@/components/admin/design';
+import { plainFields } from '@/lib/rich';
 import { Preview } from '@/components/admin/Preview';
 
 interface State {
@@ -93,7 +94,7 @@ export const ExhibitDisplayPage = () => {
   // It lists others when its kind does, or when it has been given a list of its own.
   const lists = exhibit && (!!kind?.listHeading || includesOf(product).length > 0);
   const listed = lists ? { heading: kind?.listHeading ?? 'More to see', items: previewListed(product, exhibitsQ.data, kindsQ.kinds) } : undefined;
-  const steps = ['Its details', 'Its page', 'Its list'].filter((s) => (s === 'Its details' ? fields.length > 0 : s === 'Its list' ? lists : true));
+  const steps = ['Its details', 'Its page', 'Its list'].filter((s) => (s === 'Its details' ? plainFields(fields).length > 0 : s === 'Its list' ? lists : true));
   const step = (name: string) => `${steps.indexOf(name) + 2}. ${name}`;
 
   const usualText = !exhibit
@@ -144,15 +145,15 @@ export const ExhibitDisplayPage = () => {
             )}
           </Section>
 
-          {state.own && fields.length > 0 && (
+          {state.own && plainFields(fields).length > 0 && (
             <Section title={step('Its details')} hint="Choose where each detail goes. The ones at the top are shown large, under the name.">
-              <DetailPlacer fields={fields} settings={effective} one={wording.one} onPlace={(key, to) => change(place(effective, fields, key, to))} />
+              <DetailPlacer fields={plainFields(fields)} settings={effective} one={wording.one} onPlace={(key, to) => change(place(effective, fields, key, to))} />
             </Section>
           )}
 
           {state.own && (
             <Section title={step('Its page')}>
-              <GeneralControls idPrefix="exhibit" settings={effective} onChange={change} kindNote={exhibit && !!kind} refNote={exhibit} />
+              <GeneralControls idPrefix="exhibit" settings={effective} onChange={change} kindNote={exhibit && !!kind} refNote={exhibit} fields={fields} kindKey={kind?.key} />
             </Section>
           )}
 

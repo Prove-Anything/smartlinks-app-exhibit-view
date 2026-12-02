@@ -11,6 +11,8 @@ export interface ListedItem {
   icon?: string;
   /** Its kind's icon (an icon name), for a card with neither a picture nor an icon of its own. */
   kindIcon?: string;
+  /** What the exhibit listing it says about it, true from there only ("About 3 miles east"). */
+  note?: string;
 }
 
 export const listedItem = (p: ExhibitProduct, config?: ExhibitsConfig | null): ListedItem => ({

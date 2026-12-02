@@ -5,6 +5,7 @@
 //   cards   a picture where it has one, otherwise its icon; then its name and short description
 //   icons   a small icon, its name and a line of description
 //   list    a plain list, one to a row
+// A listed exhibit may carry a note from the one listing it ("About 3 miles east"): it sits under its name.
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import type { ListLayout } from '@/lib/display';
@@ -61,6 +62,7 @@ const PictureCard = ({ item, onOpen }: Pick<ListedExhibitsProps, 'onOpen'> & { i
     </span>
     <span className="flex min-w-0 flex-1 flex-col gap-1 p-3">
       <span className="text-sm font-semibold leading-snug text-foreground">{item.name}</span>
+      {item.note && <span data-listed-note className="text-xs font-medium leading-snug text-primary">{item.note}</span>}
       {item.description && <span className="line-clamp-2 text-xs leading-snug text-muted-foreground">{item.description}</span>}
     </span>
   </Tappable>
@@ -81,6 +83,7 @@ const IconCard = ({ item, onOpen }: Pick<ListedExhibitsProps, 'onOpen'> & { item
     <Chip item={item} className="h-10 w-10" />
     <span className="flex min-w-0 flex-col gap-0.5">
       <span className="text-sm font-semibold leading-snug text-foreground">{item.name}</span>
+      {item.note && <span data-listed-note className="text-xs font-medium leading-snug text-primary">{item.note}</span>}
       {item.description && <span className="line-clamp-2 text-xs leading-snug text-muted-foreground">{item.description}</span>}
     </span>
   </Tappable>
@@ -91,6 +94,7 @@ const Row = ({ item, onOpen }: Pick<ListedExhibitsProps, 'onOpen'> & { item: Lis
     <Chip item={item} pictureFirst className="h-11 w-11" />
     <span className="flex min-w-0 flex-1 flex-col">
       <span className="truncate text-sm font-medium text-foreground">{item.name}</span>
+      {item.note && <span data-listed-note className="truncate text-xs font-medium text-primary">{item.note}</span>}
       {item.description && <span className="truncate text-sm text-muted-foreground">{item.description}</span>}
     </span>
     {onOpen && <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />}

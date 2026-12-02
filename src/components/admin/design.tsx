@@ -6,11 +6,13 @@ import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUp, Binoculars, Bone, Amphora, Camera, Check, FlaskConical, LayoutList, Leaf, Palette, TrainFront, type LucideIcon } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import {
-  MAX_LABEL, NAMEABLE, generalOf, isColour, moveSection, switchSection,
-  type DisplaySettings, type Hero, type Mode, type SectionId, type TypeStyle,
+  MAX_LABEL, generalOf, isColour, isNameable, moveSection, richKeyOf, sectionsFor, switchSection,
+  type BuiltInSection, type DisplaySettings, type Hero, type Mode, type TypeStyle,
 } from '@/lib/display';
+import type { FieldDef } from '@/lib/exhibit';
+import type { RichType } from '@/lib/rich';
 import { ACCENTS, TYPE_FONTS } from '@/lib/look';
-import { TEMPLATES, applyTemplate, templateInForce } from '@/lib/templates';
+import { TEMPLATES, applyTemplate, suggestedFor, templateInForce } from '@/lib/templates';
 import { ChoiceCards, LayoutPicker, ToggleRow } from '@/components/admin/controls';
 import { cn } from '@/lib/utils';
 
@@ -31,8 +33,10 @@ const TEMPLATE_ICONS: Record<string, LucideIcon> = {
   'flask-conical': FlaskConical, camera: Camera, binoculars: Binoculars,
 };
 
-const TemplatePicker = ({ settings, onChange }: { settings: DisplaySettings; onChange: (change: Partial<DisplaySettings>) => void }) => {
+const TemplatePicker = ({ settings, onChange, kindKey }: { settings: DisplaySettings; onChange: (change: Partial<DisplaySettings>) => void; kindKey?: string }) => {
   const inForce = templateInForce(generalOf(settings))?.id;
+  // The design made for this kind, where it is one of the ready-made kinds. A suggestion, nothing more.
+  const suggested = suggestedFor(kindKey)?.id;
   return (
     <ul className="grid list-none gap-2 p-0 sm:grid-cols-2" data-design="templates">
       {TEMPLATES.map((tpl) => {
@@ -60,6 +64,11 @@ const TemplatePicker = ({ settings, onChange }: { settings: DisplaySettings; onC
               <span className="min-w-0 flex-1">
                 <span className="block pr-6 text-sm font-medium text-foreground">{tpl.name}</span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">{tpl.description}</span>
+                {tpl.id === suggested && (
+                  <span data-design="suggested" className="mt-1.5 inline-flex rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                    Suggested for this kind
+                  </span>
+                )}
               </span>
               {on && (
                 <span aria-hidden className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -162,13 +171,22 @@ const ModePicker = ({ value, onChange }: { value: Mode; onChange: (v: Mode) => v
 
 // --- The sections -----------------------------------------------------------------------------------------
 
-const SECTION_WORDS: Record<SectionId, { name: string; hint: string; usual?: string }> = {
+const SECTION_WORDS: Record<BuiltInSection, { name: string; hint: string; usual?: string }> = {
   top: { name: 'The details at the top', hint: 'The few details shown large.', usual: 'At a glance' },
   about: { name: 'The description', hint: 'The sentence or two about it.', usual: 'About' },
   links: { name: 'The buttons that lead on', hint: 'Find where it is, see more like it. Shown when the site has somewhere for them to go.' },
   pictures: { name: 'The pictures', hint: 'Where the pictures come when the words lead the page.', usual: 'Pictures' },
   details: { name: 'The other details', hint: 'The rest of its details, as a list.', usual: 'Details' },
   listed: { name: 'The list of others it shows', hint: 'For one that lists others. The list’s heading is set in Exhibits.' },
+};
+
+/** What a richer detail's section is, in a line. Its name is the detail's own. */
+const RICH_HINTS: Record<RichType, string> = {
+  timeline: 'A timeline: dated entries, in order.',
+  quote: 'A quote, and who said it.',
+  facts: 'A list of short facts.',
+  audio: 'A recording to play, with what it says written out.',
+  compare: 'Two pictures of the same view, with a line to slide between them.',
 };
 
 const MoveButton = ({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: ReactNode }) => (
@@ -184,17 +202,24 @@ const MoveButton = ({ label, disabled, onClick, children }: { label: string; dis
   </button>
 );
 
-const SectionOrder = ({ idPrefix, settings, onChange }: { idPrefix: string; settings: DisplaySettings; onChange: (change: Partial<DisplaySettings>) => void }) => {
+const SectionOrder = ({ idPrefix, settings, onChange, fields }: { idPrefix: string; settings: DisplaySettings; onChange: (change: Partial<DisplaySettings>) => void; fields: FieldDef[] }) => {
   // A picture that leads the page isn't one of the sections: it has its place already.
   const leads = settings.layout === 'picture-first';
-  const rows = settings.sections.filter((s) => !(leads && s.id === 'pictures'));
-  const rename = (id: SectionId, label: string) => onChange({ labels: { ...settings.labels, [id]: label.slice(0, MAX_LABEL) } });
+  // With the kind's richer details in their places, whatever level the sections in force came from.
+  const all = sectionsFor(settings.sections, fields);
+  const rows = all.filter((s) => !(leads && s.id === 'pictures'));
+  const rename = (id: BuiltInSection, label: string) => onChange({ labels: { ...settings.labels, [id]: label.slice(0, MAX_LABEL) } });
+  const wordsOf = (id: string): { name: string; hint: string; usual?: string } => {
+    const field = fields.find((f) => f.key === richKeyOf(id));
+    if (field) return { name: field.label, hint: `${RICH_HINTS[field.type as RichType] ?? ''} Filled in on each one, in Exhibits.`.trim() };
+    return SECTION_WORDS[id as BuiltInSection];
+  };
+  const hasRich = rows.some((s) => richKeyOf(s.id) !== undefined);
   return (
     <div data-design="sections">
       <ol className="m-0 list-none divide-y divide-border rounded-lg border border-border p-0">
         {rows.map((s, i) => {
-          const w = SECTION_WORDS[s.id];
-          const all = settings.sections;
+          const w = wordsOf(s.id);
           const at = all.findIndex((x) => x.id === s.id);
           // Moving steps over a picture row that isn't listed, so one press always moves it one row here.
           const step = (by: -1 | 1): Partial<DisplaySettings> => {
@@ -219,7 +244,7 @@ const SectionOrder = ({ idPrefix, settings, onChange }: { idPrefix: string; sett
                 </span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">{w.hint}</span>
               </label>
-              {NAMEABLE.includes(s.id) && (
+              {isNameable(s.id) && (
                 <input
                   type="text"
                   aria-label={`A name for “${w.name}”`}
@@ -227,7 +252,7 @@ const SectionOrder = ({ idPrefix, settings, onChange }: { idPrefix: string; sett
                   maxLength={MAX_LABEL}
                   placeholder={w.usual}
                   disabled={s.off}
-                  onChange={(e) => rename(s.id, e.target.value)}
+                  onChange={(e) => isNameable(s.id) && rename(s.id, e.target.value)}
                   className={cn('h-9 w-36 rounded-md border border-input bg-background px-2.5 text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-50', FOCUS)}
                 />
               )}
@@ -240,6 +265,7 @@ const SectionOrder = ({ idPrefix, settings, onChange }: { idPrefix: string; sett
         A section only shows when it has something in it. A name you give one is its heading: without a name it is called what the box suggests
         {settings.mode === 'scroll' ? ', and on one page most sections have no heading at all' : ''}.
         {leads && ' The picture leads the page, so it isn’t in this list.'}
+        {hasRich && ' A timeline, a quote and the like always carry their own name, the one given in Exhibits.'}
       </p>
     </div>
   );
@@ -308,11 +334,15 @@ const TypePicker = ({ value, onChange }: { value: TypeStyle; onChange: (v: TypeS
 
 /** The page's design: the choices every level can make. */
 export const GeneralControls = ({
-  idPrefix, settings, onChange, kindNote = true, refNote = true,
+  idPrefix, settings, onChange, kindNote = true, refNote = true, fields = [], kindKey,
 }: {
   idPrefix: string;
   settings: DisplaySettings;
   onChange: (change: Partial<DisplaySettings>) => void;
+  /** The kind's details a visitor may see: its richer ones (a timeline, a quote) are sections to place. */
+  fields?: FieldDef[];
+  /** The kind being set, so the design made for it can be pointed out. */
+  kindKey?: string;
   /** Leave out "show the kind's name" where there is no kind to name. */
   kindNote?: boolean;
   /** Leave out "show your number for it" for a product that isn't an exhibit: it has no such number. */
@@ -320,7 +350,7 @@ export const GeneralControls = ({
 }) => (
   <div className="space-y-7">
     <Part title="Start from a ready-made design" hint="Pick the nearest, then change anything below. It doesn’t change which details are shown.">
-      <TemplatePicker settings={settings} onChange={onChange} />
+      <TemplatePicker settings={settings} onChange={onChange} kindKey={kindKey} />
     </Part>
 
     <Part title="The picture">
@@ -342,7 +372,7 @@ export const GeneralControls = ({
     </Part>
 
     <Part title="Its sections" hint="Put them in the order you want, switch off any you don’t, and give one your own name if you like.">
-      <SectionOrder idPrefix={idPrefix} settings={settings} onChange={onChange} />
+      <SectionOrder idPrefix={idPrefix} settings={settings} onChange={onChange} fields={fields} />
     </Part>
 
     <Part title="Colour and lettering" hint="A colour of the page’s own, for its buttons, links and markers. Leave it and the page takes the site’s.">

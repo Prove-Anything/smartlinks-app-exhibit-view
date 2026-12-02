@@ -19,6 +19,8 @@
 // =============================================================================
 
 /** Core Exhibits' names. If they change before its first release, they change here and nowhere else. */
+import { detailText, isRich } from '@/lib/rich';
+
 export const SCHEMA_TYPE = 'exhibit';
 export const KIND_FACET = 'exhibit-kind';
 /** Core Exhibits' data id: where each kind's field list is saved. */
@@ -26,7 +28,7 @@ export const EXHIBITS_APP_ID = 'exhibits';
 /** A place (a room, a gallery, an enclosure) is a container of this type. An exhibit's item sits in one. */
 export const PLACE_TYPE = 'place';
 
-export type FieldType = 'text' | 'longtext' | 'number' | 'date' | 'choice' | 'link';
+export type FieldType = 'text' | 'longtext' | 'number' | 'date' | 'choice' | 'link' | 'timeline' | 'quote' | 'facts' | 'audio' | 'compare';
 
 export interface FieldDef {
   key: string;
@@ -153,15 +155,21 @@ export interface Detail {
   value: Exclude<DetailValue, null | undefined>;
 }
 
-/** The exhibit's public details that have a value, by walking the kind's field list. */
+/**
+ * The exhibit's public details that have a value, by walking the kind's field list. The richer kinds of
+ * detail (a timeline, a quote, an audio guide) are not among them: each is a section of the page, read by
+ * lib/rich.ts.
+ */
 export const detailsOf = (p: ExhibitProduct | undefined | null, fields: FieldDef[]): Detail[] => {
   const values = bag(exhibitFields(p).details);
   const out: Detail[] = [];
   for (const field of fields) {
+    if (isRich(field)) continue;
     const value = values[field.key];
     if (isEmpty(value)) continue;
-    // A detail is a short fact. Anything else in there (a list, an object) is drawn as its text.
-    out.push({ field, value: typeof value === 'object' ? JSON.stringify(value) : (value as Detail['value']) });
+    // A detail is a short fact. Anything else in there (a list, an object) is drawn as its words.
+    const shown = typeof value === 'object' ? detailText(value) : (value as Detail['value']);
+    if (!isEmpty(shown)) out.push({ field, value: shown });
   }
   return out;
 };

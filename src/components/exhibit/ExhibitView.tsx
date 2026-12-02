@@ -3,7 +3,8 @@
 // page and the admin screen's preview are the same component.
 //
 // The page is the name, then its sections (lib/display.ts): the details at the top, the description, the
-// buttons that lead on, the pictures, the other details, the exhibits it lists. The settings say which
+// buttons that lead on, the pictures, the other details, the exhibits it lists, and one for each richer
+// detail the kind has (a timeline, a quote, an audio guide: lib/rich.ts). The settings say which
 // are shown, in what order, under what names, and how the page is read (components/exhibit/PageSections).
 // The picture either leads the page (whole, or as a banner with the name on it) or is one of the sections.
 //
@@ -13,12 +14,14 @@
 import type { ReactNode } from 'react';
 import { EyeOff, ExternalLink } from 'lucide-react';
 import { detailsOf, picturesOf, refOf, showStateOf, type Detail, type ExhibitProduct, type FieldDef } from '@/lib/exhibit';
-import { NAMEABLE, type DisplaySettings, type SectionId } from '@/lib/display';
+import { isNameable, richKeyOf, sectionsFor, type BuiltInSection, type DisplaySettings } from '@/lib/display';
+import { richDetailsOf } from '@/lib/rich';
 import { hasListed } from '@/lib/listed';
 import { lookOf } from '@/lib/look';
 import { showValue } from '@/lib/format';
 import { Pictures } from '@/components/exhibit/Pictures';
 import { ListedExhibits, type ListedExhibitsProps } from '@/components/exhibit/ListedExhibits';
+import { RichDetailView } from '@/components/exhibit/RichDetail';
 import { PageSections, type Block } from '@/components/exhibit/PageSections';
 import { cn } from '@/lib/utils';
 import type { TranslationKey } from '@/i18n';
@@ -56,7 +59,7 @@ const Value = ({ detail, lang, t }: { detail: Detail; lang: string; t: ExhibitVi
 };
 
 /** What a section is called when the business hasn't named it. */
-const USUAL_NAME: Record<Exclude<SectionId, 'links' | 'listed'>, TranslationKey> = {
+const USUAL_NAME: Record<Exclude<BuiltInSection, 'links' | 'listed'>, TranslationKey> = {
   top: 'section.top',
   about: 'section.about',
   pictures: 'section.pictures',
@@ -73,6 +76,9 @@ export const ExhibitView = ({ product, exhibit, kindName, fields, settings, lang
   const top = settings.featured.map((key) => details.find((d) => d.field.key === key)).filter((d): d is Detail => !!d);
   const rest = details.filter((d) => !top.includes(d));
   const ref = exhibit && settings.showRef ? refOf(product) : undefined;
+  // The richer details that have something in them. Each is a section of its own.
+  const rich = exhibit ? richDetailsOf(product, fields) : [];
+  const richWords = { transcript: t('rich.transcript'), before: t('rich.before'), after: t('rich.after'), slide: t('rich.slide') };
 
   const state = exhibit ? showStateOf(product) : 'on_show';
   const notOnShow = state === 'on_show' ? null : state === 'on_loan' ? t('exhibit.onLoan') : state === 'gone' ? t('exhibit.gone') : t('exhibit.notOnShow');
@@ -87,11 +93,22 @@ export const ExhibitView = ({ product, exhibit, kindName, fields, settings, lang
   };
 
   // --- The sections, in the order the settings give, leaving out any with nothing in it -----------------
-  const named = (id: SectionId) => (NAMEABLE.includes(id) ? settings.labels[id]?.trim() || '' : '');
+  const named = (id: BuiltInSection) => (isNameable(id) ? settings.labels[id]?.trim() || '' : '');
   const usual = (id: keyof typeof USUAL_NAME) => named(id) || t(USUAL_NAME[id]);
   const blocks: Block[] = [];
-  for (const s of settings.sections) {
+  // The settings may be a level that knows nothing of this kind (the general ones): its richer details
+  // take their usual places among them.
+  for (const s of sectionsFor(settings.sections, exhibit ? fields : [])) {
     if (s.off) continue;
+    const richKey = richKeyOf(s.id);
+    if (richKey !== undefined) {
+      const detail = rich.find((d) => d.field.key === richKey);
+      if (detail) {
+        const label = detail.field.label;
+        blocks.push({ id: s.id, label, small: label, render: () => <RichDetailView rich={detail.rich} label={label} words={richWords} /> });
+      }
+      continue;
+    }
     if (s.id === 'top' && top.length > 0) {
       blocks.push({
         id: 'top',

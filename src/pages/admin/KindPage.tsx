@@ -9,6 +9,7 @@ import { madeUpExhibit, pickSample, previewListed, useCollectionDisplay, useExhi
 import { cleanChoices, generalOf, hasGeneral, place, resolveDisplay, type DisplayChoices, type DisplaySettings } from '@/lib/display';
 import { BackLink, ChoiceCards, DetailPlacer, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
 import { GeneralControls } from '@/components/admin/design';
+import { plainFields } from '@/lib/rich';
 import { Preview } from '@/components/admin/Preview';
 import { KindIcon } from '@/components/exhibit/KindIcon';
 
@@ -101,12 +102,12 @@ export const KindPage = () => {
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
           <Section title="1. Its details" hint="Choose where each detail goes. The ones at the top are shown large, under the name.">
-            {kind.fields.length === 0 ? (
+            {plainFields(kind.fields).length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 This kind has no details for visitors yet. Details are added in Exhibits, under Settings, then Kinds. They appear here as soon as they are.
               </p>
             ) : (
-              <DetailPlacer fields={kind.fields} settings={effective} one={wording.one} onPlace={(key, to) => change(place(effective, kind.fields, key, to))} />
+              <DetailPlacer fields={plainFields(kind.fields)} settings={effective} one={wording.one} onPlace={(key, to) => change(place(effective, kind.fields, key, to))} />
             )}
           </Section>
 
@@ -122,7 +123,7 @@ export const KindPage = () => {
             />
             {state.own && (
               <div className="mt-4 border-t border-border pt-4">
-                <GeneralControls idPrefix="kind" settings={effective} onChange={change} />
+                <GeneralControls idPrefix="kind" settings={effective} onChange={change} fields={kind.fields} kindKey={kind.key} />
               </div>
             )}
           </Section>
