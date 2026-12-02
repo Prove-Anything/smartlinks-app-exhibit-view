@@ -1,0 +1,19 @@
+{
+  "common.retry": "Try again",
+  "exhibit.details": "Details",
+  "exhibit.reference": "Reference",
+  "exhibit.notOnShow": "Not on show at the moment",
+  "exhibit.onLoan": "Not on show at the moment: it is away on loan",
+  "exhibit.gone": "No longer on show",
+  "exhibit.pictureOf": "Picture {{n}} of {{total}}",
+  "exhibit.showPicture": "Show picture {{n}}",
+  "exhibit.yes": "Yes",
+  "exhibit.no": "No",
+  "state.loading": "Loading",
+  "state.notFound.title": "We couldn't find this page",
+  "state.notFound.body": "It may have been moved or taken down. Try scanning the label again.",
+  "state.failed.title": "This page didn't load",
+  "state.failed.body": "Check your connection, then try again.",
+  "state.none.title": "Nothing to show here yet",
+  "state.none.body": "This page opens from a label. Scan the QR code or tap the tag beside what you are looking at."
+}

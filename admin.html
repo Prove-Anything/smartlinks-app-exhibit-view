@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visitor page: settings</title>
+    <meta name="description" content="How exhibits are shown to visitors" />
+    <meta name="author" content="SmartLinks" />
+
+    <link rel="icon" href="https://smartlinks.app/smartlinks/favicon-64.png" type="image/png">
+
+    <meta property="og:title" content="Visitor page: settings" />
+    <meta property="og:description" content="How exhibits are shown to visitors" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://smartlinks.app/smartlinks/favicon-64.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://smartlinks.app/smartlinks/favicon-64.png" />
+  </head>
+
+  <body>
+    <script>
+      // Early theme and dark mode application to prevent flash
+      (function () {
+        try {
+          var search = window.location.search;
+          var hash = window.location.hash;
+          
+          function parseQs(q) {
+            if (!q) return {};
+            if (q.startsWith("?") || q.startsWith("#")) q = q.slice(1);
+            var params = new URLSearchParams(q);
+            return {
+              dark: params.get("dark") === "1",
+              theme: params.get("theme")
+            };
+          }
+          
+          var searchParsed = parseQs(search);
+          var hashParsed = {};
+          if (hash) {
+            var idx = hash.indexOf("?");
+            if (idx !== -1) {
+              hashParsed = parseQs(hash.substring(idx));
+            }
+          }
+          
+          var darkMode = searchParsed.dark || hashParsed.dark;
+          var themeParam = searchParsed.theme || hashParsed.theme;
+          
+          // Apply theme from URL parameter
+          if (themeParam) {
+            try {
+              var theme = JSON.parse(atob(themeParam));
+              var root = document.documentElement;
+              
+              // Handle mode from theme
+              if (theme.m === 'd') root.classList.add('dark');
+              else if (theme.m === 'l') root.classList.remove('dark');
+              
+              // Apply CSS variables
+              var props = {
+                bg: '--background', fg: '--foreground',
+                p: '--primary', pf: '--primary-foreground',
+                s: '--secondary', sf: '--secondary-foreground',
+                a: '--accent', af: '--accent-foreground',
+                mt: '--muted', mf: '--muted-foreground',
+                bd: '--border', inp: '--input', ring: '--ring', r: '--radius'
+              };
+              
+              for (var key in props) {
+                if (theme[key]) root.style.setProperty(props[key], theme[key]);
+              }
+              
+              // Apply font - handle both CSS and direct font files
+              if (theme.fn) {
+                root.style.setProperty('--font-family', "'" + theme.fn + "', system-ui, sans-serif");
+                if (theme.fu) {
+                  var fontUrl = theme.fu;
+                  
+                  // Check if it's a CSS file (Google Fonts, etc.)
+                  if (fontUrl.indexOf('fonts.googleapis.com') !== -1 || fontUrl.indexOf('.css') !== -1) {
+                    // CSS file - inject as stylesheet link
+                    var link = document.createElement('link');
+                    link.id = 'smartlinks-custom-font';
+                    link.rel = 'stylesheet';
+                    link.href = fontUrl;
+                    document.head.appendChild(link);
+                  } else {
+                    // Direct font file (.otf, .ttf, .woff, .woff2) - inject @font-face
+                    var format = 'opentype'; // default for .otf
+                    var lowerUrl = fontUrl.toLowerCase();
+                    if (lowerUrl.indexOf('.woff2') !== -1) format = 'woff2';
+                    else if (lowerUrl.indexOf('.woff') !== -1) format = 'woff';
+                    else if (lowerUrl.indexOf('.ttf') !== -1) format = 'truetype';
+                    else if (lowerUrl.indexOf('.otf') !== -1) format = 'opentype';
+                    
+                    var style = document.createElement('style');
+                    style.id = 'smartlinks-custom-font';
+                    style.textContent = "@font-face { font-family: '" + theme.fn + "'; src: url('" + fontUrl + "') format('" + format + "'); font-weight: 100 900; font-display: swap; }";
+                    document.head.appendChild(style);
+                  }
+                }
+              }
+            } catch(e) {
+              console.warn('Early theme application failed:', e);
+            }
+          } else if (darkMode) {
+            // Fallback to dark param if no theme
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          // Fail silently - client React code will still apply theme
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/admin-main.tsx"></script>
+  </body>
+</html>

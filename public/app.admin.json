@@ -1,0 +1,90 @@
+{
+  "$schema": "https://smartlinks.app/schemas/app-admin-v1.json",
+  "aiGuide": "ai-guide.md",
+  "setup": {
+    "description": "Nothing has to be set up: every exhibit gets a page with sensible defaults. These questions set how the page looks for every kind. Per-kind and per-exhibit choices are made on the settings screens (see ai-guide.md for the saved shape).",
+    "questions": [
+      {
+        "id": "layout",
+        "prompt": "What should lead on an exhibit's page: its picture, or its name and words?",
+        "type": "select",
+        "default": "picture-first",
+        "options": [
+          { "value": "picture-first", "label": "Picture first" },
+          { "value": "text-first", "label": "Words first" }
+        ]
+      },
+      {
+        "id": "showGallery",
+        "prompt": "Show an exhibit's other pictures under the main one?",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "showKind",
+        "prompt": "Show the kind (Artwork, Specimen and so on) above the name?",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "showRef",
+        "prompt": "Show your own number for an exhibit (such as an accession number) at the end of its details?",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "properties": {
+            "layout": { "type": "string", "enum": ["picture-first", "text-first"] },
+            "showGallery": { "type": "boolean" },
+            "showKind": { "type": "boolean" },
+            "showRef": { "type": "boolean" }
+          }
+        },
+        "kinds": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "layout": { "type": "string", "enum": ["picture-first", "text-first"] },
+              "showGallery": { "type": "boolean" },
+              "showKind": { "type": "boolean" },
+              "showRef": { "type": "boolean" },
+              "featured": { "type": "array", "items": { "type": "string" }, "maxItems": 4 },
+              "hidden": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "saveWith": {
+      "method": "SL.appConfiguration.setConfig",
+      "scope": "collection",
+      "admin": true,
+      "note": "The four answers go under `defaults`. setConfig replaces the whole saved value: read it first and keep `kinds` as it is."
+    }
+  },
+  "tunable": {
+    "description": "Choices that can be changed at any time. They live under `defaults` (every kind), under `kinds.<kind key>` (one kind) or, in an exhibit's own saved value, under `display` (one exhibit). The nearest one wins, choice by choice.",
+    "fields": [
+      {
+        "name": "layout",
+        "description": "Whether the picture or the words lead the page.",
+        "type": "select",
+        "options": [
+          { "value": "picture-first", "label": "Picture first" },
+          { "value": "text-first", "label": "Words first" }
+        ]
+      },
+      { "name": "showGallery", "description": "Show the other pictures under the main one.", "type": "boolean" },
+      { "name": "showKind", "description": "Show the kind above the name.", "type": "boolean" },
+      { "name": "showRef", "description": "Show the business's own number for the exhibit.", "type": "boolean" },
+      { "name": "featured", "description": "Keys of the details shown large under the name, in order (at most 4). Kind or exhibit level only.", "type": "array" },
+      { "name": "hidden", "description": "Keys of the details left off the page. Kind or exhibit level only.", "type": "array" }
+    ]
+  }
+}

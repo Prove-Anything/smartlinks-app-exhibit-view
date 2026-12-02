@@ -1,0 +1,66 @@
+{
+  "$schema": "https://smartlinks.app/schemas/app-manifest-v1.json",
+  "meta": {
+    "name": "Visitor page",
+    "description": "The page a visitor sees for one exhibit: its picture and gallery, name, short description and the details its kind has. Display settings per kind of exhibit, and per exhibit.",
+    "version": "0.1.0",
+    "platformRevision": "R5",
+    "moduleFormat": "dual",
+    "sharedDependencies": "v7",
+    "cssBaseline": "v1",
+    "respectsHostTheme": true,
+    "themeTokens": "v1",
+    "appId": "exhibit-view",
+    "globals": {
+      "registry": "__SMARTLINKS__",
+      "containers": "SmartLinksContainers__exhibitView"
+    }
+  },
+  "admin": "app.admin.json",
+  "publicViews": [
+    {
+      "id": "exhibit",
+      "title": "One exhibit",
+      "route": "/",
+      "params": { "required": ["collectionId", "productId"] }
+    }
+  ],
+  "adminViews": [
+    {
+      "id": "display",
+      "title": "Visitor page",
+      "path": "/",
+      "icon": "panels-top-left",
+      "description": "How exhibits are shown to visitors: the settings every kind starts from, and each kind's own. Opened for one exhibit (productId), it sets how that exhibit is shown.",
+      "params": { "productId": "an exhibit's id (a product id), to set how that one exhibit is shown" }
+    },
+    {
+      "id": "kind",
+      "title": "One kind",
+      "path": "/kinds/{kindKey}",
+      "icon": "shapes",
+      "group": "record",
+      "within": "display",
+      "params": { "kindKey": "the kind's key (a value of the exhibit-kind facet)" },
+      "description": "How exhibits of one kind are shown: which details sit at the top, the layout and the gallery."
+    }
+  ],
+  "containers": {
+    "files": {
+      "js": { "umd": "containers.umd.js", "esm": "containers.esm.js" },
+      "css": "containers.css"
+    },
+    "components": [
+      {
+        "name": "PublicContainer",
+        "description": "The visitor's page for one exhibit, drawn from the product and its kind's details.",
+        "audience": "public",
+        "scope": "product",
+        "props": {
+          "required": ["collectionId", "appId", "productId"],
+          "optional": ["proofId", "lang", "className"]
+        }
+      }
+    ]
+  }
+}

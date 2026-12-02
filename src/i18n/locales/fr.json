@@ -1,0 +1,19 @@
+{
+  "common.retry": "Réessayer",
+  "exhibit.details": "Détails",
+  "exhibit.reference": "Référence",
+  "exhibit.notOnShow": "Pas exposé en ce moment",
+  "exhibit.onLoan": "Pas exposé en ce moment : en prêt",
+  "exhibit.gone": "N'est plus exposé",
+  "exhibit.pictureOf": "Image {{n}} sur {{total}}",
+  "exhibit.showPicture": "Afficher l'image {{n}}",
+  "exhibit.yes": "Oui",
+  "exhibit.no": "Non",
+  "state.loading": "Chargement",
+  "state.notFound.title": "Cette page est introuvable",
+  "state.notFound.body": "Elle a peut-être été déplacée ou retirée. Essayez de scanner à nouveau l'étiquette.",
+  "state.failed.title": "La page ne s'est pas chargée",
+  "state.failed.body": "Vérifiez votre connexion, puis réessayez.",
+  "state.none.title": "Rien à afficher pour l'instant",
+  "state.none.body": "Cette page s'ouvre depuis une étiquette. Scannez le code QR ou approchez votre téléphone de l'étiquette à côté de ce que vous regardez."
+}

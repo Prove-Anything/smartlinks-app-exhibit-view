@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+/* SmartLinks host theme preset (theme tokens v1): surface / on-primary / font-heading / font-body
+   utilities. Before tokens.css so the app's own mapping (host token → app palette) wins. */
+@import "@proveanything/smartlinks/theme.css";
+@import "./tokens.css";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--sl-font-body, var(--font-family));
+    /* The viewer's text-size preference, set by the host. */
+    font-size: calc(1rem * var(--sl-font-scale, 1));
+  }
+
+  h1, h2, h3 {
+    font-family: var(--sl-font-heading, var(--sl-font-body, var(--font-family)));
+  }
+}
+
+/* Viewer preferences the host passes on (the SDK applies them — no postMessage code needed). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+[data-contrast="high"] {
+  --border: 0 0% 20%;
+}
+
+/* Tailwind 4 resets buttons to the browser default cursor; restore the pointer so clickable things
+   look clickable (Tailwind upgrade guide). Disabled buttons keep the default cursor. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

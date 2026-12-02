@@ -1,0 +1,19 @@
+{
+  "common.retry": "Erneut versuchen",
+  "exhibit.details": "Details",
+  "exhibit.reference": "Referenz",
+  "exhibit.notOnShow": "Zurzeit nicht ausgestellt",
+  "exhibit.onLoan": "Zurzeit nicht ausgestellt: als Leihgabe unterwegs",
+  "exhibit.gone": "Nicht mehr ausgestellt",
+  "exhibit.pictureOf": "Bild {{n}} von {{total}}",
+  "exhibit.showPicture": "Bild {{n}} anzeigen",
+  "exhibit.yes": "Ja",
+  "exhibit.no": "Nein",
+  "state.loading": "Wird geladen",
+  "state.notFound.title": "Diese Seite wurde nicht gefunden",
+  "state.notFound.body": "Sie wurde vielleicht verschoben oder entfernt. Scannen Sie das Etikett noch einmal.",
+  "state.failed.title": "Die Seite wurde nicht geladen",
+  "state.failed.body": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "state.none.title": "Hier gibt es noch nichts zu sehen",
+  "state.none.body": "Diese Seite öffnet sich über ein Etikett. Scannen Sie den QR-Code oder halten Sie Ihr Telefon an das Etikett neben dem, was Sie gerade ansehen."
+}

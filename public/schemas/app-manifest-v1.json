@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://smartlinks.app/schemas/app-manifest-v1.json",
+  "title": "SmartLinks App Manifest",
+  "description": "Public discovery manifest for a SmartLinks microapp. Contains identity metadata, widget/container asset declarations, and a pointer to the admin manifest.",
+  "type": "object",
+  "required": ["meta"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URL to this JSON Schema for editor validation and autocompletion."
+    },
+    "meta": {
+      "type": "object",
+      "description": "App identity and versioning.",
+      "required": ["name", "appId"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable app name."
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief description of what this app does."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+",
+          "description": "Semantic version (e.g. 1.0.0)."
+        },
+        "platformRevision": {
+          "type": "string",
+          "enum": ["R1", "R2", "R3", "R4", "R4.7"],
+          "description": "SmartLinks platform revision this app targets. R4.7 introduces per-app namespaced UMD globals and the window.__SMARTLINKS__ registry (see step-13)."
+        },
+        "appId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Unique app identifier (lowercase, hyphens allowed)."
+        },
+        "globals": {
+          "type": "object",
+          "description": "R4.7+: declares the per-app UMD global names and central registry key. Launchers prefer the registry; the named globals are the fallback. See step-13-global-namespacing.md.",
+          "additionalProperties": false,
+          "properties": {
+            "registry": {
+              "type": "string",
+              "description": "Window key for the central registry (always '__SMARTLINKS__' in R4.7)."
+            },
+            "widgets": { "type": "string", "description": "Window key for the widgets UMD global (e.g. SmartLinksWidgets__myApp)." },
+            "containers": { "type": "string", "description": "Window key for the containers UMD global." },
+            "mobileAdmin": { "type": "string", "description": "Window key for the mobile-admin UMD global." }
+          }
+        }
+      }
+    },
+    "admin": {
+      "type": "string",
+      "description": "Relative path to the admin manifest file (e.g. 'app.admin.json'). Loaded on-demand by admin orchestrators."
+    },
+    "widgets": {
+      "$ref": "#/$defs/embeddableBundle",
+      "description": "Widget bundle assets and component definitions. Widgets are lightweight preview components (~10KB) loaded immediately in the parent React tree."
+    },
+    "containers": {
+      "$ref": "#/$defs/embeddableBundle",
+      "description": "Container bundle assets and component definitions. Containers are the full public app experience (~150KB+) lazy-loaded on demand. Containers are the PRIMARY public surface; the iframe app is a fallback."
+    },
+    "mobileAdmin": {
+      "oneOf": [
+        { "$ref": "#/$defs/embeddableBundle" },
+        { "type": "null" }
+      ],
+      "description": "Mobile admin container bundle assets and component definitions. A mobile-first admin/operator experience for in-the-field workflows (scan, verify, authorise, check-in). Embedded in Capacitor shells or PWAs. Separate from setup admin (which stays in the iframe). Set to `null` to explicitly mark this app as having deliberately opted out — it is rare and only needed when admins/operators perform physical-world actions in the field."
+    }
+  },
+  "$defs": {
+    "embeddableBundle": {
+      "type": "object",
+      "required": ["files", "components"],
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "type": "object",
+          "required": ["js"],
+          "additionalProperties": false,
+          "properties": {
+            "js": {
+              "type": "object",
+              "required": ["umd", "esm"],
+              "additionalProperties": false,
+              "properties": {
+                "umd": {
+                  "type": "string",
+                  "description": "Relative path to the UMD bundle."
+                },
+                "esm": {
+                  "type": "string",
+                  "description": "Relative path to the ESM bundle."
+                }
+              }
+            },
+            "css": {
+              "type": ["string", "null"],
+              "description": "Relative path to the CSS bundle, or null if no custom CSS is generated. Most apps using Tailwind/shadcn from the parent will have null here."
+            }
+          }
+        },
+        "components": {
+          "type": "array",
+          "description": "Component definitions exposed by this bundle.",
+          "items": {
+            "$ref": "#/$defs/componentDefinition"
+          }
+        }
+      }
+    },
+    "componentDefinition": {
+      "type": "object",
+      "required": ["name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Export name of the React component (must match the named export in the bundle)."
+        },
+        "description": {
+          "type": "string",
+          "description": "What this component does."
+        },
+        "sizes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["compact", "standard", "large"]
+          },
+          "description": "Supported display sizes. Relevant for widgets; omit for containers."
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["nfc", "nfc-advanced", "rfid", "qr", "camera", "keyboard", "geolocation", "push"]
+          },
+          "description": "Hardware/feature capabilities this component needs or can use. Used by the SmartLinks Mobile launcher to filter availability and request permissions. Applies primarily to mobileAdmin components."
+        },
+        "offline": {
+          "type": "boolean",
+          "description": "Set to true if this component queues writes locally and needs offline sync support. Applies to mobileAdmin components."
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "required": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Props that must be provided."
+            },
+            "optional": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Props that may be provided."
+            }
+          },
+          "description": "Prop requirements for this component."
+        },
+        "settings": {
+          "type": "object",
+          "description": "JSON Schema describing configurable settings for this component. Enables AI orchestrators and schema-form renderers to auto-generate a settings UI."
+        }
+      }
+    }
+  }
+}

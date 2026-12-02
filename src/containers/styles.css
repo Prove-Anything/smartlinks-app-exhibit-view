@@ -1,0 +1,51 @@
+/*
+ * Styles for the embedded visitor page (the containers bundle), shipped as dist/containers.css and
+ * declared in the manifest (containers.files.css) so the host loads it with the bundle.
+ *
+ * The host mounts this component INSIDE ITS OWN PAGE, which already has a reset and its own styles.
+ * So this sheet:
+ *   - has no reset (Tailwind's theme + utilities only, no preflight);
+ *   - is scoped: vite.config.container.ts prefixes every rule with .exhibit-view, the wrapper
+ *     PublicContainer renders, so it styles this page and nothing of the host's;
+ *   - only carries the classes the visitor's page uses (the @source lines), not the admin screens';
+ *   - takes its colours and fonts from the host's theme tokens (tokens.css maps them), with the app's
+ *     own palette as the fallback.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@proveanything/smartlinks/theme.css";
+@import "../tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@source "../components/exhibit";
+@source "../pages/ExhibitPage.tsx";
+
+/* What index.css's base layer gives the page, applied to the wrapper instead of <body>. The background
+   is left to the host: this is a piece of its page. */
+.exhibit-view {
+  color: var(--color-foreground);
+  font-family: var(--sl-font-body, inherit);
+  line-height: 1.5;
+}
+.exhibit-view h1,
+.exhibit-view h2 {
+  font-family: var(--sl-font-heading, var(--sl-font-body, inherit));
+}
+.exhibit-view *,
+.exhibit-view *::before,
+.exhibit-view *::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--color-border);
+}
+.exhibit-view img {
+  max-width: 100%;
+}
+.exhibit-view button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+}
