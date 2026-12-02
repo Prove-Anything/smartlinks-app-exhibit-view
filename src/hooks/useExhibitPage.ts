@@ -39,7 +39,7 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
   const on = !!collectionId && !!productId;
 
   const productQ = useQuery({
-    queryKey: ['exhibit-view', 'product', collectionId, productId],
+    queryKey: ['smartlinks-app-exhibit-view', 'product', collectionId, productId],
     queryFn: async () => (await SL.products.get(collectionId!, productId!)) as unknown as ExhibitProduct,
     enabled: on,
     retry: (count, e) => !isNotFound(e) && count < 2,
@@ -52,21 +52,21 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
 
   // The settings are read alongside the product, not after it: one round of waiting, not two.
   const fieldsQ = useQuery({
-    queryKey: ['exhibit-view', 'exhibits-config', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'exhibits-config', collectionId],
     queryFn: () => configOrEmpty<ExhibitsConfig>({ collectionId: collectionId!, appId: EXHIBITS_APP_ID }),
     enabled: on,
     retry: 1,
     staleTime: 60_000,
   });
   const collectionQ = useQuery({
-    queryKey: ['exhibit-view', 'display', collectionId, appId],
+    queryKey: ['smartlinks-app-exhibit-view', 'display', collectionId, appId],
     queryFn: () => configOrEmpty<CollectionDisplayConfig>({ collectionId: collectionId!, appId }),
     enabled: on,
     retry: 1,
     staleTime: 60_000,
   });
   const ownQ = useQuery({
-    queryKey: ['exhibit-view', 'display', collectionId, appId, productId],
+    queryKey: ['smartlinks-app-exhibit-view', 'display', collectionId, appId, productId],
     queryFn: () => configOrEmpty<ExhibitDisplayConfig>({ collectionId: collectionId!, appId, productId: productId! }),
     enabled: on,
     retry: 1,
@@ -74,7 +74,7 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
   });
   // The kind's name, when the product read gave only its key.
   const kindNameQ = useQuery({
-    queryKey: ['exhibit-view', 'kind-name', collectionId, kind?.key],
+    queryKey: ['smartlinks-app-exhibit-view', 'kind-name', collectionId, kind?.key],
     queryFn: async () => {
       const res = (await SL.facets.publicGetValue(collectionId!, KIND_FACET, kind!.key)) as { item?: { name?: string } } | undefined;
       return res?.item?.name ?? null;

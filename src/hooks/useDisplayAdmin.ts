@@ -48,8 +48,8 @@ export interface Wording {
   many: string;
 }
 
-const facetKey = (collectionId?: string) => ['exhibit-view', 'admin', 'kind-facet', collectionId];
-const exhibitsConfigKey = (collectionId?: string) => ['exhibit-view', 'admin', 'exhibits-config', collectionId];
+const facetKey = (collectionId?: string) => ['smartlinks-app-exhibit-view', 'admin', 'kind-facet', collectionId];
+const exhibitsConfigKey = (collectionId?: string) => ['smartlinks-app-exhibit-view', 'admin', 'exhibits-config', collectionId];
 
 /** Every kind of exhibit the collection has, whoever made it, and the business's word for its exhibits. */
 export const useKinds = (collectionId: string | undefined) => {
@@ -110,7 +110,7 @@ export const useKinds = (collectionId: string | undefined) => {
 /** The collection's exhibits (the first couple of hundred are plenty to find one to preview with). */
 export const useExhibits = (collectionId: string | undefined) =>
   useQuery({
-    queryKey: ['exhibit-view', 'admin', 'exhibits', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'admin', 'exhibits', collectionId],
     queryFn: async (): Promise<ExhibitProduct[]> => {
       const res = (await SL.products.query(collectionId!, { query: { schemaType: [SCHEMA_TYPE] }, page: { limit: 200, offset: 0 } } as never, true)) as unknown;
       const items = Array.isArray(res) ? res : ((res as { items?: unknown[] })?.items ?? []);
@@ -141,7 +141,7 @@ export const madeUpExhibit = (kind: Kind): ExhibitProduct => ({
 
 export const useAdminProduct = (collectionId: string | undefined, productId: string | undefined) =>
   useQuery({
-    queryKey: ['exhibit-view', 'admin', 'product', collectionId, productId],
+    queryKey: ['smartlinks-app-exhibit-view', 'admin', 'product', collectionId, productId],
     queryFn: async () => {
       // Its facts may have been changed a moment ago, on the Overview screen next door.
       forget(`/products/${encodeURIComponent(productId!)}`);
@@ -154,8 +154,8 @@ export const useAdminProduct = (collectionId: string | undefined, productId: str
 
 // --- This app's settings -----------------------------------------------------------------------------
 
-const collectionKey = (collectionId?: string, appId?: string) => ['exhibit-view', 'admin', 'display', collectionId, appId];
-const exhibitKey = (collectionId?: string, appId?: string, productId?: string) => ['exhibit-view', 'admin', 'display', collectionId, appId, productId];
+const collectionKey = (collectionId?: string, appId?: string) => ['smartlinks-app-exhibit-view', 'admin', 'display', collectionId, appId];
+const exhibitKey = (collectionId?: string, appId?: string, productId?: string) => ['smartlinks-app-exhibit-view', 'admin', 'display', collectionId, appId, productId];
 
 export const useCollectionDisplay = (collectionId: string | undefined, appId: string) =>
   useQuery({
