@@ -10,11 +10,11 @@
     "cssBaseline": "v1",
     "respectsHostTheme": true,
     "themeTokens": "v1",
-    "appId": "exhibit-view",
+    "appId": "smartlinks-app-exhibit-view",
     "globals": {
       "registry": "__SMARTLINKS__",
-      "widgets": "SmartLinksWidgets__exhibitView",
-      "containers": "SmartLinksContainers__exhibitView"
+      "widgets": "SmartLinksWidgets__smartlinksAppExhibitView",
+      "containers": "SmartLinksContainers__smartlinksAppExhibitView"
     }
   },
   "admin": "app.admin.json",

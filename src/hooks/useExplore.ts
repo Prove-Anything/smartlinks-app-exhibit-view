@@ -31,7 +31,7 @@ export async function exhibitsPage(collectionId: string, query: Record<string, u
 /** Every exhibit, up to MOST_EXHIBITS. `more` says the collection has more than that. */
 export const useAllExhibits = (collectionId: string | undefined) =>
   useQuery({
-    queryKey: ['exhibit-view', 'explore', 'exhibits', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'explore', 'exhibits', collectionId],
     queryFn: async () => {
       const exhibits: ExhibitProduct[] = [];
       let more = true;
@@ -50,7 +50,7 @@ export const useAllExhibits = (collectionId: string | undefined) =>
 /** A few exhibits for a panel: one page, narrowed to a kind when asked. */
 export const useSomeExhibits = (collectionId: string | undefined, kindKey: string | undefined, limit: number) =>
   useQuery({
-    queryKey: ['exhibit-view', 'panel', 'exhibits', collectionId, kindKey ?? null, limit],
+    queryKey: ['smartlinks-app-exhibit-view', 'panel', 'exhibits', collectionId, kindKey ?? null, limit],
     queryFn: async () => (await exhibitsPage(collectionId!, kindKey ? { facetEquals: { [KIND_FACET]: kindKey } } : {}, limit)).items,
     enabled: !!collectionId,
     retry: 1,
@@ -60,7 +60,7 @@ export const useSomeExhibits = (collectionId: string | undefined, kindKey: strin
 /** The kinds, by name. An empty list when none has been added, or when they can't be read. */
 export function useKindsPublic(collectionId: string | undefined) {
   const valuesQ = useQuery({
-    queryKey: ['exhibit-view', 'kinds', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'kinds', collectionId],
     queryFn: async () => {
       try {
         const res = (await SL.facets.publicListValues(collectionId!, KIND_FACET)) as { items?: Array<{ key?: string; name?: string; icon?: string | null }> } | undefined;
@@ -77,7 +77,7 @@ export function useKindsPublic(collectionId: string | undefined) {
   });
   // The same read (and the same cache) as the exhibit's own page.
   const configQ = useQuery({
-    queryKey: ['exhibit-view', 'exhibits-config', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'exhibits-config', collectionId],
     queryFn: () => configOrEmpty<ExhibitsConfig>({ collectionId: collectionId!, appId: EXHIBITS_APP_ID }),
     enabled: !!collectionId,
     retry: 1,
@@ -104,7 +104,7 @@ export function useKindsPublic(collectionId: string | undefined) {
 /** This app's settings for the collection: what a card shows follows each kind's display settings. */
 export const useDisplayPublic = (collectionId: string | undefined, appId: string) =>
   useQuery({
-    queryKey: ['exhibit-view', 'display', collectionId, appId],
+    queryKey: ['smartlinks-app-exhibit-view', 'display', collectionId, appId],
     queryFn: () => configOrEmpty<CollectionDisplayConfig>({ collectionId: collectionId!, appId }),
     enabled: !!collectionId,
     retry: 1,
@@ -114,7 +114,7 @@ export const useDisplayPublic = (collectionId: string | undefined, appId: string
 /** How many exhibits each kind has, or null when that can't be asked (then every kind is offered). */
 export const useKindCounts = (collectionId: string | undefined) =>
   useQuery({
-    queryKey: ['exhibit-view', 'kind-counts', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'kind-counts', collectionId],
     queryFn: async (): Promise<Record<string, number> | null> => {
       try {
         const res = (await SL.facets.publicQuery(collectionId!, { facetKeys: [KIND_FACET], query: { schemaType: [SCHEMA_TYPE] } } as never)) as
@@ -136,7 +136,7 @@ export const useKindCounts = (collectionId: string | undefined) =>
 /** The places a visitor may see. An empty list when there are none, or when they can't be read. */
 export const usePlaces = (collectionId: string | undefined) =>
   useQuery({
-    queryKey: ['exhibit-view', 'places', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'places', collectionId],
     queryFn: async (): Promise<Place[]> => {
       const res = (await SL.containers.publicList(collectionId!, { containerType: PLACE_TYPE, limit: 500 } as never)) as
         | { containers?: Array<{ id?: string; containerType?: string; name?: string; ref?: string; description?: string; parentContainerId?: string; deletedAt?: unknown }> }
@@ -161,7 +161,7 @@ export const usePlaces = (collectionId: string | undefined) =>
 export function usePlaceProductIds(collectionId: string | undefined, placeIds: string[]) {
   const results = useQueries({
     queries: placeIds.map((id) => ({
-      queryKey: ['exhibit-view', 'place-items', collectionId, id],
+      queryKey: ['smartlinks-app-exhibit-view', 'place-items', collectionId, id],
       queryFn: async (): Promise<string[]> => {
         const res = (await SL.containers.publicListItems(collectionId!, id, { limit: 500 })) as { items?: Array<{ productId?: string; removedAt?: unknown }> } | undefined;
         return (res?.items ?? []).filter((i) => !!i && !i.removedAt && typeof i.productId === 'string').map((i) => i.productId!);

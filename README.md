@@ -8,7 +8,8 @@ Exhibits themselves (name, pictures, kind, details, status) are managed in Core 
 apps and are not part of it.
 
 Version 0.2.0 (2026-12-02). Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
-**Not published and not released:** it is not in Forge and not installed for any collection.
+**In Forge since 2026-12-02** (imported by hand under the id `smartlinks-app-exhibit-view`; 0.1.1, the first
+version, was released to beta from there). **0.2.0 has not been released from Forge.**
 
 ## What it does
 
@@ -167,9 +168,17 @@ place); `room-broken` (its contents always fail).
 
 ## Still open
 
-1. **Not registered anywhere, not released.** It is not in Forge. To appear under "Content and display" in
-   Core Exhibits it must be installed with the product-level flag on; that is set when it is published, not
-   in the manifest.
+1. **0.2.0 is not released.** It is on `main`; releasing it is done in Forge. To appear under "Content and
+   display" in Core Exhibits the app must be installed with the product-level flag on; that is set when it is
+   published, not in the manifest.
+   **The app's id:** `exhibit-view` was the id agreed on 2026-12-02, but the Forge import gave it the
+   repository's name, `smartlinks-app-exhibit-view`, and wrote that into the manifest and the code. This
+   version keeps Forge's id. If `exhibit-view` is still wanted, it is a rename in Forge while the app is
+   unreleased beyond beta.
+   **A fault in the 0.1.1 beta:** that rename also changed the embedded page's wrapper class, but not the
+   stylesheet that is scoped to it, so the embedded exhibit page in 0.1.1 has lost its styling. Fixed here:
+   the wrapper class is `exhibit-view` again (it is a stylesheet class, not the app's id) and must stay the
+   scope the two `vite.config.*` files give the stylesheets.
 2. **Not run for real yet:** inside the real Portal or Hub (only the pretend one, which runs the source with
    the dev stylesheet, not the built bundles); against a real collection with sign-in; framed inside Core
    Exhibits. Only the stand-in API so far. The first real run should check that Portal passes `links` and the

@@ -57,6 +57,8 @@ export const PublicContainer: React.FC<SmartLinksContainerProps> = (props) => {
   const host = useMemo<Host>(() => ({ links: usable, onNavigate: typeof onNavigate === 'function' ? onNavigate : undefined }), [usable, onNavigate]);
 
   return (
+    // 'exhibit-view' here is the stylesheet's wrapper class, not the app's id: it must stay the scope that
+    // vite.config.container.ts gives containers.css, whatever the app is called.
     <div className={['exhibit-view', className].filter(Boolean).join(' ')}>
       <QueryClientProvider client={containerQueryClient}>
         <HostProvider value={host}>

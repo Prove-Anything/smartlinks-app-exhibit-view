@@ -25,6 +25,7 @@ import { PublicContainer } from '../containers/PublicContainer';
 import { ExploreByKind } from '../widgets/ExploreByKind';
 import { ExhibitsOnShow } from '../widgets/ExhibitsOnShow';
 import type { VisitorLinks } from '../lib/host';
+import { DEFAULT_APP_ID } from '../lib/display';
 
 initializeAPI();
 
@@ -36,7 +37,7 @@ type Screen =
 
 const query = new URLSearchParams(window.location.search);
 const COLLECTION = query.get('collectionId') || 'demo-museum';
-const APP_ID = 'exhibit-view';
+const APP_ID = DEFAULT_APP_ID;
 const LANG = query.get('lang') || undefined;
 
 const strings = (about: Record<string, unknown> | undefined): Record<string, string> => {

@@ -15,7 +15,7 @@
 import type { FieldDef } from '@/lib/exhibit';
 
 /** This app's id when the host doesn't say (it normally does, in the page's address). */
-export const DEFAULT_APP_ID = 'exhibit-view';
+export const DEFAULT_APP_ID = 'smartlinks-app-exhibit-view';
 
 export type Layout = 'picture-first' | 'text-first';
 export const LAYOUTS: Layout[] = ['picture-first', 'text-first'];
