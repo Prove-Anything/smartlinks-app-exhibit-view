@@ -81,10 +81,12 @@ Demo exhibits: `starry-night` (artwork, 3 pictures), `rex` (fossil, in care, one
 
 ## Still open
 
-1. **Names and ids are not confirmed by Glenn.** This app: name "Visitor page", app id `exhibit-view`, folder
-   `smartlinks-app-exhibit-view`. From Core Exhibits, relied on here: `schemaType: "exhibit"`, facet
-   `exhibit-kind`, app id `exhibits`, `data.exhibit.{details, ref, statusKind}`. All of these sit in
-   `src/lib/exhibit.ts`, `src/lib/display.ts` and `public/app.manifest.json`.
+1. **Names and ids to confirm with Glenn.** This app's are my own choice and not confirmed: name "Visitor
+   page", app id `exhibit-view`, folder `smartlinks-app-exhibit-view`. From Core Exhibits, relied on here:
+   app id `exhibits` (the name "Exhibits" is confirmed), and the model behind it, which Glenn has seen but
+   not confirmed piece by piece: `schemaType: "exhibit"`, facet `exhibit-kind`,
+   `data.exhibit.{details, ref, statusKind}`. All of these sit in `src/lib/exhibit.ts`, `src/lib/display.ts`
+   and `public/app.manifest.json`.
 2. **Not registered anywhere.** To appear under "Content and display" in Core Exhibits it must be installed
    with the product-level flag on; that is set when it is published, not in the manifest.
 3. **Not run for real yet:** inside the Portal or Hub as an embedded piece; against a real collection with
