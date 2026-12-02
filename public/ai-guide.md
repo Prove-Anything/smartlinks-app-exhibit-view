@@ -4,8 +4,10 @@ This file is read by AI helpers alongside `app.manifest.json` and `app.admin.jso
 
 ## What it is
 
-The **Visitor page** is the page a visitor sees for one exhibit: its pictures, name, short description and
-the details of its kind. It also has the settings screens that decide how that page looks.
+The **Visitor page** is what a visitor sees of a collection's exhibits: the page for one exhibit (its pictures,
+name, short description and the details of its kind), Explore (every exhibit that is on show, by kind, by
+place or by searching) and panels for a home page. It also has the settings screens that decide how exhibits
+are shown.
 
 It shows facts only. It does **not** own them: an exhibit's name, pictures, kind, details and status are
 managed in the Exhibits admin. Long stories, timelines and games are other pieces and are not part of this
@@ -60,7 +62,23 @@ How a page's look is worked out, choice by choice, nearest first:
 2. its kind's entry under `kinds`,
 3. `defaults`,
 4. built in: picture first, other pictures shown, kind shown, own number hidden, the kind's first two public
-   details at the top.
+   details at the top, a position's two numbers (latitude, longitude) not shown, picture cards for a list.
+
+### An exhibit that lists others
+
+A viewpoint lists what you can see from it; a showcase lists its objects. The list itself
+(`product.data.exhibit.includes`) and its heading (the kind's `listHeading`) are set in Exhibits. This app
+draws it under the exhibit's own facts, and only decides **how**: the choice `listLayout`, saved like any
+other choice (usually on the kind, for example `"kinds": { "viewpoint": { "listLayout": "icons" } }`).
+
+| `listLayout` | On screen | What it is |
+| --- | --- | --- |
+| `cards` (built in) | Picture cards | its picture where it has one, otherwise its icon; its name and short description |
+| `icons` | Icon cards | a small icon, its name and a line of description; good for a long list |
+| `list` | A plain list | one to a row |
+
+A listed exhibit that isn't on show, or no longer exists, is left out; with none left there is no list.
+Tapping one opens that exhibit, and its page offers the way back ("Back to East view").
 
 `featured` holds at most 4 keys. A key that is no longer in the kind's list is ignored.
 
@@ -97,12 +115,43 @@ kind's first two public details when nothing has been saved) rather than from an
 | Screen | Address | For |
 | --- | --- | --- |
 | Visitor's page | `index.html#/?collectionId=…&productId=…` | one exhibit, as a visitor sees it |
+| Explore | `index.html#/explore?collectionId=…` (optional `kind`, `place`) | every exhibit that is on show, by kind, by place or by searching |
 | Settings | `admin.html#/?collectionId=…` | every kind, and the list of kinds |
 | One kind | `admin.html#/kinds/<kind key>?collectionId=…` | which details go where for that kind |
 | One exhibit | `admin.html#/?collectionId=…&productId=…` | the usual way, or its own way |
 
-The same page is also built as an embedded piece (`PublicContainer` in `containers.umd.js`) for hosts that
-draw it inside their own page.
+The same screens are also built as an embedded piece (`PublicContainer` in `containers.umd.js`) for hosts that
+draw them inside their own page.
+
+### What a guide is told
+
+A site's voice or text guide learns what the visitor is looking at from the screen itself, in words. This
+app supplies them on an exhibit's page (name, kind, whether it is on show, description, each detail the page
+shows as "Label: value", and the list of other exhibits under its heading) and on Explore (what it is
+narrowed to and the names in view). It follows the display settings: a detail set to "not shown" is not told
+to the guide either, and the details "at the top" come first. Nothing kept inside the business is ever
+included. There is nothing to switch on.
+
+### Explore
+
+Explore lists exhibits that are on show. One that is in care, on loan or withdrawn is left out of the lists
+(searching still finds it, marked "Not on show"), and a kind with nothing on show is not offered. "By place"
+appears only when the collection has public places. There is nothing to set up: it follows the kinds and
+places the business already has, and each kind's display settings.
+
+Explore is what opens when another part of the site asks to "browse" (optionally one kind) or to see a
+"place". The exhibit's page shows "Find where it is" only when the site has something that can answer
+that (a map, for instance); if it has none, the button is not there, and that is not a fault.
+
+### Panels for a home page
+
+| Panel | What it shows | Its settings |
+| --- | --- | --- |
+| Explore by kind | the kinds that have something on show; tapping one opens Explore narrowed to it | none |
+| On show | a few exhibits that are on show, to swipe through | `kind` (only one kind), `count` (1 to 12) |
+
+A panel with nothing to show does not appear at all. If a business asks why a panel is missing, check that
+something of that kind is on show.
 
 ## If something looks wrong
 
@@ -111,4 +160,8 @@ draw it inside their own page.
 | A detail is missing from the page | it has no value, it is marked private, or it is set to "Not shown" | check the value in Exhibits, then the kind's and the exhibit's settings |
 | A change to a kind did not reach one exhibit | that exhibit is set to "Its own way" | set it back to "The usual way", or change it on its own screen |
 | No details at all | the exhibit has no kind, or the product is not an exhibit | give it a kind in Exhibits |
+| An exhibit is missing from another's list | it isn't on show, or it was removed | change its status in Exhibits, or take it off the list there |
+| A card in a list shows its kind's icon, not its own | it has no icon of its own, or the page it is on doesn't load Font Awesome | give it an icon in Exhibits |
+| No "See it in the camera view" | the exhibit has no latitude and longitude, or the site has nothing that shows a camera view | not a fault; add its position in Exhibits |
+| The site's guide doesn't mention a detail | the detail is set to "not shown", is empty, or is marked private in Exhibits | show it on the kind's settings screen, or fill it in in Exhibits |
 | "Not on show at the moment" | its status in Exhibits is not "on show" | change the status in Exhibits |

@@ -16,7 +16,7 @@ const statusOf = (e: unknown): number | undefined => {
 export const isNotFound = (e: unknown): boolean => statusOf(e) === 404;
 
 /** A config nobody has saved yet is the default, not an error. */
-async function configOrEmpty<T extends object>(opts: { collectionId: string; appId: string; productId?: string; admin?: boolean }): Promise<T> {
+export async function configOrEmpty<T extends object>(opts: { collectionId: string; appId: string; productId?: string; admin?: boolean }): Promise<T> {
   try {
     return ((await SL.appConfiguration.getConfig(opts as never)) ?? {}) as T;
   } catch (e) {
@@ -33,6 +33,10 @@ export interface ExhibitPage {
   kindName?: string;
   fields: FieldDef[];
   settings: DisplaySettings;
+  /** Core Exhibits' settings, when they could be read: each kind's icon and the heading for its lists. */
+  config?: ExhibitsConfig;
+  /** This collection's display settings, when they could be read: how each kind's exhibits are shown. */
+  display?: CollectionDisplayConfig;
 }
 
 export function useExhibitPage(collectionId: string | undefined, productId: string | undefined, appId: string): ExhibitPage {
@@ -112,5 +116,7 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
     kindName: kind?.name ?? kindNameQ.data ?? undefined,
     fields,
     settings,
+    config: fieldsQ.data,
+    display: collectionQ.data,
   };
 }

@@ -5,7 +5,7 @@ import { ArrowLeft, Check, RefreshCw, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
-import { MAX_FEATURED, placementOf, type DisplaySettings, type Layout, type Placement } from '@/lib/display';
+import { MAX_FEATURED, placementOf, type DisplaySettings, type Layout, type ListLayout, type Placement } from '@/lib/display';
 import type { FieldDef } from '@/lib/exhibit';
 import { cn } from '@/lib/utils';
 
@@ -95,6 +95,20 @@ export const LayoutPicker = ({ value, onChange }: { value: Layout; onChange: (v:
 );
 
 // --- On / off ------------------------------------------------------------------------------------------
+
+/** How the exhibits an exhibit lists are drawn. */
+export const ListLayoutPicker = ({ value, onChange }: { value: ListLayout; onChange: (v: ListLayout) => void }) => (
+  <ChoiceCards<ListLayout>
+    label="How the list is shown"
+    value={value}
+    onChange={onChange}
+    options={[
+      { value: 'cards', title: 'Picture cards', description: 'Its picture where it has one, otherwise its icon. Then its name and short description.' },
+      { value: 'icons', title: 'Icon cards', description: 'A small icon, its name and a line of description. Good for a long list.' },
+      { value: 'list', title: 'A plain list', description: 'One to a row, with its name and the start of its description.' },
+    ]}
+  />
+);
 
 export const ToggleRow = ({ id, label, hint, checked, onChange }: { id: string; label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) => (
   <div className="flex items-start justify-between gap-4 py-3">

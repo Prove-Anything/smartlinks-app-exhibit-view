@@ -9,7 +9,7 @@ import { cleanChoices, generalOf, hasGeneral, resolveDisplay, type GeneralSettin
 import { isExhibit, kindOf } from '@/lib/exhibit';
 import { GeneralControls, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
 import { Preview } from '@/components/admin/Preview';
-import { KindIcon } from '@/components/admin/KindIcon';
+import { KindIcon } from '@/components/exhibit/KindIcon';
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -67,7 +67,7 @@ export const SettingsHomePage = () => {
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
           <Section title="1. For every kind" hint={`What every ${wording.one}'s page starts from. A kind, or a single ${wording.one}, can be set differently.`}>
-            <GeneralControls idPrefix="general" settings={{ ...general, featured: [], hidden: [] }} onChange={(change) => setDraft(generalOf({ ...general, featured: [], hidden: [], ...change }))} />
+            <GeneralControls idPrefix="general" settings={{ ...general, featured: [], hidden: [], listLayout: 'cards' }} onChange={(change) => setDraft(generalOf({ ...general, featured: [], hidden: [], listLayout: 'cards', ...change }))} />
           </Section>
 
           <Section title="2. Kind by kind" hint="Each kind has its own details. Open a kind to choose which of them sit at the top of the page.">

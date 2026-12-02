@@ -20,6 +20,15 @@ export const DEFAULT_APP_ID = 'smartlinks-app-exhibit-view';
 export type Layout = 'picture-first' | 'text-first';
 export const LAYOUTS: Layout[] = ['picture-first', 'text-first'];
 
+/**
+ * How the exhibits an exhibit lists are drawn (a viewpoint and what you can see from it):
+ *   cards   a picture where it has one, otherwise its icon, then its name and short description
+ *   icons   a small icon, its name and a line of description
+ *   list    a plain list, one to a row
+ */
+export type ListLayout = 'cards' | 'icons' | 'list';
+export const LIST_LAYOUTS: ListLayout[] = ['cards', 'icons', 'list'];
+
 /** What one level may set. Anything left out is taken from the level above. */
 export interface DisplayChoices {
   layout?: Layout;
@@ -33,6 +42,8 @@ export interface DisplayChoices {
   featured?: string[];
   /** Field keys not shown at all. */
   hidden?: string[];
+  /** How the exhibits it lists are drawn. Only matters for an exhibit that lists others. */
+  listLayout?: ListLayout;
 }
 
 /** Every choice made. */
@@ -53,8 +64,10 @@ export interface ExhibitDisplayConfig {
 export const FEATURED_BY_DEFAULT = 2;
 /** More than this at the top stops being "at the top". */
 export const MAX_FEATURED = 4;
+/** The details that say where something is in the world (Core Exhibits' point of interest has them). */
+const POSITION_KEYS = ['latitude', 'longitude'];
 
-const BUILT_IN = { layout: 'picture-first', showGallery: true, showKind: true, showRef: false } as const;
+const BUILT_IN = { layout: 'picture-first', showGallery: true, showKind: true, showRef: false, listLayout: 'cards' } as const;
 
 const strings = (v: unknown): string[] | undefined =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.length > 0) : undefined;
@@ -71,6 +84,7 @@ export const cleanChoices = (raw: unknown): DisplayChoices => {
   if (featured) out.featured = featured;
   const hidden = strings(o.hidden);
   if (hidden) out.hidden = hidden;
+  if (LIST_LAYOUTS.includes(o.listLayout as ListLayout)) out.listLayout = o.listLayout as ListLayout;
   return out;
 };
 
@@ -82,7 +96,9 @@ export const resolveDisplay = (fields: FieldDef[], ...levels: Array<DisplayChoic
   const merged: DisplayChoices = {};
   for (const level of levels) Object.assign(merged, cleanChoices(level));
   const known = new Set(fields.map((f) => f.key));
-  const hidden = (merged.hidden ?? []).filter((k) => known.has(k));
+  // Until someone chooses, a position's two numbers are left off the page: they are there for a map or a
+  // camera view to read, not for a visitor. A business that wants them shown moves them back.
+  const hidden = (merged.hidden ?? POSITION_KEYS).filter((k) => known.has(k));
   const featured = (merged.featured ?? fields.slice(0, FEATURED_BY_DEFAULT).map((f) => f.key))
     .filter((k, i, all) => known.has(k) && !hidden.includes(k) && all.indexOf(k) === i)
     .slice(0, MAX_FEATURED);
@@ -93,6 +109,7 @@ export const resolveDisplay = (fields: FieldDef[], ...levels: Array<DisplayChoic
     showRef: merged.showRef ?? BUILT_IN.showRef,
     featured,
     hidden,
+    listLayout: merged.listLayout ?? BUILT_IN.listLayout,
   };
 };
 
