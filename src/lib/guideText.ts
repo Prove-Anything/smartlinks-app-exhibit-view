@@ -10,7 +10,7 @@
 // Nothing here reads `product.admin`, and no function takes an id to print.
 // =============================================================================
 import { detailsOf, refOf, showStateOf, type Detail, type ExhibitProduct, type FieldDef } from '@/lib/exhibit';
-import type { DisplaySettings } from '@/lib/display';
+import { sectionOn, type DisplaySettings } from '@/lib/display';
 import { showValue } from '@/lib/format';
 
 /** The most a host takes. */
@@ -42,11 +42,14 @@ const detailLine = (d: Detail, lang: string, words: ValueWords): string => {
   return value ? `${d.field.label}: ${value}` : '';
 };
 
-/** The details the page shows, in the page's order: the ones at the top first, then the rest. */
+/**
+ * The details the page shows: the ones at the top first, then the rest. A section the page has switched
+ * off takes its details with it.
+ */
 const shownDetails = (product: ExhibitProduct, fields: FieldDef[], settings: DisplaySettings): Detail[] => {
   const details = detailsOf(product, fields).filter((d) => !settings.hidden.includes(d.field.key));
   const top = settings.featured.map((key) => details.find((d) => d.field.key === key)).filter((d): d is Detail => !!d);
-  return [...top, ...details.filter((d) => !top.includes(d))];
+  return [...(sectionOn(settings, 'top') ? top : []), ...(sectionOn(settings, 'details') ? details.filter((d) => !top.includes(d)) : [])];
 };
 
 export interface ListedWords {
@@ -88,18 +91,18 @@ export const exhibitWords = ({ product, exhibit, kindName, fields, settings, lan
     const state = showStateOf(product);
     lines.push(sentence(state === 'on_show' ? words.onShow : state === 'on_loan' ? words.onLoan : state === 'gone' ? words.gone : words.notOnShow));
   }
-  const description = oneLine(product.description);
+  const description = sectionOn(settings, 'about') ? oneLine(product.description) : '';
   if (description) lines.push(sentence(description));
   if (exhibit) {
     for (const d of shownDetails(product, fields, settings)) {
       const line = detailLine(d, lang, words);
       if (line) lines.push(sentence(line));
     }
-    const ref = settings.showRef ? refOf(product) : undefined;
+    const ref = settings.showRef && sectionOn(settings, 'details') ? refOf(product) : undefined;
     if (ref) lines.push(sentence(`${words.reference}: ${ref}`));
   }
 
-  if (listed && listed.items.length > 0) {
+  if (listed && listed.items.length > 0 && sectionOn(settings, 'listed')) {
     lines.push('', sentence(`${oneLine(listed.heading)}:`));
     for (const item of listed.items) {
       const parts = [oneLine(item.product.name), clip(oneLine(item.product.description), LISTED_DESCRIPTION)];

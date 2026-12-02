@@ -7,7 +7,8 @@ import { useAdminContext } from '@/hooks/useAdminContext';
 import { pickSample, useCollectionDisplay, useExhibits, useKinds, useSaveCollectionDisplay } from '@/hooks/useDisplayAdmin';
 import { cleanChoices, generalOf, hasGeneral, resolveDisplay, type GeneralSettings } from '@/lib/display';
 import { isExhibit, kindOf } from '@/lib/exhibit';
-import { GeneralControls, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { GeneralControls } from '@/components/admin/design';
 import { Preview } from '@/components/admin/Preview';
 import { KindIcon } from '@/components/exhibit/KindIcon';
 
@@ -70,7 +71,7 @@ export const SettingsHomePage = () => {
             <GeneralControls idPrefix="general" settings={{ ...general, featured: [], hidden: [], listLayout: 'cards' }} onChange={(change) => setDraft(generalOf({ ...general, featured: [], hidden: [], listLayout: 'cards', ...change }))} />
           </Section>
 
-          <Section title="2. Kind by kind" hint="Each kind has its own details. Open a kind to choose which of them sit at the top of the page.">
+          <Section title="2. Kind by kind" hint="Each kind has its own details. Open a kind to choose which of them sit at the top of the page, or to give it a page design of its own.">
             {kinds.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 There are no kinds yet. Kinds (artwork, fossil, animal, or your own) are added in Exhibits, under Settings, then Kinds. They appear here as soon as they are.
@@ -95,7 +96,7 @@ export const SettingsHomePage = () => {
                           <span className="block text-sm font-medium text-foreground">{kind.name}</span>
                           <span className="mt-0.5 block text-xs text-muted-foreground">
                             {kind.fields.length === 0 ? 'No details for visitors yet' : top.length ? `At the top: ${top.join(', ')}` : 'Nothing at the top'}
-                            {hasGeneral(choices) && ' · its own layout'}
+                            {hasGeneral(choices) && ' · its own page design'}
                           </span>
                         </span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />

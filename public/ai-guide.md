@@ -123,6 +123,24 @@ kind's first two public details when nothing has been saved) rather than from an
 The same screens are also built as an embedded piece (`PublicContainer` in `containers.umd.js`) for hosts that
 draw them inside their own page.
 
+### Page designs
+
+A page is made of sections: the details at the top, the description, the buttons that lead on, the
+pictures, the other details, and the exhibits it lists. On any of the three settings screens ("For every
+kind", a kind's "2. Its page", one exhibit's "Its own way") a business can:
+
+- start from a ready-made design (Plain, Fine art, Natural history, Historic object, Living things,
+  Transport and engineering, Science and discovery, Photography, Viewpoint or trail), then change anything;
+- choose where the picture goes: leading the page shown whole, leading it as a banner with the name on it,
+  or among the sections with the words first;
+- choose how the page is read: one page, one page with a jump bar, a card at a time, or folded;
+- move sections up and down, switch one off, and give one a name of its own;
+- give the page a colour of its own and choose its lettering.
+
+A design never changes which details are shown: that is "1. Its details" on the kind's screen. A section
+with nothing in it is not drawn. There is no timeline, quote, audio or "did you know" section: an exhibit
+has nowhere to hold those yet.
+
 ### What a guide is told
 
 A site's voice or text guide learns what the visitor is looking at from the screen itself, in words. This
@@ -164,4 +182,7 @@ something of that kind is on show.
 | A card in a list shows its kind's icon, not its own | it has no icon of its own, or the page it is on doesn't load Font Awesome | give it an icon in Exhibits |
 | No "See it in the camera view" | the exhibit has no latitude and longitude, or the site has nothing that shows a camera view | not a fault; add its position in Exhibits |
 | The site's guide doesn't mention a detail | the detail is set to "not shown", is empty, or is marked private in Exhibits | show it on the kind's settings screen, or fill it in in Exhibits |
+| A section is missing from the page | it is switched off, or it has nothing in it (no description, no details at the top) | switch it on under "Its sections", or fill it in in Exhibits |
+| The pictures aren't in the list of sections | the picture leads the page, so it has its place already | choose "Words first" to place the pictures among the sections |
+| A kind didn't take the general design | the kind has a page design of its own | on the kind's screen choose "Same as every kind" |
 | "Not on show at the moment" | its status in Exhibits is not "on show" | change the status in Exhibits |

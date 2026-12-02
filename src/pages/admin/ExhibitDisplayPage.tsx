@@ -9,7 +9,8 @@ import { isNotFound } from '@/hooks/useExhibitPage';
 import { previewListed, useAdminProduct, useCollectionDisplay, useExhibitDisplay, useExhibits, useKinds, useSaveExhibitDisplay } from '@/hooks/useDisplayAdmin';
 import { cleanChoices, hasChoices, place, resolveDisplay, type DisplaySettings } from '@/lib/display';
 import { includesOf, isExhibit, kindOf } from '@/lib/exhibit';
-import { ChoiceCards, DetailPlacer, GeneralControls, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { ChoiceCards, DetailPlacer, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { GeneralControls } from '@/components/admin/design';
 import { Preview } from '@/components/admin/Preview';
 
 interface State {
@@ -92,7 +93,7 @@ export const ExhibitDisplayPage = () => {
   // It lists others when its kind does, or when it has been given a list of its own.
   const lists = exhibit && (!!kind?.listHeading || includesOf(product).length > 0);
   const listed = lists ? { heading: kind?.listHeading ?? 'More to see', items: previewListed(product, exhibitsQ.data, kindsQ.kinds) } : undefined;
-  const steps = ['Its details', 'Layout and pictures', 'Its list'].filter((s) => (s === 'Its details' ? fields.length > 0 : s === 'Its list' ? lists : true));
+  const steps = ['Its details', 'Its page', 'Its list'].filter((s) => (s === 'Its details' ? fields.length > 0 : s === 'Its list' ? lists : true));
   const step = (name: string) => `${steps.indexOf(name) + 2}. ${name}`;
 
   const usualText = !exhibit
@@ -150,7 +151,7 @@ export const ExhibitDisplayPage = () => {
           )}
 
           {state.own && (
-            <Section title={step('Layout and pictures')}>
+            <Section title={step('Its page')}>
               <GeneralControls idPrefix="exhibit" settings={effective} onChange={change} kindNote={exhibit && !!kind} refNote={exhibit} />
             </Section>
           )}

@@ -29,3 +29,7 @@ export const madeUpListed = (): ListedItem[] =>
     name: `${n} example`,
     description: 'A line or two about it, from its short description.',
   }));
+
+/** Is there anything to draw: a list, the shape of one still loading, or the line saying it didn't load? */
+export const hasListed = (l: { items: ListedItem[]; pending?: boolean; failed?: unknown } | undefined): boolean =>
+  !!l && (!!l.pending || !!l.failed || l.items.length > 0);

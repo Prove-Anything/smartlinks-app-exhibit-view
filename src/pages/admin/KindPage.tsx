@@ -1,4 +1,4 @@
-// One kind: which of its details sit at the top, which are left off, and whether it has a layout of its own.
+// One kind: which of its details sit at the top, which are left off, and whether it has a page design of its own.
 // Works from whatever fields the kind has; no kind is known here by name.
 import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -7,12 +7,13 @@ import { AdminPageHeader } from '@proveanything/smartlinks-utils-ui';
 import { useAdminContext } from '@/hooks/useAdminContext';
 import { madeUpExhibit, pickSample, previewListed, useCollectionDisplay, useExhibits, useKinds, useSaveCollectionDisplay } from '@/hooks/useDisplayAdmin';
 import { cleanChoices, generalOf, hasGeneral, place, resolveDisplay, type DisplayChoices, type DisplaySettings } from '@/lib/display';
-import { BackLink, ChoiceCards, DetailPlacer, GeneralControls, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { BackLink, ChoiceCards, DetailPlacer, ListLayoutPicker, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
+import { GeneralControls } from '@/components/admin/design';
 import { Preview } from '@/components/admin/Preview';
 import { KindIcon } from '@/components/exhibit/KindIcon';
 
 interface State {
-  /** The kind has its own layout, gallery, kind line and number, instead of the general ones. */
+  /** The kind has its own page design (picture, sections, colour and the rest), instead of the general one. */
   own: boolean;
   settings: DisplaySettings;
 }
@@ -109,14 +110,14 @@ export const KindPage = () => {
             )}
           </Section>
 
-          <Section title="2. Layout and pictures">
+          <Section title="2. Its page" hint="Where the picture goes, how the page is read, its sections, its colour and lettering.">
             <ChoiceCards<'general' | 'own'>
-              label="Layout and pictures"
+              label="Its page"
               value={state.own ? 'own' : 'general'}
               onChange={(v) => setDraft({ own: v === 'own', settings: effective })}
               options={[
                 { value: 'general', title: 'Same as every kind', description: 'Follows the general settings, and any change made to them.' },
-                { value: 'own', title: 'Its own', description: 'A layout just for this kind.' },
+                { value: 'own', title: 'Its own', description: 'A page design just for this kind.' },
               ]}
             />
             {state.own && (

@@ -7,9 +7,9 @@ Exhibits themselves (name, pictures, kind, details, status) are managed in Core 
 (`C:\code\smartlinks-core-exhibits`). This app only shows them. Long stories, timelines and games are other
 apps and are not part of it.
 
-Version 0.4.0 (2026-12-02). Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
+Version 0.5.0 (2026-12-02). Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
 **In Forge since 2026-12-02** (imported by hand under the id `smartlinks-app-exhibit-view`; 0.1.1, the first
-version, was released to beta from there). **0.2.0, 0.3.0 and 0.4.0 have not been released from Forge.**
+version, was released to beta from there). **0.2.0, 0.3.0, 0.4.0 and 0.5.0 have not been released from Forge.**
 
 ## What it does
 
@@ -57,6 +57,42 @@ showcase and its objects)
   Nothing answers `camera` yet, so it stays hidden until an augmented-reality piece does.
 - The two position numbers are left off the page until someone chooses otherwise (they are for a map or a
   camera view to read). The kind's settings can put them back.
+
+**Page designs** (added in 0.5.0)
+
+Until 0.5.0 every exhibit's page had one shape. Now a page is made of **sections**, and a kind (or one
+exhibit, or every kind at once) chooses how they are put together. The ideas come from the older exhibit
+app (`Prove-Anything/smartlinks-app-exhibit`: templates, sections, display modes, a colour and a font),
+rebuilt on this app's footing: the content stays on the exhibit in Exhibits, and the design is per kind,
+not one for the whole collection.
+
+- **The sections** are what an exhibit already holds: the details at the top, the description, the buttons
+  that lead on, the pictures, the other details, the exhibits it lists. Each can be moved up or down,
+  switched off, and (all but the buttons and the list) given a name of the business's own ("About the work",
+  "Specifications"). A section with nothing in it is never drawn.
+- **How the page is read:** one page; one page with a jump bar (the sections' names at the top, a tap goes
+  there); a card at a time (numbered steps, Next and Back, or a swipe); or folded (each section under its
+  name, a tap opens it, the first starts open). With only one section to show, it is simply shown.
+- **The picture:** leads the page shown whole (nothing cropped), leads it as a banner (across the top,
+  cropped, with the kind and the name laid over it), or comes among the sections when the words lead.
+- **Colour and lettering:** a colour of the page's own (nine to pick from, or any other) for its buttons,
+  links and markers, on top of the site's theme and only for that page; lightened where the page is dark.
+  Lettering: the site's own, classic (serif headings), modern, or friendly (rounder letters where the phone
+  has them). No font is fetched.
+- **Ready-made designs:** Plain, Fine art, Natural history, Historic object, Living things, Transport and
+  engineering, Science and discovery, Photography, Viewpoint or trail. Picking one fills in everything above;
+  any of it can then be changed. It never changes which details are shown: those belong to the kind. The
+  names a design gives sections are in English, like any name a business types.
+- **Where it is set:** the same controls on all three settings screens (every kind, one kind under
+  "2. Its page", one exhibit under "Its own way"), with the preview beside them.
+- **Nothing saved before 0.5.0 changes:** a kind with no design of its own looks exactly as it did.
+- **What a guide is told** follows it: a section that is switched off is not told to the guide either. A
+  section that is folded, or on a card not yet reached, still is: it is on the page.
+
+Saved as more of the same display choices (`src/lib/display.ts`): `hero` (`whole`, `banner`), `mode`
+(`scroll`, `jump`, `cards`, `fold`), `sections` (`[{ id, off }]` of `top`, `about`, `links`, `pictures`,
+`details`, `listed`), `labels`, `accent` (`#rrggbb`, or empty for the site's own) and `type` (`site`,
+`classic`, `modern`, `friendly`).
 
 **What it tells a guide** (added in 0.4.0)
 
@@ -170,6 +206,9 @@ Portal lets the pieces of a site open each other by name, without knowing each o
 | `src/lib/host.ts` | the host's `links` prop, typed locally, and safe ways to ask it |
 | `src/lib/explore.ts`, `src/hooks/useExplore.ts` | Explore's reading, searching and places |
 | `src/lib/guideText.ts`, `src/hooks/useGuideContent.ts` | what a screen tells a guide, in words, and handing it to the SDK |
+| `src/lib/templates.ts`, `src/lib/look.ts` | the ready-made designs; a page's own colour and lettering |
+| `src/components/exhibit/PageSections.tsx` | the sections drawn as one page, with a jump bar, a card at a time, or folded |
+| `src/components/admin/design.tsx` | the page-design controls the three settings screens share |
 | `src/components/exhibit/` | the exhibit page (`ExhibitView`, `Pictures`), the cards and the quiet messages |
 | `src/pages/ExhibitPage.tsx`, `src/hooks/useExhibitPage.ts` | one exhibit's page and its loading |
 | `src/pages/ExplorePage.tsx`, `src/pages/VisitorRoutes.tsx` | Explore, and which screen an address opens |
@@ -227,6 +266,19 @@ place); `room-broken` (its contents always fail).
 - `npm run build`: passes, `smartlinks-doctor` OK with no warnings. Type-check clean. The two built
   stylesheets carry the classes the screens and panels use, every rule scoped to the app's wrapper.
 - In a browser against the stand-in API, phone width (and a wide look at Explore):
+  - **Page designs (0.5.0):** set on the settings screens and then seen on the visitor's page. A design
+    picked for five kinds and saved (Viewpoint or trail, Historic object, Natural history, Transport and
+    engineering, Science and discovery); the picked one is marked, and stops being marked once anything is
+    changed. On a phone: a card at a time (the fossil: numbered steps, Next, Back, a step tapped directly),
+    the jump bar (the artwork: a tap scrolls to that section), folded (the ship model: the first open, a
+    second opened), one page with a banner and the list in the middle (the viewpoint, in the pretend host,
+    with its buttons and a card tapped through to the next exhibit and back). The section controls: one
+    moved up (and its "up" then greyed), one switched off, one renamed, a colour and a lettering chosen,
+    saved, and seen on the page; the guide was then told the page without the section that was off. An
+    exhibit with no kind and nothing saved for it looked as it did in 0.4.0, on a phone and wide. Wide:
+    the picture beside the words (picture first and words first), and a banner with the words under it.
+    Not seen at work: a swipe between cards (no touch in the test browser), the dark page's lighter colour,
+    Science and discovery on a real page (the stand-in has no instrument; seen in the preview only).
   - **Explore on the app's own page:** only on-show exhibits listed; each kind; a kind with nothing and a kind
     that doesn't exist ("Nothing of this kind is on show at the moment"); search by name, by detail, with
     accents, with no result, and finding one not on show; the places list; a room, a floor with its rooms, an
@@ -265,7 +317,7 @@ place); `room-broken` (its contents always fail).
 
 ## Still open
 
-1. **0.2.0, 0.3.0 and 0.4.0 are not released.** They are on `main`; releasing it is done in Forge. To appear under "Content and
+1. **0.2.0, 0.3.0, 0.4.0 and 0.5.0 are not released.** They are on `main`; releasing it is done in Forge. To appear under "Content and
    display" in Core Exhibits the app must be installed with the product-level flag on; that is set when it is
    published, not in the manifest.
    **The app's id:** `exhibit-view` was the id agreed on 2026-12-02, but the Forge import gave it the
@@ -308,5 +360,13 @@ place); `room-broken` (its contents always fail).
     from a framed page; Portal's guide was not run against it. A listed exhibit brings the details its
     kind's settings put at the top, not ones chosen for that one exhibit alone. A list is read only once it
     has loaded: asked in the moment before, the guide gets the exhibit without its list.
-14. `npm run lint` reports 7 errors, all in files copied unchanged from the starter (`useDarkMode`,
+14. **Page designs go as far as what an exhibit holds today.** The older app's richer sections (a timeline, a
+    quote, "did you know", an audio guide, before and after, credits) are not here: an exhibit has nowhere
+    to keep them yet. They need new kinds of detail in Exhibits (a list of dated entries, a quote, a sound
+    file, a pair of pictures); this app would then draw them as sections and tell the guide. Likewise a
+    ready-made design sets the page, not the kind's details: creating "Artist, Date made, Medium" for a new
+    kind is Exhibits' side. The jump bar doesn't stay at the top as the page scrolls (a host's own header
+    could cover it). A page's own colour is not checked against the site's background for contrast beyond
+    the nine offered.
+15. `npm run lint` reports 7 errors, all in files copied unchanged from the starter (`useDarkMode`,
     `useSmartLinksTheme`, `types/smartlinks`). The files written for this app are clean.

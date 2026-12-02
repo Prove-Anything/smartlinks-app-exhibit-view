@@ -23,7 +23,10 @@ export interface ListedExhibitsProps {
   failed?: { text: string; retryLabel: string; retry: () => void };
   /** Left out, the cards are not buttons: there is nowhere to open them (the settings screens' preview). */
   onOpen?: (item: ListedItem) => void;
+  /** Without its heading: the page has drawn one over it (a card, or a section that folds). */
+  bare?: boolean;
 }
+
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 const GRID = 'm-0 grid list-none grid-cols-2 gap-3 p-0 @2xl:grid-cols-3 @4xl:grid-cols-4';
@@ -116,14 +119,16 @@ const Waiting = ({ layout }: { layout: ListLayout }) =>
     </div>
   );
 
-export const ListedExhibits = ({ heading, items, layout, pending, failed, onOpen }: ListedExhibitsProps) => {
+export const ListedExhibits = ({ heading, items, layout, pending, failed, onOpen, bare }: ListedExhibitsProps) => {
   // Nothing to list (none saved, or none of them on show) is not worth a heading.
   if (!pending && !failed && items.length === 0) return null;
   return (
-    <section aria-labelledby="exhibit-listed" className="min-w-0">
-      <h2 id="exhibit-listed" className="m-0 mb-3 text-xl font-semibold leading-tight text-foreground">
-        {heading}
-      </h2>
+    <section aria-label={bare ? heading : undefined} aria-labelledby={bare ? undefined : 'exhibit-listed'} className="min-w-0">
+      {!bare && (
+        <h2 id="exhibit-listed" className="m-0 mb-3 text-xl font-semibold leading-tight text-foreground">
+          {heading}
+        </h2>
+      )}
       {failed ? (
         <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           {failed.text}

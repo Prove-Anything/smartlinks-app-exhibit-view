@@ -29,6 +29,14 @@ export type TranslationKey =
   | 'exhibit.listFailed'
   | 'exhibit.backTo'
   | 'exhibit.back'
+  // The page's sections, and stepping through them
+  | 'section.top'
+  | 'section.about'
+  | 'section.pictures'
+  | 'page.onThisPage'
+  | 'page.next'
+  | 'page.back'
+  | 'page.step'
   // An exhibit as a card
   | 'card.notOnShow'
   // Explore
