@@ -30,7 +30,7 @@ export const PublicContainer: React.FC<SmartLinksContainerProps> = ({ collection
   const address = `/?${initialSearch.toString()}`;
 
   return (
-    <div className={['exhibit-view', className].filter(Boolean).join(' ')}>
+    <div className={['smartlinks-app-exhibit-view', className].filter(Boolean).join(' ')}>
       <QueryClientProvider client={containerQueryClient}>
         <UNSAFE_LocationContext.Provider value={null as never}>
           <UNSAFE_NavigationContext.Provider value={null as never}>
