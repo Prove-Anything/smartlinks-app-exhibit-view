@@ -55,6 +55,21 @@ export type TranslationKey =
   | 'explore.place.failed'
   | 'explore.more'
   | 'explore.failed.title'
+  // What a screen tells a guide that talks to the visitor (never drawn on the page)
+  | 'guide.kind'
+  | 'guide.onShow'
+  | 'guide.explore.everything'
+  | 'guide.explore.kind'
+  | 'guide.explore.kindUnnamed'
+  | 'guide.explore.place'
+  | 'guide.explore.placeIn'
+  | 'guide.explore.places'
+  | 'guide.explore.search'
+  | 'guide.explore.names'
+  | 'guide.explore.kindsOffered'
+  | 'guide.explore.otherKinds'
+  | 'guide.explore.placesOffered'
+  | 'guide.explore.byPlaceToo'
   // Home-page panels
   | 'panel.seeAll'
   // What the page says when it has nothing to draw

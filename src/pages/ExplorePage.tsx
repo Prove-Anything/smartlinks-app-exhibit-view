@@ -13,9 +13,11 @@ import { ArrowLeft, ChevronRight, DoorOpen, MapPin, Search, SearchX, Shapes, Tel
 import { useLanguage } from '@/i18n';
 import { useContextParams, useOpenExhibit } from '@/hooks/useContextParams';
 import { useAllExhibits, useDisplayPublic, useKindsPublic, usePlaceProductIds, usePlaces } from '@/hooks/useExplore';
+import { useGuideContent } from '@/hooks/useGuideContent';
 import { resolveDisplay, type DisplaySettings } from '@/lib/display';
 import type { ExhibitProduct } from '@/lib/exhibit';
 import { kindKeyOf, matches, onShow, placeTree, searchText, withinPlace, type KindInfo, type Place } from '@/lib/explore';
+import { exploreWords } from '@/lib/guideText';
 import { canOpen, open, useHost } from '@/lib/host';
 import { ExhibitCard, ExhibitCardSkeleton } from '@/components/exhibit/ExhibitCard';
 import { KindIcon } from '@/components/exhibit/KindIcon';
@@ -104,6 +106,77 @@ export const ExplorePage = () => {
   const sorted = useMemo(() => [...(all ?? [])].sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '', lang)), [all, lang]);
   const showing = useMemo(() => sorted.filter(onShow), [sorted]);
   const texts = useMemo(() => new Map(sorted.map((e) => [e.id, searchText(e, kindByKey.get(kindKeyOf(e) ?? ''))] as const)), [sorted, kindByKey]);
+
+  // What Explore is showing, in words, for a guide that talks to the visitor: what it is narrowed to and
+  // the names in view. It follows the same branches as the screen below, and says nothing while the screen
+  // is still reading (the host then goes by what it can see).
+  useGuideContent(() => {
+    if (!collectionId || exhibitsQ.isError || exhibitsQ.isPending) return null;
+    const title = t('explore.title');
+    const namesLine = (n: number, names: string) => t('guide.explore.names', { n: String(n), names });
+    const named = (e: ExhibitProduct, withKind: boolean): string => {
+      const name = e.name?.trim();
+      if (!name) return '';
+      const away = t('card.notOnShow');
+      const notes = [withKind ? kindByKey.get(kindKeyOf(e) ?? '')?.name : undefined, onShow(e) ? undefined : away.charAt(0).toLocaleLowerCase(lang) + away.slice(1)].filter(Boolean);
+      return notes.length > 0 ? `${name} (${notes.join(', ')})` : name;
+    };
+    const fuller = exhibitsQ.data?.more ? [t('explore.more')] : [];
+
+    const words = query.trim();
+    if (words) {
+      const found = sorted.filter((e) => matches(texts.get(e.id) ?? '', query));
+      return exploreWords({
+        title,
+        showing: t('guide.explore.search', { query: words }),
+        names: found.map((e) => named(e, true)),
+        namesLine,
+        nothing: t('explore.empty.search', { query: words }),
+      });
+    }
+
+    if (view === 'kind') {
+      const narrowed = kindParam ? kindByKey.get(kindParam) : undefined;
+      const list = kindParam ? showing.filter((e) => kindKeyOf(e) === kindParam) : showing;
+      const others = kinds.filter((k) => k.key !== kindParam && showing.some((e) => kindKeyOf(e) === k.key)).map((k) => k.name);
+      return exploreWords({
+        title,
+        // A kind asked for that has no name here is still never named by its key.
+        showing: !kindParam ? t('guide.explore.everything') : narrowed ? t('guide.explore.kind', { name: narrowed.name }) : t('guide.explore.kindUnnamed'),
+        names: list.map((e) => named(e, !narrowed)),
+        namesLine,
+        nothing: kindParam ? t('explore.empty.kind') : t('explore.empty.all'),
+        choices: [
+          ...(others.length > 0 ? [t(kindParam ? 'guide.explore.otherKinds' : 'guide.explore.kindsOffered', { names: others.join('; ') })] : []),
+          ...(places.length > 0 ? [t('guide.explore.byPlaceToo')] : []),
+          ...fuller,
+        ],
+      });
+    }
+
+    if (placesQ.isPending) return null;
+    if (!placeParam) {
+      const tree = placeTree(places).map(({ place: top, inside }) => (inside.length > 0 ? `${top.name} (${inside.map((p) => p.name).join(', ')})` : top.name));
+      return exploreWords({
+        title,
+        showing: t('guide.explore.places'),
+        nothing: places.length === 0 ? t('explore.empty.places') : undefined,
+        choices: tree.length > 0 ? [t('guide.explore.placesOffered', { names: tree.join('; ') })] : [],
+      });
+    }
+    if (!place) return exploreWords({ title, showing: t('explore.place.missing') });
+    if (inPlace.isPending) return null;
+    const parent = place.parentId ? places.find((p) => p.id === place.parentId) : undefined;
+    return exploreWords({
+      title,
+      showing: parent ? t('guide.explore.placeIn', { name: place.name, parent: parent.name }) : t('guide.explore.place', { name: place.name }),
+      about: place.description ? [place.description] : [],
+      names: inPlace.failed ? [] : showing.filter((e) => inPlace.ids.has(e.id)).map((e) => named(e, true)),
+      namesLine,
+      nothing: inPlace.failed ? t('explore.place.failed') : t('explore.empty.place'),
+      choices: fuller,
+    });
+  });
 
   if (!collectionId) {
     return <Message icon={<Telescope className="h-10 w-10" aria-hidden />} title={t('state.none.title')} body={t('state.none.body')} />;

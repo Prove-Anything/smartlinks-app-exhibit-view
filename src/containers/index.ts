@@ -7,7 +7,7 @@ import { registerBundle } from '../lib/smartlinks-registry';
 import { PublicContainer as _PublicContainer } from './PublicContainer';
 
 export const CONTAINER_MANIFEST: ContainerManifest = {
-  version: '0.3.0',
+  version: '0.4.0',
   reactVersion: '19.x',
   containers: [{ name: 'PublicContainer', description: "The visitor's screens: one exhibit's page, and Explore" }],
 };

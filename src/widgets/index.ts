@@ -12,7 +12,7 @@ import { ExhibitsOnShow as _ExhibitsOnShow } from './ExhibitsOnShow';
 import './styles.css';
 
 export const WIDGET_MANIFEST: WidgetManifest = {
-  version: '0.3.0',
+  version: '0.4.0',
   reactVersion: '19.x',
   widgets: [
     { name: 'ExploreByKind', description: 'A strip of the kinds of exhibit; each opens Explore narrowed to it', sizes: ['compact', 'standard', 'large'] },

@@ -123,6 +123,15 @@ kind's first two public details when nothing has been saved) rather than from an
 The same screens are also built as an embedded piece (`PublicContainer` in `containers.umd.js`) for hosts that
 draw them inside their own page.
 
+### What a guide is told
+
+A site's voice or text guide learns what the visitor is looking at from the screen itself, in words. This
+app supplies them on an exhibit's page (name, kind, whether it is on show, description, each detail the page
+shows as "Label: value", and the list of other exhibits under its heading) and on Explore (what it is
+narrowed to and the names in view). It follows the display settings: a detail set to "not shown" is not told
+to the guide either, and the details "at the top" come first. Nothing kept inside the business is ever
+included. There is nothing to switch on.
+
 ### Explore
 
 Explore lists exhibits that are on show. One that is in care, on loan or withdrawn is left out of the lists
@@ -154,4 +163,5 @@ something of that kind is on show.
 | An exhibit is missing from another's list | it isn't on show, or it was removed | change its status in Exhibits, or take it off the list there |
 | A card in a list shows its kind's icon, not its own | it has no icon of its own, or the page it is on doesn't load Font Awesome | give it an icon in Exhibits |
 | No "See it in the camera view" | the exhibit has no latitude and longitude, or the site has nothing that shows a camera view | not a fault; add its position in Exhibits |
+| The site's guide doesn't mention a detail | the detail is set to "not shown", is empty, or is marked private in Exhibits | show it on the kind's settings screen, or fill it in in Exhibits |
 | "Not on show at the moment" | its status in Exhibits is not "on show" | change the status in Exhibits |
