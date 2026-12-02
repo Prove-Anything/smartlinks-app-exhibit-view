@@ -6,7 +6,8 @@ Exhibits themselves (name, pictures, kind, details, status) are managed in Core 
 (`C:\code\smartlinks-core-exhibits`). This app only shows them. Long stories, timelines and games are other
 apps and are not part of it.
 
-First version, built 2026-12-02. **Local git only: not published, not released, no remote repository.**
+First version, built 2026-12-02. Code is on GitHub: `Prove-Anything/smartlinks-app-exhibit-view`, branch `main`.
+**Not published and not released:** it is not in Forge and not installed for any collection.
 
 ## What it does
 
