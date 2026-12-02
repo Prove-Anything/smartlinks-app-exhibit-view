@@ -9,7 +9,7 @@ import { cleanChoices, generalOf, hasGeneral, resolveDisplay, type GeneralSettin
 import { isExhibit, kindOf } from '@/lib/exhibit';
 import { GeneralControls, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
 import { Preview } from '@/components/admin/Preview';
-import { KindIcon } from '@/components/admin/KindIcon';
+import { KindIcon } from '@/components/exhibit/KindIcon';
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 

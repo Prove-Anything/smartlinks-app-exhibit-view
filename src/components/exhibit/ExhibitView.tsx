@@ -5,6 +5,7 @@
 // It is sized by its own box, not the window (container queries), so it lays out the same in a phone
 // frame, in a host's page and on its own.
 // =============================================================================
+import type { ReactNode } from 'react';
 import { EyeOff, ExternalLink } from 'lucide-react';
 import { detailsOf, picturesOf, refOf, showStateOf, type Detail, type ExhibitProduct, type FieldDef } from '@/lib/exhibit';
 import type { DisplaySettings } from '@/lib/display';
@@ -23,6 +24,8 @@ export interface ExhibitViewProps {
   settings: DisplaySettings;
   lang: string;
   t: (key: TranslationKey, params?: Record<string, string>) => string;
+  /** Buttons that lead on from this exhibit (find it, see more like it), under the description. */
+  actions?: ReactNode;
   className?: string;
 }
 
@@ -39,7 +42,7 @@ const Value = ({ detail, lang, t }: { detail: Detail; lang: string; t: ExhibitVi
   return <span className={shown.as === 'lines' ? 'whitespace-pre-line' : undefined}>{shown.text}</span>;
 };
 
-export const ExhibitView = ({ product, exhibit, kindName, fields, settings, lang, t, className }: ExhibitViewProps) => {
+export const ExhibitView = ({ product, exhibit, kindName, fields, settings, lang, t, actions, className }: ExhibitViewProps) => {
   const name = product.name?.trim() || '';
   const description = typeof product.description === 'string' ? product.description.trim() : '';
   const pictures = picturesOf(product);
@@ -106,6 +109,8 @@ export const ExhibitView = ({ product, exhibit, kindName, fields, settings, lang
           )}
 
           {description && <p className="m-0 whitespace-pre-line text-base leading-relaxed">{description}</p>}
+
+          {actions}
         </header>
 
         {hasList && (

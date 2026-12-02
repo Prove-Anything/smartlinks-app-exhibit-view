@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pretend host (local testing only)</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <!-- A pretend Portal for checking the embedded screens and the panels locally. Served by the dev
+         server only: it is not one of the build's pages (vite.config.ts lists those). -->
+    <div id="root"></div>
+    <script type="module" src="/src/dev/harness.tsx"></script>
+  </body>
+</html>

@@ -9,7 +9,7 @@ import { madeUpExhibit, pickSample, useCollectionDisplay, useExhibits, useKinds,
 import { cleanChoices, generalOf, hasGeneral, place, resolveDisplay, type DisplayChoices, type DisplaySettings } from '@/lib/display';
 import { BackLink, ChoiceCards, DetailPlacer, GeneralControls, LoadFailed, PageLoading, SaveButton, Section } from '@/components/admin/controls';
 import { Preview } from '@/components/admin/Preview';
-import { KindIcon } from '@/components/admin/KindIcon';
+import { KindIcon } from '@/components/exhibit/KindIcon';
 
 interface State {
   /** The kind has its own layout, gallery, kind line and number, instead of the general ones. */

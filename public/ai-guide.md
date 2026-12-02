@@ -4,8 +4,10 @@ This file is read by AI helpers alongside `app.manifest.json` and `app.admin.jso
 
 ## What it is
 
-The **Visitor page** is the page a visitor sees for one exhibit: its pictures, name, short description and
-the details of its kind. It also has the settings screens that decide how that page looks.
+The **Visitor page** is what a visitor sees of a collection's exhibits: the page for one exhibit (its pictures,
+name, short description and the details of its kind), Explore (every exhibit that is on show, by kind, by
+place or by searching) and panels for a home page. It also has the settings screens that decide how exhibits
+are shown.
 
 It shows facts only. It does **not** own them: an exhibit's name, pictures, kind, details and status are
 managed in the Exhibits admin. Long stories, timelines and games are other pieces and are not part of this
@@ -97,12 +99,34 @@ kind's first two public details when nothing has been saved) rather than from an
 | Screen | Address | For |
 | --- | --- | --- |
 | Visitor's page | `index.html#/?collectionId=…&productId=…` | one exhibit, as a visitor sees it |
+| Explore | `index.html#/explore?collectionId=…` (optional `kind`, `place`) | every exhibit that is on show, by kind, by place or by searching |
 | Settings | `admin.html#/?collectionId=…` | every kind, and the list of kinds |
 | One kind | `admin.html#/kinds/<kind key>?collectionId=…` | which details go where for that kind |
 | One exhibit | `admin.html#/?collectionId=…&productId=…` | the usual way, or its own way |
 
-The same page is also built as an embedded piece (`PublicContainer` in `containers.umd.js`) for hosts that
-draw it inside their own page.
+The same screens are also built as an embedded piece (`PublicContainer` in `containers.umd.js`) for hosts that
+draw them inside their own page.
+
+### Explore
+
+Explore lists exhibits that are on show. One that is in care, on loan or withdrawn is left out of the lists
+(searching still finds it, marked "Not on show"), and a kind with nothing on show is not offered. "By place"
+appears only when the collection has public places. There is nothing to set up: it follows the kinds and
+places the business already has, and each kind's display settings.
+
+Explore is what opens when another part of the site asks to "browse" (optionally one kind) or to see a
+"place". The exhibit's page shows "Find where it is" only when the site has something that can answer
+that (a map, for instance); if it has none, the button is not there, and that is not a fault.
+
+### Panels for a home page
+
+| Panel | What it shows | Its settings |
+| --- | --- | --- |
+| Explore by kind | the kinds that have something on show; tapping one opens Explore narrowed to it | none |
+| On show | a few exhibits that are on show, to swipe through | `kind` (only one kind), `count` (1 to 12) |
+
+A panel with nothing to show does not appear at all. If a business asks why a panel is missing, check that
+something of that kind is on show.
 
 ## If something looks wrong
 

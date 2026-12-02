@@ -18,6 +18,8 @@ export const SCHEMA_TYPE = 'exhibit';
 export const KIND_FACET = 'exhibit-kind';
 /** Core Exhibits' data id: where each kind's field list is saved. */
 export const EXHIBITS_APP_ID = 'exhibits';
+/** A place (a room, a gallery, an enclosure) is a container of this type. An exhibit's item sits in one. */
+export const PLACE_TYPE = 'place';
 
 export type FieldType = 'text' | 'longtext' | 'number' | 'date' | 'choice' | 'link';
 

@@ -16,7 +16,7 @@ const statusOf = (e: unknown): number | undefined => {
 export const isNotFound = (e: unknown): boolean => statusOf(e) === 404;
 
 /** A config nobody has saved yet is the default, not an error. */
-async function configOrEmpty<T extends object>(opts: { collectionId: string; appId: string; productId?: string; admin?: boolean }): Promise<T> {
+export async function configOrEmpty<T extends object>(opts: { collectionId: string; appId: string; productId?: string; admin?: boolean }): Promise<T> {
   try {
     return ((await SL.appConfiguration.getConfig(opts as never)) ?? {}) as T;
   } catch (e) {
