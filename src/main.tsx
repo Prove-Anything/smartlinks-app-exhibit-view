@@ -11,4 +11,7 @@ import { PublicApp } from './PublicApp'
 import '@proveanything/smartlinks/baseline.css' // shared sl-* structural helpers (CSS baseline v1)
 import './index.css'
 
-createRoot(document.getElementById("root")!).render(<PublicApp />);
+import { i18nReady } from './i18n'
+
+// The words are loaded before the first render, so nothing flashes in English.
+void i18nReady().then(() => createRoot(document.getElementById("root")!).render(<PublicApp />));

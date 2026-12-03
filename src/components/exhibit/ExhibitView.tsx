@@ -24,7 +24,7 @@ import { ListedExhibits, type ListedExhibitsProps } from '@/components/exhibit/L
 import { RichDetailView } from '@/components/exhibit/RichDetail';
 import { PageSections, type Block } from '@/components/exhibit/PageSections';
 import { cn } from '@/lib/utils';
-import type { TranslationKey } from '@/i18n';
+import type { T, TranslationKey } from '@/i18n';
 
 export interface ExhibitViewProps {
   product: ExhibitProduct;
@@ -35,7 +35,7 @@ export interface ExhibitViewProps {
   fields: FieldDef[];
   settings: DisplaySettings;
   lang: string;
-  t: (key: TranslationKey, params?: Record<string, string>) => string;
+  t: T;
   /** Buttons that lead on from this exhibit (find it, see more like it): the page's "links" section. */
   actions?: ReactNode;
   /** Above everything: the way back to where the visitor came from. */
