@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Opnieuw proberen"
+  },
+  "exhibit": {
+    "details": "Details",
+    "reference": "Referentie",
+    "notOnShow": "Momenteel niet te zien",
+    "onLoan": "Momenteel niet te zien: het is uitgeleend",
+    "gone": "Niet meer te zien",
+    "pictureOf": "Afbeelding {{n}} van {{total}}",
+    "showPicture": "Afbeelding {{n}} tonen",
+    "yes": "Ja",
+    "no": "Nee",
+    "findWhere": "Vind waar het is",
+    "moreOfKind": "Bekijk meer zoals dit",
+    "exploreAll": "Verken alles",
+    "cameraView": "Bekijk in camerawergave",
+    "listed": "Meer te zien",
+    "listFailed": "Deze lijst kon niet worden geladen.",
+    "backTo": "Terug naar {{name}}",
+    "back": "Terug"
+  },
+  "section": {
+    "top": "In één oogopslag",
+    "about": "Over",
+    "pictures": "Afbeeldingen"
+  },
+  "page": {
+    "onThisPage": "Op deze pagina",
+    "next": "Volgende: {{name}}",
+    "back": "Terug",
+    "step": "{{n}} van {{total}}"
+  },
+  "rich": {
+    "transcript": "Lees de tekst",
+    "before": "Voor",
+    "after": "Na",
+    "slide": "schuif om te vergelijken"
+  },
+  "guide": {
+    "recording": "Er is een opname om af te spelen",
+    "recordingSays": "Wat de opname zegt",
+    "compare": "Twee afbeeldingen om te vergelijken: {{before}} en {{after}}",
+    "kind": "Type: {{name}}",
+    "onShow": "Nu te zien",
+    "explore": {
+      "everything": "Dit scherm toont alles wat te zien is",
+      "kind": "Dit scherm toont slechts één type: {{name}}",
+      "kindUnnamed": "Dit scherm toont slechts één type",
+      "place": "Dit scherm toont wat zich op één locatie bevindt: {{name}}",
+      "placeIn": "Dit scherm toont wat zich op één locatie bevindt: {{name}}, in {{parent}}",
+      "places": "Dit scherm toont de locaties om uit te kiezen",
+      "search": "Dit scherm toont wat er is gevonden voor “{{query}}”",
+      "names": "Op het scherm ({{n}}): {{names}}",
+      "kindsOffered": "Beschikbare types: {{names}}",
+      "otherKinds": "Andere types om uit te kiezen: {{names}}",
+      "placesOffered": "Locaties: {{names}}",
+      "byPlaceToo": "De bezoeker kan ook bladeren op locatie"
+    }
+  },
+  "card": {
+    "notOnShow": "Niet te zien"
+  },
+  "explore": {
+    "title": "Ontdekken",
+    "search": "Zoek op naam of detail",
+    "clearSearch": "Zoekopdracht wissen",
+    "browseBy": "Bladeren",
+    "byKind": "Op type",
+    "byPlace": "Op locatie",
+    "kinds": "Typen",
+    "everything": "Alles",
+    "seeEverything": "Alles bekijken",
+    "choosePlace": "Kies een locatie om te zien wat er is.",
+    "allPlaces": "Alle locaties",
+    "findPlace": "Vind het op de kaart",
+    "found": {
+      "one": "1 gevonden",
+      "many": "{{n}} gevonden"
+    },
+    "empty": {
+      "all": "Er is momenteel niets te zien.",
+      "kind": "Er is van dit type momenteel niets te zien.",
+      "place": "Er is hier momenteel niets te zien.",
+      "places": "Er zijn nog geen locaties om door te bladeren.",
+      "search": "Niets gevonden voor “{{query}}”. Controleer de spelling of probeer minder woorden."
+    },
+    "place": {
+      "missing": "We konden die locatie niet vinden. Deze is mogelijk hernoemd of gesloten.",
+      "failed": "We konden zojuist niet zien wat zich op deze locatie bevindt."
+    },
+    "more": "Er is hier meer te zien dan deze pagina toont. Zoek om iets specifieks te vinden.",
+    "failed": {
+      "title": "Verkennen kon niet worden geladen"
+    }
+  },
+  "panel": {
+    "seeAll": "Alles bekijken"
+  },
+  "state": {
+    "loading": "Laden",
+    "notFound": {
+      "title": "We konden deze pagina niet vinden",
+      "body": "Het is mogelijk verplaatst of verwijderd. Probeer het label opnieuw te scannen."
+    },
+    "failed": {
+      "title": "Deze pagina is niet geladen",
+      "body": "Controleer uw verbinding en probeer het opnieuw."
+    },
+    "none": {
+      "title": "Hier is nog niets te zien",
+      "body": "Deze pagina opent vanuit een label. Scan de QR-code of tik op de tag naast waar u naar kijkt."
+    }
+  }
+}

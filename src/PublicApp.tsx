@@ -2,7 +2,6 @@
 import { useMemo, type ReactNode } from "react";
 import { HashRouter } from "react-router-dom";
 import { AppProviders, AppInitialization } from "./App";
-import { LanguageProvider } from "./i18n";
 import { useGo } from "./hooks/useContextParams";
 import { HostProvider, type Host, type VisitorLinks } from "./lib/host";
 import { VisitorRoutes } from "./pages/VisitorRoutes";
@@ -43,11 +42,9 @@ const PublicRoutes = () => {
 export const PublicApp = () => (
   <AppProviders>
     <HashRouter>
-      <LanguageProvider>
-        <main className="min-h-screen bg-background">
-          <PublicRoutes />
-        </main>
-      </LanguageProvider>
+      <main className="min-h-screen bg-background">
+        <PublicRoutes />
+      </main>
     </HashRouter>
   </AppProviders>
 );

@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Prøv igjen"
+  },
+  "exhibit": {
+    "details": "Detaljer",
+    "reference": "Referanse",
+    "notOnShow": "Ikke utstilt for øyeblikket",
+    "onLoan": "Ikke utstilt for øyeblikket: den er utlånt",
+    "gone": "Ikke lenger utstilt",
+    "pictureOf": "Bilde {{n}} av {{total}}",
+    "showPicture": "Vis bilde {{n}}",
+    "yes": "Ja",
+    "no": "Nei",
+    "findWhere": "Finn hvor det er",
+    "moreOfKind": "Se flere som dette",
+    "exploreAll": "Utforsk alt",
+    "cameraView": "Se det i kameravisningen",
+    "listed": "Mer å se",
+    "listFailed": "Denne listen ble ikke lastet inn.",
+    "backTo": "Tilbake til {{name}}",
+    "back": "Tilbake"
+  },
+  "section": {
+    "top": "Kort oversikt",
+    "about": "Om",
+    "pictures": "Bilder"
+  },
+  "page": {
+    "onThisPage": "På denne siden",
+    "next": "Neste: {{name}}",
+    "back": "Tilbake",
+    "step": "{{n}} av {{total}}"
+  },
+  "rich": {
+    "transcript": "Les transkripsjonen",
+    "before": "Før",
+    "after": "Etter",
+    "slide": "dra for å sammenligne"
+  },
+  "guide": {
+    "recording": "Det finnes et lydopptak du kan spille av",
+    "recordingSays": "Hva opptaket sier",
+    "compare": "To bilder å sammenligne: {{before}} og {{after}}",
+    "kind": "Type: {{name}}",
+    "onShow": "Utstilt nå",
+    "explore": {
+      "everything": "Dette skjermbildet viser alt som er utstilt",
+      "kind": "Dette skjermbildet viser bare én type: {{name}}",
+      "kindUnnamed": "Dette skjermbildet viser bare én type",
+      "place": "Dette skjermbildet viser det som er på ett sted: {{name}}",
+      "placeIn": "Dette skjermbildet viser det som er på ett sted: {{name}}, i {{parent}}",
+      "places": "Dette skjermbildet viser stedene du kan velge mellom",
+      "search": "Dette skjermbildet viser hva som ble funnet for «{{query}}»",
+      "names": "På skjermen ({{n}}): {{names}}",
+      "kindsOffered": "Typer å velge mellom: {{names}}",
+      "otherKinds": "Andre typer å velge mellom: {{names}}",
+      "placesOffered": "Steder: {{names}}",
+      "byPlaceToo": "Besøkende kan også bla etter sted"
+    }
+  },
+  "card": {
+    "notOnShow": "Ikke utstilt"
+  },
+  "explore": {
+    "title": "Utforsk",
+    "search": "Søk etter navn eller detalj",
+    "clearSearch": "Tøm søket",
+    "browseBy": "Bla gjennom",
+    "byKind": "Etter type",
+    "byPlace": "Etter sted",
+    "kinds": "Typer",
+    "everything": "Alt",
+    "seeEverything": "Se alt",
+    "choosePlace": "Velg et sted for å se hva som er der.",
+    "allPlaces": "Alle steder",
+    "findPlace": "Finn det på kartet",
+    "found": {
+      "one": "1 funnet",
+      "many": "{{n}} funnet"
+    },
+    "empty": {
+      "all": "Ingenting er utstilt for øyeblikket.",
+      "kind": "Ingenting av denne typen er utstilt for øyeblikket.",
+      "place": "Ingenting er utstilt her for øyeblikket.",
+      "places": "Det er ingen steder å bla gjennom ennå.",
+      "search": "Ingen treff for «{{query}}». Sjekk stavingen, eller prøv med færre ord."
+    },
+    "place": {
+      "missing": "Vi fant ikke det stedet. Det kan ha skiftet navn eller blitt stengt.",
+      "failed": "Vi kunne ikke se hva som er på dette stedet akkurat nå."
+    },
+    "more": "Det er mer her enn denne siden viser. Søk for å finne noe bestemt.",
+    "failed": {
+      "title": "Utforsk ble ikke lastet inn"
+    }
+  },
+  "panel": {
+    "seeAll": "Se alle"
+  },
+  "state": {
+    "loading": "Laster",
+    "notFound": {
+      "title": "Vi fant ikke denne siden",
+      "body": "Det kan ha blitt flyttet eller fjernet. Prøv å skanne etiketten på nytt."
+    },
+    "failed": {
+      "title": "Siden ble ikke lastet inn",
+      "body": "Sjekk tilkoblingen din, og prøv igjen."
+    },
+    "none": {
+      "title": "Ingenting å vise her ennå",
+      "body": "Denne siden åpnes fra en etikett. Skann QR-koden eller berør brikken ved siden av det du ser på."
+    }
+  }
+}

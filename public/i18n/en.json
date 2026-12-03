@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Try again"
+  },
+  "exhibit": {
+    "details": "Details",
+    "reference": "Reference",
+    "notOnShow": "Not on show at the moment",
+    "onLoan": "Not on show at the moment: it is away on loan",
+    "gone": "No longer on show",
+    "pictureOf": "Picture {{n}} of {{total}}",
+    "showPicture": "Show picture {{n}}",
+    "yes": "Yes",
+    "no": "No",
+    "findWhere": "Find where it is",
+    "moreOfKind": "See more like this",
+    "exploreAll": "Explore everything",
+    "cameraView": "See it in the camera view",
+    "listed": "More to see",
+    "listFailed": "This list didn't load.",
+    "backTo": "Back to {{name}}",
+    "back": "Back"
+  },
+  "section": {
+    "top": "At a glance",
+    "about": "About",
+    "pictures": "Pictures"
+  },
+  "page": {
+    "onThisPage": "On this page",
+    "next": "Next: {{name}}",
+    "back": "Back",
+    "step": "{{n}} of {{total}}"
+  },
+  "rich": {
+    "transcript": "Read what it says",
+    "before": "Before",
+    "after": "After",
+    "slide": "slide to compare"
+  },
+  "guide": {
+    "recording": "There is a recording to play",
+    "recordingSays": "What the recording says",
+    "compare": "Two pictures to compare: {{before}} and {{after}}",
+    "kind": "Kind: {{name}}",
+    "onShow": "On show now",
+    "explore": {
+      "everything": "This screen shows everything that is on show",
+      "kind": "This screen shows one kind only: {{name}}",
+      "kindUnnamed": "This screen shows one kind only",
+      "place": "This screen shows what is in one place: {{name}}",
+      "placeIn": "This screen shows what is in one place: {{name}}, in {{parent}}",
+      "places": "This screen shows the places to choose from",
+      "search": "This screen shows what was found for “{{query}}”",
+      "names": "On the screen ({{n}}): {{names}}",
+      "kindsOffered": "Kinds to choose from: {{names}}",
+      "otherKinds": "Other kinds to choose from: {{names}}",
+      "placesOffered": "Places: {{names}}",
+      "byPlaceToo": "The visitor can also browse by place"
+    }
+  },
+  "card": {
+    "notOnShow": "Not on show"
+  },
+  "explore": {
+    "title": "Explore",
+    "search": "Search by name or detail",
+    "clearSearch": "Clear the search",
+    "browseBy": "Browse",
+    "byKind": "By kind",
+    "byPlace": "By place",
+    "kinds": "Kinds",
+    "everything": "Everything",
+    "seeEverything": "See everything",
+    "choosePlace": "Choose a place to see what is there.",
+    "allPlaces": "All places",
+    "findPlace": "Find it on the map",
+    "found": {
+      "one": "1 found",
+      "many": "{{n}} found"
+    },
+    "empty": {
+      "all": "Nothing is on show at the moment.",
+      "kind": "Nothing of this kind is on show at the moment.",
+      "place": "Nothing is on show here at the moment.",
+      "places": "There are no places to browse yet.",
+      "search": "Nothing found for “{{query}}”. Check the spelling, or try fewer words."
+    },
+    "place": {
+      "missing": "We couldn't find that place. It may have been renamed or closed.",
+      "failed": "We couldn't see what is in this place just now."
+    },
+    "more": "There is more here than this page shows. Search to find something in particular.",
+    "failed": {
+      "title": "Explore didn't load"
+    }
+  },
+  "panel": {
+    "seeAll": "See all"
+  },
+  "state": {
+    "loading": "Loading",
+    "notFound": {
+      "title": "We couldn't find this page",
+      "body": "It may have been moved or taken down. Try scanning the label again."
+    },
+    "failed": {
+      "title": "This page didn't load",
+      "body": "Check your connection, then try again."
+    },
+    "none": {
+      "title": "Nothing to show here yet",
+      "body": "This page opens from a label. Scan the QR code or tap the tag beside what you are looking at."
+    }
+  }
+}

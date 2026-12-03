@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Yritä uudelleen"
+  },
+  "exhibit": {
+    "details": "Tiedot",
+    "reference": "Viite",
+    "notOnShow": "Ei tällä hetkellä esillä",
+    "onLoan": "Ei tällä hetkellä esillä: lainassa muualla",
+    "gone": "Ei enää esillä",
+    "pictureOf": "Kuva {{n}}/{{total}}",
+    "showPicture": "Näytä kuva {{n}}",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "findWhere": "Etsi sijainti",
+    "moreOfKind": "Katso lisää samanlaisia",
+    "exploreAll": "Tutki kaikkea",
+    "cameraView": "Katso kameranäkymässä",
+    "listed": "Lisää nähtävää",
+    "listFailed": "Tämän listan lataaminen epäonnistui.",
+    "backTo": "Takaisin kohteeseen {{name}}",
+    "back": "Takaisin"
+  },
+  "section": {
+    "top": "Yhdellä silmäyksellä",
+    "about": "Tietoa",
+    "pictures": "Kuvat"
+  },
+  "page": {
+    "onThisPage": "Tällä sivulla",
+    "next": "Seuraava: {{name}}",
+    "back": "Takaisin",
+    "step": "{{n}} / {{total}}"
+  },
+  "rich": {
+    "transcript": "Lue teksti",
+    "before": "Ennen",
+    "after": "Jälkeen",
+    "slide": "liuta vertaillaksesi"
+  },
+  "guide": {
+    "recording": "Kuunneltavissa on äänite",
+    "recordingSays": "Tallenteen tekstitys",
+    "compare": "Kaksi kuvaa vertailtavaksi: {{before}} ja {{after}}",
+    "kind": "Tyyppi: {{name}}",
+    "onShow": "Nyt esillä",
+    "explore": {
+      "everything": "Tämä näyttö näyttää kaiken, mikä on esillä",
+      "kind": "Tämä näyttö näyttää vain yhtä tyyppiä: {{name}}",
+      "kindUnnamed": "Tämä näyttö näyttää vain yhtä tyyppiä",
+      "place": "Tämä näyttö näyttää, mitä on yhdessä paikassa: {{name}}",
+      "placeIn": "Tämä näyttö näyttää, mitä on yhdessä paikassa: {{name}}, kohteessa {{parent}}",
+      "places": "Tämä näyttö näyttää valittavissa olevat paikat",
+      "search": "Tämä näyttö näyttää, mitä löytyi haulla ”{{query}}”",
+      "names": "Näytöllä ({{n}}): {{names}}",
+      "kindsOffered": "Valittavat tyypit: {{names}}",
+      "otherKinds": "Muut valittavat tyypit: {{names}}",
+      "placesOffered": "Paikat: {{names}}",
+      "byPlaceToo": "Kävijä voi myös selata paikan mukaan"
+    }
+  },
+  "card": {
+    "notOnShow": "Ei esillä"
+  },
+  "explore": {
+    "title": "Tutki",
+    "search": "Etsi nimellä tai tiedoilla",
+    "clearSearch": "Tyhjennä haku",
+    "browseBy": "Selaa",
+    "byKind": "Tyypin mukaan",
+    "byPlace": "Paikan mukaan",
+    "kinds": "Tyypit",
+    "everything": "Kaikki",
+    "seeEverything": "Katso kaikki",
+    "choosePlace": "Valitse paikka nähdäksesi mitä siellä on.",
+    "allPlaces": "Kaikki paikat",
+    "findPlace": "Etsi kartalta",
+    "found": {
+      "one": "1 löytyi",
+      "many": "{{n}} löytyi"
+    },
+    "empty": {
+      "all": "Mitään ei ole tällä hetkellä esillä.",
+      "kind": "Tätä tyyppiä ei ole tällä hetkellä esillä.",
+      "place": "Täällä ei ole tällä hetkellä mitään esillä.",
+      "places": "Selattavia paikkoja ei vielä ole.",
+      "search": "Haulla ”{{query}}” ei löytynyt mitään. Tarkista kirjoitusasu tai kokeile vähemmillä sanoilla."
+    },
+    "place": {
+      "missing": "Paikkaa ei löytynyt. Se on saattanut vaihtaa nimeä tai se on suljettu.",
+      "failed": "Tämän paikan sisältöä ei voitu näyttää juuri nyt."
+    },
+    "more": "Täällä on enemmän kuin mitä tällä sivulla näkyy. Etsi jotain tiettyä hakutoiminnolla.",
+    "failed": {
+      "title": "Selaussivun lataaminen epäonnistui"
+    }
+  },
+  "panel": {
+    "seeAll": "Näytä kaikki"
+  },
+  "state": {
+    "loading": "Ladataan",
+    "notFound": {
+      "title": "Sivua ei löytynyt",
+      "body": "Se on saattanut siirtyä tai se on saatettu poistaa. Yritä skannata kyltti uudelleen."
+    },
+    "failed": {
+      "title": "Sivua ei saatu ladattua",
+      "body": "Tarkista verkkoyhteytesi ja yritä uudelleen."
+    },
+    "none": {
+      "title": "Täällä ei ole vielä mitään näytettävää",
+      "body": "Tämä sivu avautuu kyltistä. Skannaa QR-koodi tai kosketa tunnistetta katsomasi kohteen vieressä."
+    }
+  }
+}

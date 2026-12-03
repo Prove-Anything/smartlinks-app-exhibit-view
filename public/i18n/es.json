@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Volver a intentar"
+  },
+  "exhibit": {
+    "details": "Detalles",
+    "reference": "Referencia",
+    "notOnShow": "No está en exhibición en este momento",
+    "onLoan": "No está en exhibición en este momento: está en préstamo",
+    "gone": "Ya no está en exhibición",
+    "pictureOf": "Imagen {{n}} de {{total}}",
+    "showPicture": "Mostrar imagen {{n}}",
+    "yes": "Sí",
+    "no": "No",
+    "findWhere": "Ver dónde está",
+    "moreOfKind": "Ver más como esto",
+    "exploreAll": "Explorar todo",
+    "cameraView": "Ver en la vista de cámara",
+    "listed": "Más para ver",
+    "listFailed": "Esta lista no se cargó.",
+    "backTo": "Volver a {{name}}",
+    "back": "Volver"
+  },
+  "section": {
+    "top": "De un vistazo",
+    "about": "Acerca de",
+    "pictures": "Imágenes"
+  },
+  "page": {
+    "onThisPage": "En esta página",
+    "next": "Siguiente: {{name}}",
+    "back": "Volver",
+    "step": "{{n}} de {{total}}"
+  },
+  "rich": {
+    "transcript": "Leer la transcripción",
+    "before": "Antes",
+    "after": "Después",
+    "slide": "desliza para comparar"
+  },
+  "guide": {
+    "recording": "Hay una grabación para reproducir",
+    "recordingSays": "Lo que dice la grabación",
+    "compare": "Dos imágenes para comparar: {{before}} y {{after}}",
+    "kind": "Tipo: {{name}}",
+    "onShow": "Expuesto ahora",
+    "explore": {
+      "everything": "Esta pantalla muestra todo lo que está expuesto",
+      "kind": "Esta pantalla muestra solo un tipo: {{name}}",
+      "kindUnnamed": "Esta pantalla muestra solo un tipo",
+      "place": "Esta pantalla muestra lo que hay en un lugar: {{name}}",
+      "placeIn": "Esta pantalla muestra lo que hay en un lugar: {{name}}, en {{parent}}",
+      "places": "Esta pantalla muestra los lugares para elegir",
+      "search": "Esta pantalla muestra lo que se encontró para “{{query}}”",
+      "names": "En la pantalla ({{n}}): {{names}}",
+      "kindsOffered": "Tipos para elegir: {{names}}",
+      "otherKinds": "Otros tipos para elegir: {{names}}",
+      "placesOffered": "Lugares: {{names}}",
+      "byPlaceToo": "El visitante también puede explorar por lugar"
+    }
+  },
+  "card": {
+    "notOnShow": "No expuesto"
+  },
+  "explore": {
+    "title": "Explorar",
+    "search": "Buscar por nombre o detalle",
+    "clearSearch": "Borrar la búsqueda",
+    "browseBy": "Explorar",
+    "byKind": "Por tipo",
+    "byPlace": "Por lugar",
+    "kinds": "Tipos",
+    "everything": "Todo",
+    "seeEverything": "Ver todo",
+    "choosePlace": "Elige un lugar para ver qué hay allí.",
+    "allPlaces": "Todos los lugares",
+    "findPlace": "Encuéntralo en el mapa",
+    "found": {
+      "one": "1 encontrado",
+      "many": "{{n}} encontrados"
+    },
+    "empty": {
+      "all": "No hay nada en exhibición en este momento.",
+      "kind": "No hay nada de este tipo en exhibición en este momento.",
+      "place": "No hay nada en exhibición aquí en este momento.",
+      "places": "Aún no hay lugares para explorar.",
+      "search": "No se encontró nada para “{{query}}”. Revisa la ortografía o intenta con menos palabras."
+    },
+    "place": {
+      "missing": "No pudimos encontrar ese lugar. Es posible que se haya renombrado o cerrado.",
+      "failed": "No pudimos ver qué hay en este lugar en este momento."
+    },
+    "more": "Hay más aquí de lo que muestra esta página. Busca para encontrar algo en particular.",
+    "failed": {
+      "title": "No se pudo cargar Explorar"
+    }
+  },
+  "panel": {
+    "seeAll": "Ver todo"
+  },
+  "state": {
+    "loading": "Cargando",
+    "notFound": {
+      "title": "No hemos podido encontrar esta página",
+      "body": "Es posible que se haya movido o retirado. Intenta escanear la etiqueta de nuevo."
+    },
+    "failed": {
+      "title": "Esta página no se cargó",
+      "body": "Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "none": {
+      "title": "Aún no hay nada que mostrar aquí",
+      "body": "Esta página se abre desde una etiqueta. Escanea el código QR o toca la etiqueta al lado de lo que estás viendo."
+    }
+  }
+}

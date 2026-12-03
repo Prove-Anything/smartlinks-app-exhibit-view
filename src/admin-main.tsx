@@ -13,4 +13,6 @@ import './index.css'
 // Admin-only: shared SmartLinks UI utils styles (AdminPageHeader, pickers, etc.)
 import '@proveanything/smartlinks-utils-ui/styles.css'
 
-createRoot(document.getElementById("root")!).render(<AdminApp />);
+import { i18nReady } from './i18n'
+
+void i18nReady().then(() => createRoot(document.getElementById("root")!).render(<AdminApp />));
