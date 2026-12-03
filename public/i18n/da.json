@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Prøv igen"
+  },
+  "exhibit": {
+    "details": "Detaljer",
+    "reference": "Reference",
+    "notOnShow": "Ikke udstillet i øjeblikket",
+    "onLoan": "Ikke udstillet i øjeblikket: den er udlånt",
+    "gone": "Ikke længere udstillet",
+    "pictureOf": "Billede {{n}} af {{total}}",
+    "showPicture": "Vis billede {{n}}",
+    "yes": "Ja",
+    "no": "Nej",
+    "findWhere": "Se, hvor det er",
+    "moreOfKind": "Se mere af denne type",
+    "exploreAll": "Udforsk alt",
+    "cameraView": "Se det i kameravisningen",
+    "listed": "Mere at se",
+    "listFailed": "Denne liste kunne ikke indlæses.",
+    "backTo": "Tilbage til {{name}}",
+    "back": "Tilbage"
+  },
+  "section": {
+    "top": "Kort overblik",
+    "about": "Om",
+    "pictures": "Billeder"
+  },
+  "page": {
+    "onThisPage": "På denne side",
+    "next": "Næste: {{name}}",
+    "back": "Tilbage",
+    "step": "{{n}} af {{total}}"
+  },
+  "rich": {
+    "transcript": "Læs teksten",
+    "before": "Før",
+    "after": "Efter",
+    "slide": "skub for at sammenligne"
+  },
+  "guide": {
+    "recording": "Der er en optagelse, der kan afspilles",
+    "recordingSays": "Hvad optagelsen siger",
+    "compare": "To billeder til sammenligning: {{before}} og {{after}}",
+    "kind": "Type: {{name}}",
+    "onShow": "Udstillet nu",
+    "explore": {
+      "everything": "Denne skærm viser alt, der er udstillet",
+      "kind": "Denne skærm viser kun én type: {{name}}",
+      "kindUnnamed": "Denne skærm viser kun én type",
+      "place": "Denne skærm viser, hvad der er på ét sted: {{name}}",
+      "placeIn": "Denne skærm viser, hvad der er på ét sted: {{name}}, i {{parent}}",
+      "places": "Denne skærm viser de steder, der kan vælges imellem",
+      "search": "Denne skærm viser, hvad der blev fundet for ”{{query}}”",
+      "names": "På skærmen ({{n}}): {{names}}",
+      "kindsOffered": "Typer at vælge imellem: {{names}}",
+      "otherKinds": "Andre typer at vælge imellem: {{names}}",
+      "placesOffered": "Steder: {{names}}",
+      "byPlaceToo": "Den besøgende kan også gennemse efter sted"
+    }
+  },
+  "card": {
+    "notOnShow": "Ikke udstillet"
+  },
+  "explore": {
+    "title": "Udforsk",
+    "search": "Søg efter navn eller detalje",
+    "clearSearch": "Ryd søgningen",
+    "browseBy": "Gennemse",
+    "byKind": "Efter type",
+    "byPlace": "Efter sted",
+    "kinds": "Typer",
+    "everything": "Alt",
+    "seeEverything": "Se alt",
+    "choosePlace": "Vælg et sted for at se, hvad der er der.",
+    "allPlaces": "Alle steder",
+    "findPlace": "Find det på kortet",
+    "found": {
+      "one": "1 fundet",
+      "many": "{{n}} fundet"
+    },
+    "empty": {
+      "all": "Intet er udstillet i øjeblikket.",
+      "kind": "Intet af denne type er udstillet i øjeblikket.",
+      "place": "Intet er udstillet her i øjeblikket.",
+      "places": "Der er endnu ingen steder at gennemse.",
+      "search": "Intet fundet for ”{{query}}”. Tjek stavningen, eller prøv med færre ord."
+    },
+    "place": {
+      "missing": "Vi kunne ikke finde det sted. Det kan være blevet omdøbt eller lukket.",
+      "failed": "Vi kunne ikke vise, hvad der er på dette sted lige nu."
+    },
+    "more": "Der er mere her, end denne side viser. Søg for at finde noget bestemt.",
+    "failed": {
+      "title": "Udforsk kunne ikke indlæses"
+    }
+  },
+  "panel": {
+    "seeAll": "Se alle"
+  },
+  "state": {
+    "loading": "Indlæser",
+    "notFound": {
+      "title": "Vi kunne ikke finde denne side",
+      "body": "Det kan være blevet flyttet eller taget ned. Prøv at scanne mærket igen."
+    },
+    "failed": {
+      "title": "Denne side blev ikke indlæst",
+      "body": "Tjek din forbindelse, og prøv igen."
+    },
+    "none": {
+      "title": "Intet at vise her endnu",
+      "body": "Denne side åbnes fra et mærke. Scan QR-koden, eller berør tagget ud for det, du kigger på."
+    }
+  }
+}

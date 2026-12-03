@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Försök igen"
+  },
+  "exhibit": {
+    "details": "Detaljer",
+    "reference": "Referens",
+    "notOnShow": "Visas inte för tillfället",
+    "onLoan": "Visas inte för tillfället: den är utlånad",
+    "gone": "Visas inte längre",
+    "pictureOf": "Bild {{n}} av {{total}}",
+    "showPicture": "Visa bild {{n}}",
+    "yes": "Ja",
+    "no": "Nej",
+    "findWhere": "Hitta var det finns",
+    "moreOfKind": "Se fler liknande",
+    "exploreAll": "Utforska allt",
+    "cameraView": "Se i kameravyn",
+    "listed": "Mer att se",
+    "listFailed": "Listan kunde inte läsas in.",
+    "backTo": "Tillbaka till {{name}}",
+    "back": "Tillbaka"
+  },
+  "section": {
+    "top": "Översikt",
+    "about": "Om",
+    "pictures": "Bilder"
+  },
+  "page": {
+    "onThisPage": "På den här sidan",
+    "next": "Nästa: {{name}}",
+    "back": "Tillbaka",
+    "step": "{{n}} av {{total}}"
+  },
+  "rich": {
+    "transcript": "Läs vad det står",
+    "before": "Före",
+    "after": "Efter",
+    "slide": "dra för att jämföra"
+  },
+  "guide": {
+    "recording": "Det finns en inspelning att spela upp",
+    "recordingSays": "Vad inspelningen säger",
+    "compare": "Två bilder att jämföra: {{before}} och {{after}}",
+    "kind": "Typ: {{name}}",
+    "onShow": "Visas nu",
+    "explore": {
+      "everything": "Den här skärmen visar allt som visas",
+      "kind": "Den här skärmen visar endast en typ: {{name}}",
+      "kindUnnamed": "Den här skärmen visar endast en typ",
+      "place": "Den här skärmen visar vad som finns på en plats: {{name}}",
+      "placeIn": "Den här skärmen visar vad som finns på en plats: {{name}}, i {{parent}}",
+      "places": "Den här skärmen visar platserna att välja bland",
+      "search": "Den här skärmen visar vad som hittades för ”{{query}}”",
+      "names": "På skärmen ({{n}}): {{names}}",
+      "kindsOffered": "Typer att välja bland: {{names}}",
+      "otherKinds": "Andra typer att välja bland: {{names}}",
+      "placesOffered": "Platser: {{names}}",
+      "byPlaceToo": "Besökaren kan också bläddra efter plats"
+    }
+  },
+  "card": {
+    "notOnShow": "Visas inte"
+  },
+  "explore": {
+    "title": "Utforska",
+    "search": "Sök efter namn eller detalj",
+    "clearSearch": "Rensa sökningen",
+    "browseBy": "Bläddra",
+    "byKind": "Efter typ",
+    "byPlace": "Efter plats",
+    "kinds": "Typer",
+    "everything": "Allt",
+    "seeEverything": "Se allt",
+    "choosePlace": "Välj en plats för att se vad som finns där.",
+    "allPlaces": "Alla platser",
+    "findPlace": "Hitta på kartan",
+    "found": {
+      "one": "1 hittades",
+      "many": "{{n}} hittades"
+    },
+    "empty": {
+      "all": "Inget visas för tillfället.",
+      "kind": "Inget av den här typen visas för tillfället.",
+      "place": "Inget visas här för tillfället.",
+      "places": "Det finns inga platser att bläddra bland ännu.",
+      "search": "Ingenting hittades för ”{{query}}”. Kontrollera stavningen eller försök med färre ord."
+    },
+    "place": {
+      "missing": "Vi kunde inte hitta den platsen. Den kan ha bytt namn eller stängts.",
+      "failed": "Vi kunde inte se vad som finns på den här platsen just nu."
+    },
+    "more": "Det finns mer här än vad den här sidan visar. Sök för att hitta något särskilt.",
+    "failed": {
+      "title": "Utforska kunde inte läsas in"
+    }
+  },
+  "panel": {
+    "seeAll": "Visa alla"
+  },
+  "state": {
+    "loading": "Laddar",
+    "notFound": {
+      "title": "Vi kunde inte hitta den här sidan",
+      "body": "Det kan ha flyttats eller tagits bort. Försök att skanna skylten igen."
+    },
+    "failed": {
+      "title": "Sidan kunde inte läsas in",
+      "body": "Kontrollera din anslutning och försök igen."
+    },
+    "none": {
+      "title": "Inget att visa här ännu",
+      "body": "Den här sidan öppnas från en skylt. Skanna QR-koden eller blippa taggen bredvid det du tittar på."
+    }
+  }
+}

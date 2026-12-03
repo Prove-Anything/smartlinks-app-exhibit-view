@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "再試行"
+  },
+  "exhibit": {
+    "details": "詳細",
+    "reference": "参照番号",
+    "notOnShow": "現在展示されていません",
+    "onLoan": "現在展示されていません（貸出中）",
+    "gone": "展示は終了しました",
+    "pictureOf": "画像 {{n}} / {{total}}",
+    "showPicture": "画像 {{n}} を表示",
+    "yes": "はい",
+    "no": "いいえ",
+    "findWhere": "場所を確認",
+    "moreOfKind": "類似の展示をもっと見る",
+    "exploreAll": "すべてを探す",
+    "cameraView": "カメラビューで見る",
+    "listed": "その他の展示",
+    "listFailed": "このリストを読み込めませんでした。",
+    "backTo": "{{name}}に戻る",
+    "back": "戻る"
+  },
+  "section": {
+    "top": "概要",
+    "about": "解説",
+    "pictures": "画像"
+  },
+  "page": {
+    "onThisPage": "このページの内容",
+    "next": "次へ：{{name}}",
+    "back": "戻る",
+    "step": "{{n}} / {{total}}"
+  },
+  "rich": {
+    "transcript": "書き起こしを読む",
+    "before": "Before",
+    "after": "After",
+    "slide": "スライドして比較"
+  },
+  "guide": {
+    "recording": "再生できる音声があります",
+    "recordingSays": "音声の書き起こし",
+    "compare": "比較する2つの画像：{{before}}と{{after}}",
+    "kind": "種類：{{name}}",
+    "onShow": "現在展示中",
+    "explore": {
+      "everything": "この画面には展示中のすべての内容が表示されます",
+      "kind": "この画面には1つの種類のみが表示されます：{{name}}",
+      "kindUnnamed": "この画面には1つの種類のみが表示されます",
+      "place": "この画面には特定の場所にある展示が表示されます：{{name}}",
+      "placeIn": "この画面には特定場所の展示が表示されます：{{parent}}内 {{name}}",
+      "places": "この画面には選択できる場所が表示されます",
+      "search": "この画面には「{{query}}」の検索結果が表示されます",
+      "names": "画面内の表示（{{n}}）：{{names}}",
+      "kindsOffered": "選択できる種類：{{names}}",
+      "otherKinds": "他に選択できる種類：{{names}}",
+      "placesOffered": "場所：{{names}}",
+      "byPlaceToo": "来訪者は場所から探すこともできます"
+    }
+  },
+  "card": {
+    "notOnShow": "展示されていません"
+  },
+  "explore": {
+    "title": "探索",
+    "search": "名前や詳細で検索",
+    "clearSearch": "検索をクリア",
+    "browseBy": "閲覧",
+    "byKind": "種類別",
+    "byPlace": "場所別",
+    "kinds": "種類",
+    "everything": "すべて",
+    "seeEverything": "すべて見る",
+    "choosePlace": "場所を選択して展示内容をご確認ください。",
+    "allPlaces": "すべての場所",
+    "findPlace": "マップで場所を確認",
+    "found": {
+      "one": "1件見つかりました",
+      "many": "{{n}}件見つかりました"
+    },
+    "empty": {
+      "all": "現在展示中のものはありません。",
+      "kind": "この種類のものは現在展示されていません。",
+      "place": "ここには現在展示中のものはありません。",
+      "places": "閲覧できる場所がまだありません。",
+      "search": "「{{query}}」に一致する情報は見つかりませんでした。スペルを確認するか、キーワードを減らしてお試しください。"
+    },
+    "place": {
+      "missing": "その場所が見つかりませんでした。名称が変更されたか、閉鎖された可能性があります。",
+      "failed": "現在、この場所の展示情報を読み込めません。"
+    },
+    "more": "このページに表示されている以外にも多くの展示があります。特定のものをお探しの場合は検索をご利用ください。",
+    "failed": {
+      "title": "探索ページを読み込めませんでした"
+    }
+  },
+  "panel": {
+    "seeAll": "すべて見る"
+  },
+  "state": {
+    "loading": "読み込み中",
+    "notFound": {
+      "title": "ページが見つかりませんでした",
+      "body": "展示が移動または撤去された可能性があります。もう一度ラベルをスキャンしてみてください。"
+    },
+    "failed": {
+      "title": "ページを読み込めませんでした",
+      "body": "通信環境を確認のうえ、もう一度お試しください。"
+    },
+    "none": {
+      "title": "表示する内容がまだありません",
+      "body": "このページはラベルから開きます。ご覧になっている展示の横にあるQRコードをスキャンするか、タグにかざしてください。"
+    }
+  }
+}

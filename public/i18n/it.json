@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Riprova"
+  },
+  "exhibit": {
+    "details": "Dettagli",
+    "reference": "Riferimento",
+    "notOnShow": "Al momento non in esposizione",
+    "onLoan": "Al momento non in esposizione: è in prestito",
+    "gone": "Non più in esposizione",
+    "pictureOf": "Immagine {{n}} di {{total}}",
+    "showPicture": "Mostra immagine {{n}}",
+    "yes": "Sì",
+    "no": "No",
+    "findWhere": "Trova dove si trova",
+    "moreOfKind": "Vedi altri simili",
+    "exploreAll": "Esplora tutto",
+    "cameraView": "Vedi nella vista fotocamera",
+    "listed": "Altro da vedere",
+    "listFailed": "Impossibile caricare questo elenco.",
+    "backTo": "Torna a {{name}}",
+    "back": "Indietro"
+  },
+  "section": {
+    "top": "In breve",
+    "about": "Informazioni",
+    "pictures": "Immagini"
+  },
+  "page": {
+    "onThisPage": "In questa pagina",
+    "next": "Successivo: {{name}}",
+    "back": "Indietro",
+    "step": "{{n}} di {{total}}"
+  },
+  "rich": {
+    "transcript": "Leggi la trascrizione",
+    "before": "Prima",
+    "after": "Dopo",
+    "slide": "scorri per confrontare"
+  },
+  "guide": {
+    "recording": "C'è una registrazione da riprodurre",
+    "recordingSays": "Cosa dice la registrazione",
+    "compare": "Due immagini da confrontare: {{before}} e {{after}}",
+    "kind": "Tipo: {{name}}",
+    "onShow": "Ora in esposizione",
+    "explore": {
+      "everything": "Questa schermata mostra tutto ciò che è in esposizione",
+      "kind": "Questa schermata mostra un solo tipo: {{name}}",
+      "kindUnnamed": "Questa schermata mostra un solo tipo",
+      "place": "Questa schermata mostra cosa c'è in un luogo: {{name}}",
+      "placeIn": "Questa schermata mostra cosa c'è in un luogo: {{name}}, in {{parent}}",
+      "places": "Questa schermata mostra i luoghi tra cui scegliere",
+      "search": "Questa schermata mostra i risultati trovati per “{{query}}”",
+      "names": "Sullo schermo ({{n}}): {{names}}",
+      "kindsOffered": "Tipi tra cui scegliere: {{names}}",
+      "otherKinds": "Altri tipi tra cui scegliere: {{names}}",
+      "placesOffered": "Luoghi: {{names}}",
+      "byPlaceToo": "Il visitatore può anche esplorare per luogo"
+    }
+  },
+  "card": {
+    "notOnShow": "Non in esposizione"
+  },
+  "explore": {
+    "title": "Esplora",
+    "search": "Cerca per nome o dettaglio",
+    "clearSearch": "Cancella la ricerca",
+    "browseBy": "Sfoglia",
+    "byKind": "Per tipologia",
+    "byPlace": "Per luogo",
+    "kinds": "Tipologie",
+    "everything": "Tutto",
+    "seeEverything": "Vedi tutto",
+    "choosePlace": "Scegli un luogo per vedere cosa c'è.",
+    "allPlaces": "Tutti i luoghi",
+    "findPlace": "Trovalo sulla mappa",
+    "found": {
+      "one": "1 trovato",
+      "many": "{{n}} trovati"
+    },
+    "empty": {
+      "all": "Al momento non c'è nulla in esposizione.",
+      "kind": "Al momento non c'è nulla in esposizione di questo tipo.",
+      "place": "Al momento qui non c'è nulla in esposizione.",
+      "places": "Non ci sono ancora luoghi da sfogliare.",
+      "search": "Nessun risultato trovato per “{{query}}”. Controlla l'ortografia o prova con meno parole."
+    },
+    "place": {
+      "missing": "Impossibile trovare quel luogo. Potrebbe essere stato rinominato o chiuso.",
+      "failed": "Impossibile vedere cosa c'è in questo luogo in questo momento."
+    },
+    "more": "C'è altro qui rispetto a quanto mostrato in questa pagina. Cerca per trovare qualcosa in particolare.",
+    "failed": {
+      "title": "Impossibile caricare Esplora"
+    }
+  },
+  "panel": {
+    "seeAll": "Vedi tutti"
+  },
+  "state": {
+    "loading": "Caricamento in corso",
+    "notFound": {
+      "title": "Impossibile trovare questa pagina",
+      "body": "Potrebbe essere stato spostato o rimosso. Prova a scansionare nuovamente l'etichetta."
+    },
+    "failed": {
+      "title": "Impossibile caricare la pagina",
+      "body": "Verifica la tua connessione, poi riprova."
+    },
+    "none": {
+      "title": "Niente da mostrare qui per ora",
+      "body": "Questa pagina si apre da un'etichetta. Scansiona il codice QR o tocca il tag accanto a ciò che stai osservando."
+    }
+  }
+}

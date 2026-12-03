@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "다시 시도"
+  },
+  "exhibit": {
+    "details": "상세 정보",
+    "reference": "참조",
+    "notOnShow": "현재 전시 중이 아닙니다",
+    "onLoan": "현재 전시 중이 아닙니다: 외부 대여 중입니다",
+    "gone": "더 이상 전시되지 않음",
+    "pictureOf": "{{total}}개 중 {{n}}번째 사진",
+    "showPicture": "{{n}}번째 사진 보기",
+    "yes": "예",
+    "no": "아니요",
+    "findWhere": "위치 찾기",
+    "moreOfKind": "유사한 항목 더 보기",
+    "exploreAll": "모두 둘러보기",
+    "cameraView": "카메라 뷰에서 보기",
+    "listed": "더 많은 볼거리",
+    "listFailed": "목록을 불러오지 못했습니다.",
+    "backTo": "{{name}}(으)로 돌아가기",
+    "back": "뒤로"
+  },
+  "section": {
+    "top": "한눈에 보기",
+    "about": "소개",
+    "pictures": "사진"
+  },
+  "page": {
+    "onThisPage": "이 페이지의 내용",
+    "next": "다음: {{name}}",
+    "back": "뒤로",
+    "step": "{{total}}개 중 {{n}}"
+  },
+  "rich": {
+    "transcript": "스크립트 읽기",
+    "before": "전",
+    "after": "후",
+    "slide": "밀어서 비교"
+  },
+  "guide": {
+    "recording": "재생할 녹음이 있습니다",
+    "recordingSays": "녹음 내용",
+    "compare": "비교할 두 사진: {{before}} 및 {{after}}",
+    "kind": "유형: {{name}}",
+    "onShow": "현재 전시 중",
+    "explore": {
+      "everything": "이 화면에는 전시 중인 모든 항목이 표시됩니다",
+      "kind": "이 화면에는 한 가지 유형만 표시됩니다: {{name}}",
+      "kindUnnamed": "이 화면에는 한 가지 유형만 표시됩니다",
+      "place": "이 화면에는 한 장소에 있는 항목이 표시됩니다: {{name}}",
+      "placeIn": "이 화면에는 한 장소에 있는 항목이 표시됩니다: {{parent}}의 {{name}}",
+      "places": "이 화면에는 선택할 수 있는 장소가 표시됩니다",
+      "search": "이 화면에는 “{{query}}”의 검색 결과가 표시됩니다",
+      "names": "화면의 항목 ({{n}}개): {{names}}",
+      "kindsOffered": "선택할 수 있는 유형: {{names}}",
+      "otherKinds": "선택할 수 있는 기타 유형: {{names}}",
+      "placesOffered": "장소: {{names}}",
+      "byPlaceToo": "관람객은 장소별로 찾아볼 수도 있습니다"
+    }
+  },
+  "card": {
+    "notOnShow": "전시 중 아님"
+  },
+  "explore": {
+    "title": "둘러보기",
+    "search": "이름 또는 세부 정보로 검색",
+    "clearSearch": "검색 지우기",
+    "browseBy": "탐색",
+    "byKind": "종류별",
+    "byPlace": "장소별",
+    "kinds": "종류",
+    "everything": "전체",
+    "seeEverything": "전체 보기",
+    "choosePlace": "장소를 선택하여 무엇이 있는지 확인하세요.",
+    "allPlaces": "모든 장소",
+    "findPlace": "지도에서 찾기",
+    "found": {
+      "one": "1개 찾음",
+      "many": "{{n}}개 찾음"
+    },
+    "empty": {
+      "all": "현재 전시 중인 항목이 없습니다.",
+      "kind": "현재 이 종류의 전시물이 없습니다.",
+      "place": "현재 이곳에 전시 중인 항목이 없습니다.",
+      "places": "둘러볼 장소가 아직 없습니다.",
+      "search": "“{{query}}”에 대한 검색 결과가 없습니다. 철자를 확인하거나 더 적은 단어로 검색해 보세요."
+    },
+    "place": {
+      "missing": "해당 장소를 찾을 수 없습니다. 이름이 변경되었거나 닫혔을 수 있습니다.",
+      "failed": "지금은 이 장소의 전시물을 확인할 수 없습니다."
+    },
+    "more": "이 페이지에 표시된 것보다 더 많은 전시물이 있습니다. 특정 항목을 찾으려면 검색해 보세요.",
+    "failed": {
+      "title": "둘러보기를 불러오지 못했습니다"
+    }
+  },
+  "panel": {
+    "seeAll": "전체 보기"
+  },
+  "state": {
+    "loading": "불러오는 중",
+    "notFound": {
+      "title": "페이지를 찾을 수 없습니다",
+      "body": "전시물이 이동되었거나 철거되었을 수 있습니다. 라벨을 다시 스캔해 보세요."
+    },
+    "failed": {
+      "title": "페이지를 불러올 수 없습니다",
+      "body": "연결 상태를 확인한 후 다시 시도해 주세요."
+    },
+    "none": {
+      "title": "아직 표시할 내용이 없습니다",
+      "body": "이 페이지는 라벨을 통해 열립니다. 관람 중인 전시물 옆의 QR 코드를 스캔하거나 태그를 탭하세요."
+    }
+  }
+}

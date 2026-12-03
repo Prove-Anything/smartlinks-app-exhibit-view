@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Zkuste to znovu"
+  },
+  "exhibit": {
+    "details": "Podrobnosti",
+    "reference": "Referenční kód",
+    "notOnShow": "Momentálně není vystaveno",
+    "onLoan": "Momentálně není vystaveno: je zapůjčeno jinde",
+    "gone": "Již není vystaveno",
+    "pictureOf": "Obrázek {{n}} z {{total}}",
+    "showPicture": "Zobrazit obrázek {{n}}",
+    "yes": "Ano",
+    "no": "Ne",
+    "findWhere": "Zjistit, kde se nachází",
+    "moreOfKind": "Zobrazit další podobné",
+    "exploreAll": "Prozkoumat vše",
+    "cameraView": "Zobrazit v pohledu fotoaparátu",
+    "listed": "Další k vidění",
+    "listFailed": "Tento seznam se nepodařilo načíst.",
+    "backTo": "Zpět na {{name}}",
+    "back": "Zpět"
+  },
+  "section": {
+    "top": "Přehled",
+    "about": "O exponátu",
+    "pictures": "Obrázky"
+  },
+  "page": {
+    "onThisPage": "Na této stránce",
+    "next": "Další: {{name}}",
+    "back": "Zpět",
+    "step": "{{n}} z {{total}}"
+  },
+  "rich": {
+    "transcript": "Přečíst přepis",
+    "before": "Před",
+    "after": "Po",
+    "slide": "posunutím porovnáte"
+  },
+  "guide": {
+    "recording": "K přehrání je k dispozici nahrávka",
+    "recordingSays": "Přepis nahrávky",
+    "compare": "Dva obrázky k porovnání: {{before}} a {{after}}",
+    "kind": "Druh: {{name}}",
+    "onShow": "Právě vystaveno",
+    "explore": {
+      "everything": "Tato obrazovka zobrazuje vše, co je vystaveno",
+      "kind": "Tato obrazovka zobrazuje pouze jeden druh: {{name}}",
+      "kindUnnamed": "Tato obrazovka zobrazuje pouze jeden druh",
+      "place": "Tato obrazovka zobrazuje, co je na jednom místě: {{name}}",
+      "placeIn": "Tato obrazovka zobrazuje, co je na jednom místě: {{name}}, v {{parent}}",
+      "places": "Tato obrazovka zobrazuje místa na výběr",
+      "search": "Tato obrazovka zobrazuje výsledky vyhledávání pro „{{query}}“",
+      "names": "Na obrazovce ({{n}}): {{names}}",
+      "kindsOffered": "Druhy na výběr: {{names}}",
+      "otherKinds": "Další druhy na výběr: {{names}}",
+      "placesOffered": "Místa: {{names}}",
+      "byPlaceToo": "Návštěvník může také procházet podle místa"
+    }
+  },
+  "card": {
+    "notOnShow": "Není vystaveno"
+  },
+  "explore": {
+    "title": "Prozkoumat",
+    "search": "Hledat podle názvu nebo detailu",
+    "clearSearch": "Vymazat hledání",
+    "browseBy": "Procházet",
+    "byKind": "Podle typu",
+    "byPlace": "Podle místa",
+    "kinds": "Typy",
+    "everything": "Vše",
+    "seeEverything": "Zobrazit vše",
+    "choosePlace": "Vyberte místo a podívejte se, co v něm je.",
+    "allPlaces": "Všechna místa",
+    "findPlace": "Najít na mapě",
+    "found": {
+      "one": "Nalezeno: 1",
+      "many": "Nalezeno: {{n}}"
+    },
+    "empty": {
+      "all": "Momentálně není nic vystaveno.",
+      "kind": "Momentálně není vystaveno nic tohoto typu.",
+      "place": "Zde momentálně není nic vystaveno.",
+      "places": "Zatím zde nejsou žádná místa k procházení.",
+      "search": "Pro výraz „{{query}}“ nebylo nic nalezeno. Zkontrolujte pravopis nebo zkuste zadat méně slov."
+    },
+    "place": {
+      "missing": "Toto místo se nepodařilo najít. Možná bylo přejmenováno nebo uzavřeno.",
+      "failed": "Právě se nepodařilo zobrazit, co se na tomto místě nachází."
+    },
+    "more": "Zde je toho více, než tato stránka zobrazuje. Použijte vyhledávání a najděte něco konkrétního.",
+    "failed": {
+      "title": "Průzkumníka se nepodařilo načíst"
+    }
+  },
+  "panel": {
+    "seeAll": "Zobrazit vše"
+  },
+  "state": {
+    "loading": "Načítání",
+    "notFound": {
+      "title": "Tuto stránku se nepodařilo najít",
+      "body": "Položka mohla být přemístěna nebo odstraněna. Zkuste štítek naskenovat znovu."
+    },
+    "failed": {
+      "title": "Stránku se nepodařilo načíst",
+      "body": "Zkontrolujte připojení a zkuste to znovu."
+    },
+    "none": {
+      "title": "Zatím zde není nic k zobrazení",
+      "body": "Tato stránka se otevírá ze štítku. Naskenujte QR kód nebo klepněte na tag vedle toho, na co se díváte."
+    }
+  }
+}

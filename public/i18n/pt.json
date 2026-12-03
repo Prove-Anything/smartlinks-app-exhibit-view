@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Tentar novamente"
+  },
+  "exhibit": {
+    "details": "Detalhes",
+    "reference": "Referência",
+    "notOnShow": "Não está em exposição de momento",
+    "onLoan": "Não está em exposição de momento: cedido por empréstimo",
+    "gone": "Já não se encontra em exposição",
+    "pictureOf": "Imagem {{n}} de {{total}}",
+    "showPicture": "Mostrar imagem {{n}}",
+    "yes": "Sim",
+    "no": "Não",
+    "findWhere": "Ver localização",
+    "moreOfKind": "Ver mais do mesmo tipo",
+    "exploreAll": "Explorar tudo",
+    "cameraView": "Ver na câmara",
+    "listed": "Mais para ver",
+    "listFailed": "Não foi possível carregar esta lista.",
+    "backTo": "Voltar a {{name}}",
+    "back": "Voltar"
+  },
+  "section": {
+    "top": "Visão geral",
+    "about": "Sobre",
+    "pictures": "Imagens"
+  },
+  "page": {
+    "onThisPage": "Nesta página",
+    "next": "Próximo: {{name}}",
+    "back": "Voltar",
+    "step": "{{n}} de {{total}}"
+  },
+  "rich": {
+    "transcript": "Leia o que diz",
+    "before": "Antes",
+    "after": "Depois",
+    "slide": "deslize para comparar"
+  },
+  "guide": {
+    "recording": "Há uma gravação para reproduzir",
+    "recordingSays": "O que a gravação diz",
+    "compare": "Duas imagens para comparar: {{before}} e {{after}}",
+    "kind": "Tipo: {{name}}",
+    "onShow": "Em exposição agora",
+    "explore": {
+      "everything": "Esta tela mostra tudo o que está em exposição",
+      "kind": "Esta tela mostra apenas um tipo: {{name}}",
+      "kindUnnamed": "Esta tela mostra apenas um tipo",
+      "place": "Esta tela mostra o que está em um local: {{name}}",
+      "placeIn": "Esta tela mostra o que está em um local: {{name}}, em {{parent}}",
+      "places": "Esta tela mostra os locais para escolher",
+      "search": "Esta tela mostra o que foi encontrado para “{{query}}”",
+      "names": "Na tela ({{n}}): {{names}}",
+      "kindsOffered": "Tipos para escolher: {{names}}",
+      "otherKinds": "Outros tipos para escolher: {{names}}",
+      "placesOffered": "Locais: {{names}}",
+      "byPlaceToo": "O visitante também pode navegar por local"
+    }
+  },
+  "card": {
+    "notOnShow": "Fora de exposição"
+  },
+  "explore": {
+    "title": "Explorar",
+    "search": "Pesquisar por nome ou detalhe",
+    "clearSearch": "Limpar a pesquisa",
+    "browseBy": "Navegar",
+    "byKind": "Por tipo",
+    "byPlace": "Por local",
+    "kinds": "Tipos",
+    "everything": "Tudo",
+    "seeEverything": "Ver tudo",
+    "choosePlace": "Escolha um local para ver o que lá se encontra.",
+    "allPlaces": "Todos os locais",
+    "findPlace": "Ver no mapa",
+    "found": {
+      "one": "1 encontrado",
+      "many": "{{n}} encontrados"
+    },
+    "empty": {
+      "all": "Nada em exposição de momento.",
+      "kind": "Nada deste tipo em exposição de momento.",
+      "place": "Nada em exposição neste local de momento.",
+      "places": "Ainda não há locais para navegar.",
+      "search": "Nenhum resultado encontrado para “{{query}}”. Verifique a ortografia ou tente utilizar menos palavras."
+    },
+    "place": {
+      "missing": "Não foi possível encontrar esse local. Pode ter sido renomeado ou fechado.",
+      "failed": "Não foi possível ver o conteúdo deste local neste momento."
+    },
+    "more": "Há mais para ver do que o apresentado nesta página. Pesquise para encontrar algo em particular.",
+    "failed": {
+      "title": "Não foi possível carregar a secção Explorar"
+    }
+  },
+  "panel": {
+    "seeAll": "Ver tudo"
+  },
+  "state": {
+    "loading": "Carregando",
+    "notFound": {
+      "title": "Não conseguimos encontrar esta página",
+      "body": "Pode ter sido movido ou removido. Tente escanear a etiqueta novamente."
+    },
+    "failed": {
+      "title": "Esta página não carregou",
+      "body": "Verifique sua conexão e tente novamente."
+    },
+    "none": {
+      "title": "Nada para mostrar aqui ainda",
+      "body": "Esta página abre a partir de uma etiqueta. Escaneie o código QR ou toque na etiqueta ao lado do que você está vendo."
+    }
+  }
+}
