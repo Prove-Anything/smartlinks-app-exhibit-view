@@ -1,6 +1,7 @@
 // Explore's own logic, with no drawing and no reading: which exhibits a view shows, and searching them.
 import { detailsOf, kindOf, showStateOf, type ExhibitProduct, type FieldDef } from '@/lib/exhibit';
 import { richDetailsOf, richWords } from '@/lib/rich';
+import { markdownText } from '@/lib/markdown';
 
 /** A kind, as Explore and the panels use it: its name from the facet, its icon and public fields from Core Exhibits. */
 export interface KindInfo {
@@ -30,7 +31,7 @@ export const searchText = (p: ExhibitProduct, kind: KindInfo | undefined): strin
       p.name,
       typeof p.description === 'string' ? p.description : '',
       kind?.name,
-      ...detailsOf(p, kind?.fields ?? []).map((d) => String(d.value)),
+      ...detailsOf(p, kind?.fields ?? []).map((d) => (d.field.type === 'longtext' ? markdownText(String(d.value)) : String(d.value))),
       // A timeline's entries, a quote, what an audio guide says: found by searching, like any detail.
       ...richDetailsOf(p, kind?.fields ?? []).map((d) => richWords(d.rich)),
     ]
