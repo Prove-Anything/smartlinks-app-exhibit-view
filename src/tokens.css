@@ -144,6 +144,17 @@
   }
 }
 
+/* A page with a colour of its own (lib/look.ts sets --ev-accent on the page's element). It becomes the
+   accent for that page only; where the page is dark the colour is lightened so it still reads. */
+.exhibit-look {
+  --sl-color-accent: var(--ev-accent);
+  --sl-color-on-accent: var(--ev-on-accent, #ffffff);
+}
+.dark .exhibit-look {
+  --sl-color-accent: color-mix(in oklab, var(--ev-accent) 45%, white);
+  --sl-color-on-accent: #111827;
+}
+
 /* v3 parity: `container` was a config option in v3, a utility in v4. */
 @utility container {
   margin-inline: auto;

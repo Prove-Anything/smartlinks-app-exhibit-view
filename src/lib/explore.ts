@@ -1,5 +1,6 @@
 // Explore's own logic, with no drawing and no reading: which exhibits a view shows, and searching them.
 import { detailsOf, kindOf, showStateOf, type ExhibitProduct, type FieldDef } from '@/lib/exhibit';
+import { richDetailsOf, richWords } from '@/lib/rich';
 
 /** A kind, as Explore and the panels use it: its name from the facet, its icon and public fields from Core Exhibits. */
 export interface KindInfo {
@@ -25,7 +26,14 @@ export const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g
 /** Everything about an exhibit a visitor could search for: its name, description, kind and public details. */
 export const searchText = (p: ExhibitProduct, kind: KindInfo | undefined): string =>
   fold(
-    [p.name, typeof p.description === 'string' ? p.description : '', kind?.name, ...detailsOf(p, kind?.fields ?? []).map((d) => String(d.value))]
+    [
+      p.name,
+      typeof p.description === 'string' ? p.description : '',
+      kind?.name,
+      ...detailsOf(p, kind?.fields ?? []).map((d) => String(d.value)),
+      // A timeline's entries, a quote, what an audio guide says: found by searching, like any detail.
+      ...richDetailsOf(p, kind?.fields ?? []).map((d) => richWords(d.rich)),
+    ]
       .filter(Boolean)
       .join(' '),
   );

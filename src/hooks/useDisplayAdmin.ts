@@ -10,6 +10,7 @@ import {
   EXHIBITS_APP_ID, KIND_FACET, SCHEMA_TYPE, includesOf, isExhibit, kindOf, listHeadingOf, picturesOf, publicFields, showStateOf,
   type ExhibitProduct, type ExhibitsConfig, type FieldDef,
 } from '@/lib/exhibit';
+import { includeNotesOf } from '@/lib/rich';
 import { listedItem, madeUpListed, type ListedItem } from '@/lib/listed';
 import type { CollectionDisplayConfig, ExhibitDisplayConfig } from '@/lib/display';
 import { isNotFound } from '@/hooks/useExhibitPage';
@@ -136,11 +137,34 @@ export const pickSample = (exhibits: ExhibitProduct[] | undefined, kindKey?: str
  */
 export const previewListed = (sample: ExhibitProduct | undefined, exhibits: ExhibitProduct[] | undefined, kinds: Kind[]): ListedItem[] => {
   const byId = new Map((exhibits ?? []).map((e) => [e.id, e] as const));
+  const notes = includeNotesOf(sample);
   const real = includesOf(sample)
     .map((id) => byId.get(id))
     .filter((e): e is ExhibitProduct => !!e && showStateOf(e) === 'on_show')
-    .map((e) => ({ ...listedItem(e), kindIcon: kinds.find((k) => k.key === kindOf(e)?.key)?.icon }));
+    .map((e) => ({ ...listedItem(e), kindIcon: kinds.find((k) => k.key === kindOf(e)?.key)?.icon, note: notes[e.id] }));
   return real.length > 0 ? real : madeUpListed();
+};
+
+/** Something to show for a detail of a made-up exhibit. A recording or a pair of pictures can't be made up. */
+const madeUpValue = (f: FieldDef): unknown => {
+  switch (f.type) {
+    case 'choice':
+      return f.options?.[0] ?? '…';
+    case 'timeline':
+      return [
+        { date: 'A date', title: 'Something that happened', text: 'A line or two about it.' },
+        { date: 'A later date', title: 'What came next' },
+      ];
+    case 'quote':
+      return { text: 'Something said about it goes here.', by: 'Who said it' };
+    case 'facts':
+      return ['A short fact goes here.', 'And another.'];
+    case 'audio':
+    case 'compare':
+      return undefined;
+    default:
+      return '…';
+  }
 };
 
 /** A made-up exhibit of a kind that has none yet, so its settings can still be seen at work. */
@@ -152,7 +176,7 @@ export const madeUpExhibit = (kind: Kind): ExhibitProduct => ({
   facets: { [KIND_FACET]: [kind.key] },
   data: {
     oneOfAKind: true,
-    exhibit: { statusKind: 'on_show', ref: '0001', details: Object.fromEntries(kind.fields.map((f) => [f.key, f.type === 'choice' && f.options?.[0] ? f.options[0] : '…'])) },
+    exhibit: { statusKind: 'on_show', ref: '0001', details: Object.fromEntries(kind.fields.map((f) => [f.key, madeUpValue(f)])) },
   },
 });
 

@@ -10,7 +10,8 @@
 // Nothing here reads `product.admin`, and no function takes an id to print.
 // =============================================================================
 import { detailsOf, refOf, showStateOf, type Detail, type ExhibitProduct, type FieldDef } from '@/lib/exhibit';
-import type { DisplaySettings } from '@/lib/display';
+import { richSection, sectionOn, type DisplaySettings } from '@/lib/display';
+import { richDetailsOf, type Rich } from '@/lib/rich';
 import { showValue } from '@/lib/format';
 
 /** The most a host takes. */
@@ -19,6 +20,8 @@ export const MOST_WORDS = 12_000;
 const LISTED_DESCRIPTION = 260;
 /** A listed exhibit brings this many of its details: the ones at the top of its own page. */
 const LISTED_DETAILS = 2;
+/** What a recording says is cut to about this: a guide needs the gist, and the rest of the page too. */
+const TRANSCRIPT = 1_500;
 
 export interface ScreenWords {
   title: string;
@@ -42,15 +45,52 @@ const detailLine = (d: Detail, lang: string, words: ValueWords): string => {
   return value ? `${d.field.label}: ${value}` : '';
 };
 
-/** The details the page shows, in the page's order: the ones at the top first, then the rest. */
+/**
+ * The details the page shows: the ones at the top first, then the rest. A section the page has switched
+ * off takes its details with it.
+ */
 const shownDetails = (product: ExhibitProduct, fields: FieldDef[], settings: DisplaySettings): Detail[] => {
   const details = detailsOf(product, fields).filter((d) => !settings.hidden.includes(d.field.key));
   const top = settings.featured.map((key) => details.find((d) => d.field.key === key)).filter((d): d is Detail => !!d);
-  return [...top, ...details.filter((d) => !top.includes(d))];
+  return [...(sectionOn(settings, 'top') ? top : []), ...(sectionOn(settings, 'details') ? details.filter((d) => !top.includes(d)) : [])];
+};
+
+interface RichGuideWords {
+  /** "There is a recording to play." */
+  recording: string;
+  /** "What the recording says" */
+  recordingSays: string;
+  /** "Two pictures to compare: {{before}} and {{after}}" */
+  compare: (before: string, after: string) => string;
+  before: string;
+  after: string;
+}
+
+/** A richer detail, as lines under its own name. */
+const richLines = (label: string, rich: Rich, words: RichGuideWords): string[] => {
+  const head = sentence(`${oneLine(label)}:`);
+  switch (rich.type) {
+    case 'timeline':
+      return [head, ...rich.entries.map((e) => [oneLine(e.date) && `${oneLine(e.date)}:`, sentence(oneLine(e.title)), sentence(oneLine(e.text))].filter(Boolean).join(' '))];
+    case 'quote': {
+      const who = [rich.quote.by, rich.quote.role].map(oneLine).filter(Boolean).join(', ');
+      return [head, `“${oneLine(rich.quote.text)}”${who ? ` (${who})` : ''}`];
+    }
+    case 'facts':
+      return [head, ...rich.facts.map((f) => sentence(oneLine(f)))];
+    case 'audio': {
+      const says = oneLine(rich.audio.transcript);
+      return [head, sentence(words.recording), ...(says ? [`${words.recordingSays}: ${sentence(clip(says, TRANSCRIPT))}`] : [])];
+    }
+    case 'compare':
+      return [head, sentence(words.compare(oneLine(rich.before.label) || words.before, oneLine(rich.after.label) || words.after))];
+  }
 };
 
 export interface ListedWords {
   product: ExhibitProduct;
+  /** What the exhibit listing it says about it, true from there only ("About 3 miles east"). */
+  note?: string;
   /** Its own kind's public fields and display settings: which of its details lead. */
   fields: FieldDef[];
   settings: DisplaySettings;
@@ -66,7 +106,7 @@ export interface ExhibitWordsInput {
   lang: string;
   /** The exhibits it lists, already narrowed to the ones the page shows, under the heading the page uses. */
   listed?: { heading: string; items: ListedWords[] };
-  words: ValueWords & {
+  words: ValueWords & RichGuideWords & {
     /** "Kind: Viewpoint." */
     kind: (name: string) => string;
     onShow: string;
@@ -88,21 +128,25 @@ export const exhibitWords = ({ product, exhibit, kindName, fields, settings, lan
     const state = showStateOf(product);
     lines.push(sentence(state === 'on_show' ? words.onShow : state === 'on_loan' ? words.onLoan : state === 'gone' ? words.gone : words.notOnShow));
   }
-  const description = oneLine(product.description);
+  const description = sectionOn(settings, 'about') ? oneLine(product.description) : '';
   if (description) lines.push(sentence(description));
   if (exhibit) {
     for (const d of shownDetails(product, fields, settings)) {
       const line = detailLine(d, lang, words);
       if (line) lines.push(sentence(line));
     }
-    const ref = settings.showRef ? refOf(product) : undefined;
+    const ref = settings.showRef && sectionOn(settings, 'details') ? refOf(product) : undefined;
     if (ref) lines.push(sentence(`${words.reference}: ${ref}`));
+    // The richer details, each under its own name. One whose section is switched off is left out.
+    for (const d of richDetailsOf(product, fields)) {
+      if (sectionOn(settings, richSection(d.field.key))) lines.push('', ...richLines(d.field.label, d.rich, words));
+    }
   }
 
-  if (listed && listed.items.length > 0) {
+  if (listed && listed.items.length > 0 && sectionOn(settings, 'listed')) {
     lines.push('', sentence(`${oneLine(listed.heading)}:`));
     for (const item of listed.items) {
-      const parts = [oneLine(item.product.name), clip(oneLine(item.product.description), LISTED_DESCRIPTION)];
+      const parts = [oneLine(item.product.name), oneLine(item.note), clip(oneLine(item.product.description), LISTED_DESCRIPTION)];
       const details = shownDetails(item.product, item.fields, item.settings)
         .filter((d) => item.settings.featured.includes(d.field.key))
         .slice(0, LISTED_DETAILS);

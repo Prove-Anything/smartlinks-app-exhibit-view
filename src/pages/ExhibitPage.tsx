@@ -7,11 +7,12 @@ import { useContextParams, useOpenExhibit } from '@/hooks/useContextParams';
 import { useExhibitPage } from '@/hooks/useExhibitPage';
 import { useListed } from '@/hooks/useListed';
 import { useGuideContent } from '@/hooks/useGuideContent';
-import { resolveDisplay } from '@/lib/display';
+import { resolveDisplay, sectionOn } from '@/lib/display';
 import { includesOf, kindOf, listHeadingOf, positionOf, publicFields, showStateOf } from '@/lib/exhibit';
 import { exhibitWords } from '@/lib/guideText';
 import { canOpen, open, useHost } from '@/lib/host';
 import { listedItem, type ListedItem } from '@/lib/listed';
+import { includeNotesOf } from '@/lib/rich';
 import { cameFrom, forgetCameFrom, rememberCameFrom } from '@/lib/trail';
 import { ExhibitView } from '@/components/exhibit/ExhibitView';
 import { ActionButton, Message } from '@/components/exhibit/Message';
@@ -38,9 +39,13 @@ export const ExhibitPage = () => {
 
   // The exhibits this one lists (a viewpoint and what you can see from it). Read beside the page, not
   // before it: the exhibit's own facts show at once, and its list fills in under them.
-  const includes = useMemo(() => (page.exhibit ? includesOf(page.product) : []), [page.exhibit, page.product]);
+  // A page whose list is switched off doesn't read it.
+  const listedOn = sectionOn(page.settings, 'listed');
+  const includes = useMemo(() => (page.exhibit && listedOn ? includesOf(page.product) : []), [page.exhibit, page.product, listedOn]);
   const listedQ = useListed(collectionId, includes);
-  const items = useMemo(() => (listedQ.data ?? []).map((e) => listedItem(e, page.config)), [listedQ.data, page.config]);
+  // What this exhibit says about each one it lists ("About 3 miles east"): true from here only.
+  const notes = useMemo(() => includeNotesOf(page.product), [page.product]);
+  const items = useMemo(() => (listedQ.data ?? []).map((e) => ({ ...listedItem(e, page.config), note: notes[e.id] })), [listedQ.data, page.config, notes]);
 
   // Did the visitor get here from another exhibit's list? Then that is the way back.
   const from = useMemo(() => cameFrom(collectionId, productId), [collectionId, productId]);
@@ -67,7 +72,7 @@ export const ExhibitPage = () => {
               items: others.map((e) => {
                 const key = kindOf(e)?.key;
                 const fields = publicFields(page.config, key);
-                return { product: e, fields, settings: resolveDisplay(fields, page.display?.defaults, key ? page.display?.kinds?.[key] : undefined) };
+                return { product: e, note: notes[e.id], fields, settings: resolveDisplay(fields, page.display?.defaults, key ? page.display?.kinds?.[key] : undefined) };
               }),
             }
           : undefined,
@@ -80,6 +85,11 @@ export const ExhibitPage = () => {
         onLoan: t('exhibit.onLoan'),
         gone: t('exhibit.gone'),
         reference: t('exhibit.reference'),
+        recording: t('guide.recording'),
+        recordingSays: t('guide.recordingSays'),
+        compare: (before, after) => t('guide.compare', { before, after }),
+        before: t('rich.before'),
+        after: t('rich.after'),
       },
     });
   });
