@@ -7,6 +7,8 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import * as SL from '@proveanything/smartlinks';
 import { EXHIBITS_APP_ID, KIND_FACET, isExhibit, kindOf, publicFields, type ExhibitProduct, type ExhibitsConfig, type FieldDef } from '@/lib/exhibit';
+import { useLanguage } from '@/i18n';
+import { translateKindFields, translateProducts, translateTexts } from '@/lib/content';
 import { resolveDisplay, type CollectionDisplayConfig, type DisplaySettings, type ExhibitDisplayConfig } from '@/lib/display';
 
 const statusOf = (e: unknown): number | undefined => {
@@ -25,6 +27,13 @@ export async function configOrEmpty<T extends object>(opts: { collectionId: stri
   }
 }
 
+/** Core Exhibits' settings, with each kind's labels and list heading in the visitor's language. */
+export async function exhibitsConfigIn(collectionId: string, lang: string): Promise<ExhibitsConfig> {
+  const config = await configOrEmpty<ExhibitsConfig>({ collectionId, appId: EXHIBITS_APP_ID });
+  const kinds = await translateKindFields(collectionId, lang, config.kinds);
+  return kinds ? { ...config, kinds } : config;
+}
+
 export interface ExhibitPage {
   status: 'loading' | 'not-found' | 'failed' | 'ready';
   retry: () => void;
@@ -40,11 +49,15 @@ export interface ExhibitPage {
 }
 
 export function useExhibitPage(collectionId: string | undefined, productId: string | undefined, appId: string): ExhibitPage {
+  const { lang } = useLanguage();
   const on = !!collectionId && !!productId;
 
   const productQ = useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'product', collectionId, productId],
-    queryFn: async () => (await SL.products.get(collectionId!, productId!)) as unknown as ExhibitProduct,
+    queryKey: ['smartlinks-app-exhibit-view', 'product', collectionId, productId, lang],
+    queryFn: async () => {
+      const found = (await SL.products.get(collectionId!, productId!)) as unknown as ExhibitProduct;
+      return (await translateProducts(collectionId!, lang, [found]))[0];
+    },
     enabled: on,
     retry: (count, e) => !isNotFound(e) && count < 2,
     staleTime: 60_000,
@@ -56,8 +69,8 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
 
   // The settings are read alongside the product, not after it: one round of waiting, not two.
   const fieldsQ = useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'exhibits-config', collectionId],
-    queryFn: () => configOrEmpty<ExhibitsConfig>({ collectionId: collectionId!, appId: EXHIBITS_APP_ID }),
+    queryKey: ['smartlinks-app-exhibit-view', 'exhibits-config', collectionId, lang],
+    queryFn: () => exhibitsConfigIn(collectionId!, lang),
     enabled: on,
     retry: 1,
     staleTime: 60_000,
@@ -78,12 +91,12 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
   });
   // The kind's name, when the product read gave only its key.
   const kindNameQ = useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'kind-name', collectionId, kind?.key],
+    queryKey: ['smartlinks-app-exhibit-view', 'kind-name', collectionId, kind?.key, lang],
     queryFn: async () => {
-      const res = (await SL.facets.publicGetValue(collectionId!, KIND_FACET, kind!.key)) as { item?: { name?: string } } | undefined;
-      return res?.item?.name ?? null;
+      const name = kind!.name ?? ((await SL.facets.publicGetValue(collectionId!, KIND_FACET, kind!.key)) as { item?: { name?: string } } | undefined)?.item?.name;
+      return name ? ((await translateTexts(collectionId!, lang, [name], 'kind-name')).get(name) ?? name) : null;
     },
-    enabled: on && exhibit && !!kind && !kind.name,
+    enabled: on && exhibit && !!kind,
     retry: 1,
     staleTime: 5 * 60_000,
   });
@@ -113,7 +126,7 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
     },
     product,
     exhibit,
-    kindName: kind?.name ?? kindNameQ.data ?? undefined,
+    kindName: kindNameQ.data ?? kind?.name ?? undefined,
     fields,
     settings,
     config: fieldsQ.data,

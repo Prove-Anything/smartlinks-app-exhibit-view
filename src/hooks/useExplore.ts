@@ -6,10 +6,12 @@
 import { useMemo } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import * as SL from '@proveanything/smartlinks';
-import { EXHIBITS_APP_ID, KIND_FACET, PLACE_TYPE, SCHEMA_TYPE, isExhibit, publicFields, type ExhibitProduct, type ExhibitsConfig } from '@/lib/exhibit';
+import { KIND_FACET, PLACE_TYPE, SCHEMA_TYPE, isExhibit, publicFields, type ExhibitProduct } from '@/lib/exhibit';
 import type { CollectionDisplayConfig } from '@/lib/display';
 import type { KindInfo, Place } from '@/lib/explore';
-import { configOrEmpty, isNotFound } from '@/hooks/useExhibitPage';
+import { configOrEmpty, exhibitsConfigIn, isNotFound } from '@/hooks/useExhibitPage';
+import { useLanguage } from '@/i18n';
+import { translateNames, translateProducts, translateTexts } from '@/lib/content';
 
 const PAGE = 200;
 /** Explore reads this many exhibits and filters them itself. Past it, it says there are more than it shows. */
@@ -29,9 +31,10 @@ export async function exhibitsPage(collectionId: string, query: Record<string, u
 }
 
 /** Every exhibit, up to MOST_EXHIBITS. `more` says the collection has more than that. */
-export const useAllExhibits = (collectionId: string | undefined) =>
-  useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'explore', 'exhibits', collectionId],
+export const useAllExhibits = (collectionId: string | undefined) => {
+  const { lang } = useLanguage();
+  return useQuery({
+    queryKey: ['smartlinks-app-exhibit-view', 'explore', 'exhibits', collectionId, lang],
     queryFn: async () => {
       const exhibits: ExhibitProduct[] = [];
       let more = true;
@@ -40,31 +43,35 @@ export const useAllExhibits = (collectionId: string | undefined) =>
         exhibits.push(...page.items);
         more = page.hasMore;
       }
-      return { exhibits, more };
+      return { exhibits: await translateProducts(collectionId!, lang, exhibits), more };
     },
     enabled: !!collectionId,
     retry: 1,
     staleTime: 60_000,
   });
+};
 
 /** A few exhibits for a panel: one page, narrowed to a kind when asked. */
-export const useSomeExhibits = (collectionId: string | undefined, kindKey: string | undefined, limit: number) =>
-  useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'panel', 'exhibits', collectionId, kindKey ?? null, limit],
-    queryFn: async () => (await exhibitsPage(collectionId!, kindKey ? { facetEquals: { [KIND_FACET]: kindKey } } : {}, limit)).items,
+export const useSomeExhibits = (collectionId: string | undefined, kindKey: string | undefined, limit: number) => {
+  const { lang } = useLanguage();
+  return useQuery({
+    queryKey: ['smartlinks-app-exhibit-view', 'panel', 'exhibits', collectionId, kindKey ?? null, limit, lang],
+    queryFn: async () => translateProducts(collectionId!, lang, (await exhibitsPage(collectionId!, kindKey ? { facetEquals: { [KIND_FACET]: kindKey } } : {}, limit)).items),
     enabled: !!collectionId,
     retry: 1,
     staleTime: 60_000,
   });
+};
 
 /** The kinds, by name. An empty list when none has been added, or when they can't be read. */
 export function useKindsPublic(collectionId: string | undefined) {
+  const { lang } = useLanguage();
   const valuesQ = useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'kinds', collectionId],
+    queryKey: ['smartlinks-app-exhibit-view', 'kinds', collectionId, lang],
     queryFn: async () => {
       try {
         const res = (await SL.facets.publicListValues(collectionId!, KIND_FACET)) as { items?: Array<{ key?: string; name?: string; icon?: string | null }> } | undefined;
-        return res?.items ?? [];
+        return await translateNames(collectionId!, lang, res?.items ?? [], 'kind-name');
       } catch (e) {
         // No kind has been added yet.
         if (isNotFound(e)) return [];
@@ -77,8 +84,8 @@ export function useKindsPublic(collectionId: string | undefined) {
   });
   // The same read (and the same cache) as the exhibit's own page.
   const configQ = useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'exhibits-config', collectionId],
-    queryFn: () => configOrEmpty<ExhibitsConfig>({ collectionId: collectionId!, appId: EXHIBITS_APP_ID }),
+    queryKey: ['smartlinks-app-exhibit-view', 'exhibits-config', collectionId, lang],
+    queryFn: () => exhibitsConfigIn(collectionId!, lang),
     enabled: !!collectionId,
     retry: 1,
     staleTime: 60_000,
@@ -134,14 +141,15 @@ export const useKindCounts = (collectionId: string | undefined) =>
   });
 
 /** The places a visitor may see. An empty list when there are none, or when they can't be read. */
-export const usePlaces = (collectionId: string | undefined) =>
-  useQuery({
-    queryKey: ['smartlinks-app-exhibit-view', 'places', collectionId],
+export const usePlaces = (collectionId: string | undefined) => {
+  const { lang } = useLanguage();
+  return useQuery({
+    queryKey: ['smartlinks-app-exhibit-view', 'places', collectionId, lang],
     queryFn: async (): Promise<Place[]> => {
       const res = (await SL.containers.publicList(collectionId!, { containerType: PLACE_TYPE, limit: 500 } as never)) as
         | { containers?: Array<{ id?: string; containerType?: string; name?: string; ref?: string; description?: string; parentContainerId?: string; deletedAt?: unknown }> }
         | undefined;
-      return (res?.containers ?? [])
+      const places = (res?.containers ?? [])
         .filter((c) => !!c && typeof c.id === 'string' && c.containerType === PLACE_TYPE && !c.deletedAt)
         .map((c) => ({
           id: c.id!,
@@ -151,11 +159,15 @@ export const usePlaces = (collectionId: string | undefined) =>
           parentId: typeof c.parentContainerId === 'string' && c.parentContainerId ? c.parentContainerId : undefined,
         }))
         .filter((p) => !!p.name);
+      const named = await translateNames(collectionId!, lang, places, 'place-name');
+      const words = await translateTexts(collectionId!, lang, named.map((p) => p.description ?? ''), 'place-description');
+      return named.map((p) => (p.description ? { ...p, description: words.get(p.description) ?? p.description } : p));
     },
     enabled: !!collectionId,
     retry: 1,
     staleTime: 5 * 60_000,
   });
+};
 
 /** The ids of the products in these places (a place and the places inside it). */
 export function usePlaceProductIds(collectionId: string | undefined, placeIds: string[]) {

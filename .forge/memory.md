@@ -20,5 +20,5 @@ Visitor-facing exhibit view for SmartLinks collections (museums, venues, busines
 - (none stated yet)
 
 ## State
-- Admin/settings screens are still hard-coded English (not keyed). Kind names, detail labels and place names show as saved.
+- Admin/settings screens are still hard-coded English (not keyed). Visitor content (exhibit names, descriptions, text details, kind names, field labels, place names) is translated live by translations.resolve in src/lib/content.ts, applied in the data hooks; rich details (timeline, quote, facts) are not yet.
 - The type check flags PublicContainer's own MemoryRouter (it predates the i18n change); not touched.

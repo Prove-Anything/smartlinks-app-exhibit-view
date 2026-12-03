@@ -1,6 +1,7 @@
 # Plan
 
 ## Open
+- [ ] Translate rich details (timeline, quote, facts, compare) and the exhibit hero/picture captions; confirm translations.resolve against a real collection in a second language.
 - [ ] Key the admin/settings screens' words (src/pages/admin, src/components/admin) in public/i18n/en.json.
 - [ ] PublicContainer renders its own MemoryRouter; the checker flags it (host already provides one). Review.
 - [ ] Explore reads at most 600 exhibits (no server paging) — README open item 4.
