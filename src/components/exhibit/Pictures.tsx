@@ -1,6 +1,8 @@
-// The main picture, and the others to pick from underneath. Nothing is cropped in the main picture: an
-// artwork is shown whole.
-import { useState } from 'react';
+// The main picture, and the others to pick from underneath.
+//
+// Two ways to draw the main one. Whole: nothing is cropped, so an artwork is seen as it is. Banner: across
+// the top of the page, cropped to fit, with the name laid over the foot of it (`over`).
+import { useState, type ReactNode } from 'react';
 import type { Picture } from '@/lib/exhibit';
 import { cn } from '@/lib/utils';
 
@@ -10,10 +12,14 @@ interface PicturesProps {
   gallery: boolean;
   name: string;
   words: { pictureOf: (n: number, total: number) => string; showPicture: (n: number) => string };
+  /** Across the top, cropped, instead of shown whole. */
+  banner?: boolean;
+  /** Laid over the foot of a banner: the kind's name and the exhibit's. */
+  over?: ReactNode;
   className?: string;
 }
 
-export const Pictures = ({ pictures, gallery, name, words, className }: PicturesProps) => {
+export const Pictures = ({ pictures, gallery, name, words, banner, over, className }: PicturesProps) => {
   const shown = gallery ? pictures : pictures.slice(0, 1);
   // A different exhibit, or the gallery switched off in the preview: back to the main picture. The choice
   // is kept with the set of pictures it was made for, so it can't outlive them.
@@ -27,16 +33,33 @@ export const Pictures = ({ pictures, gallery, name, words, className }: Pictures
 
   return (
     <figure className={cn('m-0 min-w-0', className)}>
-      <div className="overflow-hidden rounded-lg bg-muted">
-        <img
-          key={current.url}
-          src={current.url}
-          alt={shown.length > 1 ? `${name}. ${words.pictureOf(at + 1, shown.length)}` : name}
-          className="mx-auto block h-auto max-h-[75vh] w-full object-contain"
-        />
-      </div>
+      {banner ? (
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted @2xl:aspect-[2/1] @4xl:aspect-[5/2] @5xl:rounded-lg" data-picture="banner">
+          <img
+            key={current.url}
+            src={current.url}
+            alt={shown.length > 1 ? `${name}. ${words.pictureOf(at + 1, shown.length)}` : name}
+            className="block h-full w-full object-cover"
+          />
+          {over && (
+            <>
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" aria-hidden />
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white @3xl:p-8">{over}</div>
+            </>
+          )}
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-lg bg-muted" data-picture="whole">
+          <img
+            key={current.url}
+            src={current.url}
+            alt={shown.length > 1 ? `${name}. ${words.pictureOf(at + 1, shown.length)}` : name}
+            className="mx-auto block h-auto max-h-[75vh] w-full object-contain"
+          />
+        </div>
+      )}
       {shown.length > 1 && (
-        <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+        <ul className={cn('m-0 mt-3 flex list-none flex-wrap gap-2 p-0', banner && 'mx-auto w-full max-w-3xl px-4 @3xl:px-8')}>
           {shown.map((p, i) => (
             <li key={p.url}>
               <button

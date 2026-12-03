@@ -123,6 +123,45 @@ kind's first two public details when nothing has been saved) rather than from an
 The same screens are also built as an embedded piece (`PublicContainer` in `containers.umd.js`) for hosts that
 draw them inside their own page.
 
+### Page designs
+
+A page is made of sections: the details at the top, the description, the buttons that lead on, the
+pictures, the other details, and the exhibits it lists. On any of the three settings screens ("For every
+kind", a kind's "2. Its page", one exhibit's "Its own way") a business can:
+
+- start from a ready-made design (Plain, Fine art, Natural history, Historic object, Living things,
+  Transport and engineering, Science and discovery, Photography, Viewpoint or trail), then change anything;
+- choose where the picture goes: leading the page shown whole, leading it as a banner with the name on it,
+  or among the sections with the words first;
+- choose how the page is read: one page, one page with a jump bar, a card at a time, or folded;
+- move sections up and down, switch one off, and give one a name of its own;
+- give the page a colour of its own and choose its lettering.
+
+A design never changes which details are shown: that is "1. Its details" on the kind's screen. A section
+with nothing in it is not drawn. A kind's richer details are sections too
+(see below).
+
+### Richer details: a timeline, a quote, facts, an audio guide, before and after
+
+Exhibits can hold five richer kinds of detail on an exhibit. Each one is typed in Exhibits, on the exhibit,
+and shows on the visitor's page as a section under the detail's own name:
+
+- a timeline (dated entries, in order);
+- a quote and who said it;
+- short facts ("did you know");
+- an audio guide (a player, and "Read what it says" where the words were typed in);
+- before and after (two pictures with a line to slide between them; both pictures must be there).
+
+On a kind's settings screen they are in "Its sections" by name: move them, or switch one off. They are not
+in "1. Its details", and they can't be renamed here (rename the detail in Exhibits). Without anything
+chosen they come after the description. On a kind's screen the design made for it is marked "Suggested for
+this kind".
+
+An exhibit that lists others can also say something about each one ("About 2 miles east"): typed in
+Exhibits on the exhibit doing the listing, shown under the name on its card.
+
+The guide is told all of this, as words.
+
 ### What a guide is told
 
 A site's voice or text guide learns what the visitor is looking at from the screen itself, in words. This
@@ -164,4 +203,10 @@ something of that kind is on show.
 | A card in a list shows its kind's icon, not its own | it has no icon of its own, or the page it is on doesn't load Font Awesome | give it an icon in Exhibits |
 | No "See it in the camera view" | the exhibit has no latitude and longitude, or the site has nothing that shows a camera view | not a fault; add its position in Exhibits |
 | The site's guide doesn't mention a detail | the detail is set to "not shown", is empty, or is marked private in Exhibits | show it on the kind's settings screen, or fill it in in Exhibits |
+| A section is missing from the page | it is switched off, or it has nothing in it (no description, no details at the top) | switch it on under "Its sections", or fill it in in Exhibits |
+| The pictures aren't in the list of sections | the picture leads the page, so it has its place already | choose "Words first" to place the pictures among the sections |
+| A timeline, quote or audio guide is missing from a page | that exhibit has nothing typed in for it, or its section is switched off for the kind | fill it in on the exhibit in Exhibits, or switch the section on under "Its sections" |
+| "Before and after" doesn't show | only one of the two pictures has been added | add the other picture in Exhibits |
+| A richer detail isn't listed under "Its sections" | the kind doesn't have that detail, or it is marked private | add it to the kind in Exhibits, as a detail visitors can see |
+| A kind didn't take the general design | the kind has a page design of its own | on the kind's screen choose "Same as every kind" |
 | "Not on show at the moment" | its status in Exhibits is not "on show" | change the status in Exhibits |

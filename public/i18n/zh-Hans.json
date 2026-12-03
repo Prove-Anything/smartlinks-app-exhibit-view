@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "重试"
+  },
+  "exhibit": {
+    "details": "详情",
+    "reference": "编号",
+    "notOnShow": "暂未展出",
+    "onLoan": "暂未展出：已被外借",
+    "gone": "已不再展出",
+    "pictureOf": "图片 {{n}} / {{total}}",
+    "showPicture": "显示图片 {{n}}",
+    "yes": "是",
+    "no": "否",
+    "findWhere": "查看具体位置",
+    "moreOfKind": "查看更多同类展品",
+    "exploreAll": "浏览全部",
+    "cameraView": "在相机视图中查看",
+    "listed": "更多展品",
+    "listFailed": "该列表加载失败。",
+    "backTo": "返回至{{name}}",
+    "back": "返回"
+  },
+  "section": {
+    "top": "概览",
+    "about": "关于",
+    "pictures": "图片"
+  },
+  "page": {
+    "onThisPage": "本页内容",
+    "next": "下一项：{{name}}",
+    "back": "返回",
+    "step": "{{n}} / {{total}}"
+  },
+  "rich": {
+    "transcript": "阅读文稿",
+    "before": "之前",
+    "after": "之后",
+    "slide": "滑动以对比"
+  },
+  "guide": {
+    "recording": "有录音可播放",
+    "recordingSays": "录音文稿",
+    "compare": "对比两张图片：{{before}}和{{after}}",
+    "kind": "类别：{{name}}",
+    "onShow": "正在展出",
+    "explore": {
+      "everything": "此页面显示正在展出的所有内容",
+      "kind": "此页面仅显示一种类别：{{name}}",
+      "kindUnnamed": "此页面仅显示一种类别",
+      "place": "此页面显示此地点的内容：{{name}}",
+      "placeIn": "此页面显示此地点的内容：{{parent}}中的{{name}}",
+      "places": "此页面显示可供选择的地点",
+      "search": "此页面显示“{{query}}”的搜索结果",
+      "names": "屏幕上（{{n}}）：{{names}}",
+      "kindsOffered": "可供选择的类别：{{names}}",
+      "otherKinds": "其他可供选择的类别：{{names}}",
+      "placesOffered": "地点：{{names}}",
+      "byPlaceToo": "访客还可以按地点浏览"
+    }
+  },
+  "card": {
+    "notOnShow": "未展出"
+  },
+  "explore": {
+    "title": "探索",
+    "search": "按名称或详情搜索",
+    "clearSearch": "清除搜索",
+    "browseBy": "浏览方式",
+    "byKind": "按类别",
+    "byPlace": "按地点",
+    "kinds": "类别",
+    "everything": "全部",
+    "seeEverything": "查看全部",
+    "choosePlace": "选择一个地点以查看其中的展品。",
+    "allPlaces": "所有地点",
+    "findPlace": "在地图上查找",
+    "found": {
+      "one": "找到 1 项",
+      "many": "找到 {{n}} 项"
+    },
+    "empty": {
+      "all": "暂无展出内容。",
+      "kind": "暂无此类展出内容。",
+      "place": "此处暂无展出内容。",
+      "places": "暂无可供浏览的地点。",
+      "search": "未找到与“{{query}}”相关的结果。请检查拼写，或缩短搜索词。"
+    },
+    "place": {
+      "missing": "未找到该地点。其可能已被重命名或关闭。",
+      "failed": "暂时无法查看该地点的展品。"
+    },
+    "more": "此处的展品不止本页所示。可通过搜索查找特定内容。",
+    "failed": {
+      "title": "探索页面加载失败"
+    }
+  },
+  "panel": {
+    "seeAll": "查看全部"
+  },
+  "state": {
+    "loading": "加载中",
+    "notFound": {
+      "title": "未找到该页面",
+      "body": "内容可能已被移动或下架。请尝试重新扫描标识。"
+    },
+    "failed": {
+      "title": "页面未加载成功",
+      "body": "请检查网络连接后重试。"
+    },
+    "none": {
+      "title": "暂无显示内容",
+      "body": "此页面需通过标识打开。请扫描您正在查看的展品旁边的二维码或触碰标签。"
+    }
+  }
+}

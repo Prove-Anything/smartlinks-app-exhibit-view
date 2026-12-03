@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "重試"
+  },
+  "exhibit": {
+    "details": "詳細資料",
+    "reference": "參考編號",
+    "notOnShow": "目前未展出",
+    "onLoan": "目前未展出：借展中",
+    "gone": "已結束展出",
+    "pictureOf": "圖片 {{n}} / {{total}}",
+    "showPicture": "顯示圖片 {{n}}",
+    "yes": "是",
+    "no": "否",
+    "findWhere": "尋找展出位置",
+    "moreOfKind": "查看更多類似展品",
+    "exploreAll": "探索所有展品",
+    "cameraView": "在相機檢視中查看",
+    "listed": "更多展品",
+    "listFailed": "無法載入此清單。",
+    "backTo": "返回{{name}}",
+    "back": "返回"
+  },
+  "section": {
+    "top": "概覽",
+    "about": "關於",
+    "pictures": "圖片"
+  },
+  "page": {
+    "onThisPage": "本頁內容",
+    "next": "下一個：{{name}}",
+    "back": "返回",
+    "step": "{{n}} / {{total}}"
+  },
+  "rich": {
+    "transcript": "閱讀逐字稿",
+    "before": "前",
+    "after": "後",
+    "slide": "滑動以對比"
+  },
+  "guide": {
+    "recording": "有錄音可供播放",
+    "recordingSays": "錄音內容",
+    "compare": "兩張可對比的照片：{{before}} 與 {{after}}",
+    "kind": "種類：{{name}}",
+    "onShow": "目前展出中",
+    "explore": {
+      "everything": "此畫面顯示正在展出的所有內容",
+      "kind": "此畫面僅顯示單一種類：{{name}}",
+      "kindUnnamed": "此畫面僅顯示單一種類",
+      "place": "此畫面顯示單一地點的展出內容：{{name}}",
+      "placeIn": "此畫面顯示單一地點的展出內容：{{name}}（位於 {{parent}}）",
+      "places": "此畫面顯示可供選擇的地點",
+      "search": "此畫面顯示「{{query}}」的搜尋結果",
+      "names": "畫面上（{{n}}）：{{names}}",
+      "kindsOffered": "可供選擇的種類：{{names}}",
+      "otherKinds": "其他可供選擇的種類：{{names}}",
+      "placesOffered": "地點：{{names}}",
+      "byPlaceToo": "訪客亦可按地點瀏覽"
+    }
+  },
+  "card": {
+    "notOnShow": "未展出"
+  },
+  "explore": {
+    "title": "探索",
+    "search": "按名稱或詳細資訊搜尋",
+    "clearSearch": "清除搜尋",
+    "browseBy": "瀏覽",
+    "byKind": "按類別",
+    "byPlace": "按地點",
+    "kinds": "類別",
+    "everything": "全部內容",
+    "seeEverything": "查看全部",
+    "choosePlace": "選擇地點以查看該處的展品。",
+    "allPlaces": "所有地點",
+    "findPlace": "在地圖上尋找",
+    "found": {
+      "one": "找到 1 筆結果",
+      "many": "找到 {{n}} 筆結果"
+    },
+    "empty": {
+      "all": "目前沒有展出任何內容。",
+      "kind": "目前沒有展出此類別的內容。",
+      "place": "此處目前沒有展出任何內容。",
+      "places": "尚無可供瀏覽的地點。",
+      "search": "找不到與「{{query}}」相符的內容。請檢查拼字，或嘗試減少關鍵字。"
+    },
+    "place": {
+      "missing": "找不到該地點。該地點可能已重新命名或關閉。",
+      "failed": "剛才無法查看此地點的內容。"
+    },
+    "more": "此處包含更多頁面未顯示的內容。請搜尋以尋找特定項目。",
+    "failed": {
+      "title": "無法載入探索頁面"
+    }
+  },
+  "panel": {
+    "seeAll": "查看全部"
+  },
+  "state": {
+    "loading": "載入中",
+    "notFound": {
+      "title": "找不到此頁面",
+      "body": "展品可能已被移動或下架。請嘗試重新掃描標籤。"
+    },
+    "failed": {
+      "title": "無法載入此頁面",
+      "body": "請檢查您的網路連線，然後重試。"
+    },
+    "none": {
+      "title": "這裡尚無可顯示的內容",
+      "body": "此頁面需透過標籤開啟。請掃描您正在觀看之展品旁的 QR code 或感應標籤。"
+    }
+  }
+}

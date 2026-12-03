@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Spróbuj ponownie"
+  },
+  "exhibit": {
+    "details": "Szczegóły",
+    "reference": "Referencja",
+    "notOnShow": "Obecnie niedostępne na wystawie",
+    "onLoan": "Obecnie niedostępne na wystawie: obiekt wypożyczony",
+    "gone": "Już niedostępne na wystawie",
+    "pictureOf": "Zdjęcie {{n}} z {{total}}",
+    "showPicture": "Pokaż zdjęcie {{n}}",
+    "yes": "Tak",
+    "no": "Nie",
+    "findWhere": "Zobacz, gdzie się znajduje",
+    "moreOfKind": "Zobacz więcej tego typu",
+    "exploreAll": "Przeglądaj wszystko",
+    "cameraView": "Zobacz w widoku aparatu",
+    "listed": "Więcej do zobaczenia",
+    "listFailed": "Nie udało się wczytać tej listy.",
+    "backTo": "Powrót do {{name}}",
+    "back": "Wstecz"
+  },
+  "section": {
+    "top": "W skrócie",
+    "about": "Informacje",
+    "pictures": "Zdjęcia"
+  },
+  "page": {
+    "onThisPage": "Na tej stronie",
+    "next": "Dalej: {{name}}",
+    "back": "Wstecz",
+    "step": "{{n}} z {{total}}"
+  },
+  "rich": {
+    "transcript": "Przeczytaj treść",
+    "before": "Przed",
+    "after": "Po",
+    "slide": "przesuń, aby porównać"
+  },
+  "guide": {
+    "recording": "Dostępne jest nagranie do odtworzenia",
+    "recordingSays": "Treść nagrania",
+    "compare": "Dwa zdjęcia do porównania: {{before}} i {{after}}",
+    "kind": "Rodzaj: {{name}}",
+    "onShow": "Obecnie na wystawie",
+    "explore": {
+      "everything": "Ten ekran pokazuje wszystko, co jest na wystawie",
+      "kind": "Ten ekran pokazuje tylko jeden rodzaj: {{name}}",
+      "kindUnnamed": "Ten ekran pokazuje tylko jeden rodzaj",
+      "place": "Ten ekran pokazuje, co znajduje się w jednym miejscu: {{name}}",
+      "placeIn": "Ten ekran pokazuje, co znajduje się w jednym miejscu: {{name}}, w {{parent}}",
+      "places": "Ten ekran pokazuje miejsca do wyboru",
+      "search": "Ten ekran pokazuje, co znaleziono dla „{{query}}”",
+      "names": "Na ekranie ({{n}}): {{names}}",
+      "kindsOffered": "Rodzaje do wyboru: {{names}}",
+      "otherKinds": "Inne rodzaje do wyboru: {{names}}",
+      "placesOffered": "Miejsca: {{names}}",
+      "byPlaceToo": "Zwiedzający może również przeglądać według miejsca"
+    }
+  },
+  "card": {
+    "notOnShow": "Brak na wystawie"
+  },
+  "explore": {
+    "title": "Odkrywaj",
+    "search": "Szukaj według nazwy lub szczegółów",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "browseBy": "Przeglądaj",
+    "byKind": "Według rodzaju",
+    "byPlace": "Według miejsca",
+    "kinds": "Rodzaje",
+    "everything": "Wszystko",
+    "seeEverything": "Zobacz wszystko",
+    "choosePlace": "Wybierz miejsce, aby zobaczyć, co się w nim znajduje.",
+    "allPlaces": "Wszystkie miejsca",
+    "findPlace": "Znajdź na mapie",
+    "found": {
+      "one": "Znaleziono: 1",
+      "many": "Znaleziono: {{n}}"
+    },
+    "empty": {
+      "all": "Obecnie nic nie jest wystawiane.",
+      "kind": "Obecnie nic tego rodzaju nie jest wystawiane.",
+      "place": "Obecnie nic nie jest tutaj wystawiane.",
+      "places": "Nie ma jeszcze miejsc do przeglądania.",
+      "search": "Nic nie znaleziono dla „{{query}}”. Sprawdź pisownię lub spróbuj użyć mniej słów."
+    },
+    "place": {
+      "missing": "Nie można znaleźć tego miejsca. Mogło zmienić nazwę lub zostać zamknięte.",
+      "failed": "Nie udało się teraz wczytać zawartości tego miejsca."
+    },
+    "more": "Jest tu więcej, niż widać na tej stronie. Użyj wyszukiwarki, aby znaleźć coś konkretnego.",
+    "failed": {
+      "title": "Nie udało się wczytać sekcji przeglądania"
+    }
+  },
+  "panel": {
+    "seeAll": "Zobacz wszystkie"
+  },
+  "state": {
+    "loading": "Ładowanie",
+    "notFound": {
+      "title": "Nie znaleziono tej strony",
+      "body": "Treść mogła zostać przeniesiona lub usunięta. Spróbuj ponownie zeskanować etykietę."
+    },
+    "failed": {
+      "title": "Strona nie została wczytana",
+      "body": "Sprawdź połączenie, a następnie spróbuj ponownie."
+    },
+    "none": {
+      "title": "Brak treści do wyświetlenia",
+      "body": "Ta strona otwiera się z etykiety. Zeskanuj kod QR lub przyłóż urządzenie do znacznika obok oglądanego obiektu."
+    }
+  }
+}

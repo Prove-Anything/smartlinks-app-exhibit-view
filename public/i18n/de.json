@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Erneut versuchen"
+  },
+  "exhibit": {
+    "details": "Details",
+    "reference": "Referenz",
+    "notOnShow": "Zurzeit nicht ausgestellt",
+    "onLoan": "Zurzeit nicht ausgestellt: als Leihgabe unterwegs",
+    "gone": "Nicht mehr ausgestellt",
+    "pictureOf": "Bild {{n}} von {{total}}",
+    "showPicture": "Bild {{n}} anzeigen",
+    "yes": "Ja",
+    "no": "Nein",
+    "findWhere": "Zeigen, wo es ist",
+    "moreOfKind": "Mehr von dieser Art",
+    "exploreAll": "Alles entdecken",
+    "cameraView": "In der Kameraansicht ansehen",
+    "listed": "Mehr zu sehen",
+    "listFailed": "Diese Liste wurde nicht geladen.",
+    "backTo": "Zurück zu {{name}}",
+    "back": "Zurück"
+  },
+  "section": {
+    "top": "Auf einen Blick",
+    "about": "Beschreibung",
+    "pictures": "Bilder"
+  },
+  "page": {
+    "onThisPage": "Auf dieser Seite",
+    "next": "Weiter: {{name}}",
+    "back": "Zurück",
+    "step": "{{n}} von {{total}}"
+  },
+  "rich": {
+    "transcript": "Den Text lesen",
+    "before": "Vorher",
+    "after": "Nachher",
+    "slide": "zum Vergleichen schieben"
+  },
+  "guide": {
+    "recording": "Es gibt eine Aufnahme zum Anhören",
+    "recordingSays": "Was in der Aufnahme gesagt wird",
+    "compare": "Zwei Bilder zum Vergleichen: {{before}} und {{after}}",
+    "kind": "Art: {{name}}",
+    "onShow": "Zurzeit ausgestellt",
+    "explore": {
+      "everything": "Dieser Bildschirm zeigt alles, was ausgestellt ist",
+      "kind": "Dieser Bildschirm zeigt nur eine Art: {{name}}",
+      "kindUnnamed": "Dieser Bildschirm zeigt nur eine Art",
+      "place": "Dieser Bildschirm zeigt, was an einem Ort ist: {{name}}",
+      "placeIn": "Dieser Bildschirm zeigt, was an einem Ort ist: {{name}}, in {{parent}}",
+      "places": "Dieser Bildschirm zeigt die Orte zur Auswahl",
+      "search": "Dieser Bildschirm zeigt die Treffer für „{{query}}“",
+      "names": "Auf dem Bildschirm ({{n}}): {{names}}",
+      "kindsOffered": "Arten zur Auswahl: {{names}}",
+      "otherKinds": "Weitere Arten zur Auswahl: {{names}}",
+      "placesOffered": "Orte: {{names}}",
+      "byPlaceToo": "Besucher können auch nach Ort stöbern"
+    }
+  },
+  "card": {
+    "notOnShow": "Nicht ausgestellt"
+  },
+  "explore": {
+    "title": "Entdecken",
+    "search": "Nach Name oder Detail suchen",
+    "clearSearch": "Suche leeren",
+    "browseBy": "Stöbern",
+    "byKind": "Nach Art",
+    "byPlace": "Nach Ort",
+    "kinds": "Arten",
+    "everything": "Alles",
+    "seeEverything": "Alles ansehen",
+    "choosePlace": "Wählen Sie einen Ort, um zu sehen, was es dort gibt.",
+    "allPlaces": "Alle Orte",
+    "findPlace": "Auf dem Plan finden",
+    "found": {
+      "one": "1 Treffer",
+      "many": "{{n}} Treffer"
+    },
+    "empty": {
+      "all": "Zurzeit ist nichts ausgestellt.",
+      "kind": "Von dieser Art ist zurzeit nichts ausgestellt.",
+      "place": "Hier ist zurzeit nichts ausgestellt.",
+      "places": "Es gibt noch keine Orte zum Stöbern.",
+      "search": "Nichts gefunden für „{{query}}“. Prüfen Sie die Schreibweise oder versuchen Sie es mit weniger Wörtern."
+    },
+    "place": {
+      "missing": "Dieser Ort wurde nicht gefunden. Vielleicht wurde er umbenannt oder geschlossen.",
+      "failed": "Wir konnten gerade nicht sehen, was es an diesem Ort gibt."
+    },
+    "more": "Hier gibt es mehr, als diese Seite zeigt. Suchen Sie, um etwas Bestimmtes zu finden.",
+    "failed": {
+      "title": "Entdecken wurde nicht geladen"
+    }
+  },
+  "panel": {
+    "seeAll": "Alle ansehen"
+  },
+  "state": {
+    "loading": "Wird geladen",
+    "notFound": {
+      "title": "Diese Seite wurde nicht gefunden",
+      "body": "Sie wurde vielleicht verschoben oder entfernt. Scannen Sie das Etikett noch einmal."
+    },
+    "failed": {
+      "title": "Die Seite wurde nicht geladen",
+      "body": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    },
+    "none": {
+      "title": "Hier gibt es noch nichts zu sehen",
+      "body": "Diese Seite öffnet sich über ein Etikett. Scannen Sie den QR-Code oder halten Sie Ihr Telefon an das Etikett neben dem, was Sie gerade ansehen."
+    }
+  }
+}

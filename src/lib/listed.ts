@@ -11,6 +11,8 @@ export interface ListedItem {
   icon?: string;
   /** Its kind's icon (an icon name), for a card with neither a picture nor an icon of its own. */
   kindIcon?: string;
+  /** What the exhibit listing it says about it, true from there only ("About 3 miles east"). */
+  note?: string;
 }
 
 export const listedItem = (p: ExhibitProduct, config?: ExhibitsConfig | null): ListedItem => ({
@@ -29,3 +31,7 @@ export const madeUpListed = (): ListedItem[] =>
     name: `${n} example`,
     description: 'A line or two about it, from its short description.',
   }));
+
+/** Is there anything to draw: a list, the shape of one still loading, or the line saying it didn't load? */
+export const hasListed = (l: { items: ListedItem[]; pending?: boolean; failed?: unknown } | undefined): boolean =>
+  !!l && (!!l.pending || !!l.failed || l.items.length > 0);

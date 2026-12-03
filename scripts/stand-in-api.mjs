@@ -52,6 +52,18 @@ const PICTURES = {
   'mug-1': ['mug-1', 1000, 1000], 'mug-2': ['mug-2', 1000, 1000],
 };
 const sizeOf = (name) => PICTURES[name] ?? [name, 1000, 1000];
+const snd = (name) => ({ id: `asset-${name}`, url: `http://127.0.0.1:${PORT}/sounds/${name}.wav`, thumbnail: '' });
+/** Two seconds of a quiet tone, as a WAV file: something for an audio guide to play. */
+function tone() {
+  const rate = 8000, n = rate * 2;
+  const wav = Buffer.alloc(44 + n * 2);
+  wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(rate, 24); wav.writeUInt32LE(rate * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34);
+  wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) wav.writeInt16LE(Math.round(Math.sin((i / rate) * 2 * Math.PI * 330) * 6000 * Math.min(1, (n - i) / 2000)), 44 + i * 2);
+  return wav;
+}
 const img = (name) => ({ id: `asset-${name}`, url: `http://127.0.0.1:${PORT}/pictures/${name}.svg`, thumbnail: `http://127.0.0.1:${PORT}/pictures/${name}.svg` });
 
 // --- The sample collection ---------------------------------------------------------------------------
@@ -68,6 +80,9 @@ const exhibitsConfig = {
         f('artist', 'Artist'), f('dateMade', 'Date made'), f('medium', 'Medium'), f('dimensions', 'Dimensions'),
         f('movement', 'Style or movement'), f('creditLine', 'Credit line'),
         f('acquired', 'How it was acquired', 'longtext', { private: true }), f('valuation', 'Valuation', 'text', { private: true }),
+        // The richer kinds of detail: each is a section of the page, not a line among the details.
+        f('quote', 'In the artist’s words', 'quote'), f('audioGuide', 'Audio guide', 'audio'),
+        f('conservation', 'Conservation history', 'timeline', { private: true }),
       ],
     },
     specimen: {
@@ -76,6 +91,7 @@ const exhibitsConfig = {
         f('species', 'Scientific name'), f('commonName', 'Common name'), f('period', 'Period'), f('age', 'Age'),
         f('foundAt', 'Where it was found'), f('discovered', 'When it was found'), f('completeness', 'How complete it is'),
         f('acquired', 'How it was acquired', 'longtext', { private: true }),
+        f('didYouKnow', 'Did you know?', 'facts'),
       ],
     },
     // A kind this business made itself, with every field type.
@@ -104,6 +120,7 @@ const exhibitsConfig = {
       fields: [
         f('whatItIs', 'What it is'), f('built', 'Built or dates from'), f('height', 'Height'), f('distance', 'How far away'),
         f('latitude', 'Latitude', 'number'), f('longitude', 'Longitude', 'number'),
+        f('story', 'Its story', 'timeline'), f('thenAndNow', 'Then and now', 'compare'),
       ],
     },
   },
@@ -137,6 +154,13 @@ const products = new Map([
         details: {
           artist: 'Ines Okafor', dateMade: 'c. 1889', medium: 'Oil on canvas', dimensions: '73.7 × 92.1 cm',
           movement: 'Post-Impressionism', creditLine: 'Gift of the Harbour Trust, 1931',
+          quote: { text: 'I painted the lights last, when I could no longer see them.', by: 'Ines Okafor', role: 'in a letter to her sister, 1889' },
+          audioGuide: {
+            file: snd('night-guide'),
+            transcript: 'Stand a little to the left. The harbour wall runs right across the canvas, and every lamp along it is a single touch of yellow.\nThe sky took three nights. The lamps took ten minutes.',
+          },
+          // A value that should not be here: the field is private, so the page must still leave it out.
+          conservation: [{ date: '2019', title: 'Glazing replaced' }],
         },
       },
     },
@@ -154,6 +178,7 @@ const products = new Map([
         details: {
           species: 'Tyrannosaurus rex', commonName: 'T. rex', period: 'Late Cretaceous', age: 'About 68 million years old',
           foundAt: 'Hell Creek Formation, Montana', discovered: '1990', completeness: '', // left empty on purpose: not shown
+          didYouKnow: ['Its bite was strong enough to crush bone.', 'It could not run: it walked, quickly.', '   ', 'Its arms were short, but each could lift about 180 kilograms.'],
         },
       },
     },
@@ -242,6 +267,7 @@ const products = new Map([
         statusKind: 'on_show', icon: 'fa-light fa-binoculars',
         details: { facing: 'East', level: 'The lamp room, 41 metres up' },
         includes: ['spire', 'harbour-bridge', 'river', 'dome', 'old-fort', 'no-longer-here', 'wharf', 'hill'],
+        includeNotes: { spire: 'About 2 miles east, on the far shore', 'harbour-bridge': 'Just below you, to the right', river: '   ', 'no-longer-here': 'Gone', hill: 'On the skyline, 9 miles off' },
       },
     },
   }),
@@ -282,7 +308,15 @@ const products = new Map([
       oneOfAKind: true,
       exhibit: {
         statusKind: 'on_show', icon: 'fa-light fa-building',
-        details: { whatItIs: 'A skyscraper', built: '2012', height: '310 metres', distance: '2 miles east', latitude: 51.5045, longitude: -0.0865 },
+        details: {
+          whatItIs: 'A skyscraper', built: '2012', height: '310 metres', distance: '2 miles east', latitude: 51.5045, longitude: -0.0865,
+          story: [
+            { date: '2000', title: 'First drawn on a napkin', text: 'The architect sketched a spire of glass over lunch. The napkin is in the building’s lobby.' },
+            { date: 'March 2009', title: 'Work begins' },
+            { date: '2012', title: 'Opened', text: 'For a few months it was the tallest building in the country.' },
+          ],
+          thenAndNow: { before: { image: img('spire-then'), label: '1998' }, after: { image: img('spire-1'), label: 'Today' } },
+        },
       },
     },
   }),
@@ -292,7 +326,7 @@ const products = new Map([
     facets: { 'exhibit-kind': ['point-of-interest'] },
     data: {
       oneOfAKind: true,
-      exhibit: { statusKind: 'on_show', icon: 'fa-light fa-bridge', details: { whatItIs: 'A lifting bridge', built: '1894', latitude: 51.5055, longitude: -0.0754 } },
+      exhibit: { statusKind: 'on_show', icon: 'fa-light fa-bridge', details: { whatItIs: 'A lifting bridge', built: '1894', latitude: 51.5055, longitude: -0.0754, story: [{ date: '1894', title: 'Opened' }, { date: '1976', title: 'Steam gives way to electricity' }], thenAndNow: { before: { image: img('bridge-then') } } } },
     },
   }),
   // An icon and no position: no camera view for it.
@@ -308,7 +342,7 @@ const products = new Map([
     description: 'The green copper dome was the highest point in the town for two hundred years.',
     heroImage: img('dome-1'),
     facets: { 'exhibit-kind': ['point-of-interest'] },
-    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { whatItIs: 'A trading hall', built: '1720–24', latitude: 51.5134, longitude: -0.0886 } } },
+    data: { oneOfAKind: true, exhibit: { statusKind: 'on_show', details: { whatItIs: 'A trading hall', built: '1720–24', latitude: 51.5134, longitude: -0.0886, story: 'not a timeline', thenAndNow: 7 } } },
   }),
   product('old-fort', 'The sea fort', {
     schemaType: 'exhibit',
@@ -376,7 +410,7 @@ const send = (res, status, body, type = 'application/json') => {
     'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
     'Cache-Control': 'no-store',
   });
-  res.end(typeof body === 'string' ? body : JSON.stringify(body));
+  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 };
 const notFound = (res, what) => send(res, 404, { code: 404, errorCode: 'NOT_FOUND', message: `${what} not found` });
 const readBody = (req) => new Promise((resolve) => {
@@ -405,6 +439,7 @@ createServer(async (req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204, '');
   console.log(`${req.method} ${path}${url.search}`);
 
+  if (/^\/sounds\/[\w-]+\.wav$/.test(path)) return send(res, 200, tone(), 'audio/wav');
   const pic = path.match(/^\/pictures\/([\w-]+)\.svg$/);
   if (pic) return send(res, 200, picture(...sizeOf(pic[1])), 'image/svg+xml');
 

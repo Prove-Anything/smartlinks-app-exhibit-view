@@ -9,7 +9,7 @@
 import { useContext, useMemo } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, UNSAFE_LocationContext, UNSAFE_NavigationContext } from 'react-router-dom';
-import { LanguageProvider } from '../i18n';
+import { useHostLanguage } from '../i18n';
 import { HostProvider, asLinks, type Host } from '../lib/host';
 import { VisitorRoutes } from '../pages/VisitorRoutes';
 import type { SmartLinksContainerProps } from './types';
@@ -53,9 +53,11 @@ export const PublicContainer: React.FC<SmartLinksContainerProps> = (props) => {
   if (lang) search.set('lang', lang);
   const address = `${pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`}?${search.toString()}`;
 
+  const ready = useHostLanguage(lang);
   const usable = asLinks(links);
   const host = useMemo<Host>(() => ({ links: usable, onNavigate: typeof onNavigate === 'function' ? onNavigate : undefined }), [usable, onNavigate]);
 
+  if (!ready) return null;
   return (
     // 'exhibit-view' here is the stylesheet's wrapper class, not the app's id: it must stay the scope that
     // vite.config.container.ts gives containers.css, whatever the app is called.
@@ -66,9 +68,7 @@ export const PublicContainer: React.FC<SmartLinksContainerProps> = (props) => {
             <UNSAFE_NavigationContext.Provider value={null as never}>
               {/* Keyed by what it shows: a host that swaps the product or the screen gets a fresh one, not a stale address. */}
               <MemoryRouter key={address} initialEntries={[address]}>
-                <LanguageProvider>
-                  <VisitorRoutes />
-                </LanguageProvider>
+                <VisitorRoutes />
               </MemoryRouter>
             </UNSAFE_NavigationContext.Provider>
           </UNSAFE_LocationContext.Provider>

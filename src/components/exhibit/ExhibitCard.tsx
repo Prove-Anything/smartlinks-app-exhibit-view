@@ -7,7 +7,7 @@ import type { KindInfo } from '@/lib/explore';
 import { showValue } from '@/lib/format';
 import { KindIcon } from '@/components/exhibit/KindIcon';
 import { cn } from '@/lib/utils';
-import type { TranslationKey } from '@/i18n';
+import type { T } from '@/i18n';
 
 interface ExhibitCardProps {
   product: ExhibitProduct;
@@ -15,7 +15,7 @@ interface ExhibitCardProps {
   /** The kind's display settings: whether the kind is named, and which details lead. */
   settings: DisplaySettings;
   lang: string;
-  t: (key: TranslationKey, params?: Record<string, string>) => string;
+  t: T;
   /** Left out, the card is not a button: there is nowhere to open it. */
   onOpen?: () => void;
   /** Name the kind on the card. Off where the cards are already all one kind. */

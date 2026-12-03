@@ -3,7 +3,7 @@
   "meta": {
     "name": "Visitor page",
     "description": "What a visitor sees of a collection's exhibits: one exhibit's page (its picture and gallery, name, short description and the details its kind has), Explore (every exhibit by kind, by place or by searching) and panels for a home page. Display settings per kind of exhibit, and per exhibit.",
-    "version": "0.4.1",
+    "version": "0.6.1",
     "platformRevision": "R5",
     "moduleFormat": "dual",
     "sharedDependencies": "v7",

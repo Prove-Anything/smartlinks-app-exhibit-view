@@ -1,5 +1,6 @@
 // The pieces the three admin screens share: the layout picker, the on/off rows, where each detail goes,
-// the two-way choice, and what a screen says while it loads or when it can't.
+// the two-way choice, and what a screen says while it loads or when it can't. The page's design (its
+// sections, how it is read, its colour) is in ./design.tsx.
 import type { ReactNode } from 'react';
 import { ArrowLeft, Check, RefreshCw, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -117,50 +118,6 @@ export const ToggleRow = ({ id, label, hint, checked, onChange }: { id: string; 
       {hint && <span className="mt-0.5 block text-sm text-muted-foreground">{hint}</span>}
     </label>
     <Switch id={id} checked={checked} onCheckedChange={onChange} />
-  </div>
-);
-
-/** Layout, gallery, the kind's name and the number: the choices every level can make. */
-export const GeneralControls = ({
-  idPrefix, settings, onChange, kindNote = true, refNote = true,
-}: {
-  idPrefix: string;
-  settings: DisplaySettings;
-  onChange: (change: Partial<DisplaySettings>) => void;
-  /** Leave out "show the kind's name" where there is no kind to name. */
-  kindNote?: boolean;
-  /** Leave out "show your number for it" for a product that isn't an exhibit: it has no such number. */
-  refNote?: boolean;
-}) => (
-  <div className="space-y-4">
-    <LayoutPicker value={settings.layout} onChange={(layout) => onChange({ layout })} />
-    <div className="divide-y divide-border">
-      <ToggleRow
-        id={`${idPrefix}-gallery`}
-        label="Show the other pictures"
-        hint="Small pictures under the main one, to tap through. Off: the main picture only."
-        checked={settings.showGallery}
-        onChange={(showGallery) => onChange({ showGallery })}
-      />
-      {kindNote && (
-        <ToggleRow
-          id={`${idPrefix}-kind`}
-          label="Show what kind of thing it is"
-          hint="A small line above the name, such as “Artwork”."
-          checked={settings.showKind}
-          onChange={(showKind) => onChange({ showKind })}
-        />
-      )}
-      {refNote && (
-        <ToggleRow
-          id={`${idPrefix}-ref`}
-          label="Show your number for it"
-          hint="Your own reference, such as an accession number, at the end of the details."
-          checked={settings.showRef}
-          onChange={(showRef) => onChange({ showRef })}
-        />
-      )}
-    </div>
   </div>
 );
 

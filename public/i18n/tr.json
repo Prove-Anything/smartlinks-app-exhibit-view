@@ -1,0 +1,116 @@
+{
+  "common": {
+    "retry": "Tekrar dene"
+  },
+  "exhibit": {
+    "details": "Detaylar",
+    "reference": "Referans",
+    "notOnShow": "Şu anda sergilenmiyor",
+    "onLoan": "Şu anda sergilenmiyor: Ödünç verildi",
+    "gone": "Artık sergilenmiyor",
+    "pictureOf": "Görsel {{n}} / {{total}}",
+    "showPicture": "Görsel {{n}}'i göster",
+    "yes": "Evet",
+    "no": "Hayır",
+    "findWhere": "Nerede olduğunu bul",
+    "moreOfKind": "Bunun gibi daha fazlasını gör",
+    "exploreAll": "Tümünü keşfet",
+    "cameraView": "Kamera görünümünde görün",
+    "listed": "Daha fazla görülecek eser",
+    "listFailed": "Bu liste yüklenemedi.",
+    "backTo": "{{name}} bölümüne geri dön",
+    "back": "Geri"
+  },
+  "section": {
+    "top": "Bir bakışta",
+    "about": "Hakkında",
+    "pictures": "Resimler"
+  },
+  "page": {
+    "onThisPage": "Bu sayfada",
+    "next": "Sonraki: {{name}}",
+    "back": "Geri",
+    "step": "{{n}} / {{total}}"
+  },
+  "rich": {
+    "transcript": "Metni okuyun",
+    "before": "Önce",
+    "after": "Sonra",
+    "slide": "karşılaştırmak için kaydırın"
+  },
+  "guide": {
+    "recording": "Çalınacak bir ses kaydı var",
+    "recordingSays": "Kayıtta söylenenler",
+    "compare": "Karşılaştırılacak iki resim: {{before}} ve {{after}}",
+    "kind": "Tür: {{name}}",
+    "onShow": "Şu an sergide",
+    "explore": {
+      "everything": "Bu ekran sergilenen her şeyi gösterir",
+      "kind": "Bu ekran yalnızca bir türü gösterir: {{name}}",
+      "kindUnnamed": "Bu ekran yalnızca bir türü gösterir",
+      "place": "Bu ekran tek bir konumda olanları gösterir: {{name}}",
+      "placeIn": "Bu ekran tek bir konumda olanları gösterir: {{name}}, {{parent}} içinde",
+      "places": "Bu ekran seçilebilecek konumları gösterir",
+      "search": "Bu ekran “{{query}}” için bulunan sonuçları gösterir",
+      "names": "Ekranda ({{n}}): {{names}}",
+      "kindsOffered": "Seçilebilecek türler: {{names}}",
+      "otherKinds": "Seçilebilecek diğer türler: {{names}}",
+      "placesOffered": "Konumlar: {{names}}",
+      "byPlaceToo": "Ziyaretçi konuma göre de göz atabilir"
+    }
+  },
+  "card": {
+    "notOnShow": "Sergilenmiyor"
+  },
+  "explore": {
+    "title": "Keşfet",
+    "search": "İsme veya detaya göre ara",
+    "clearSearch": "Aramayı temizle",
+    "browseBy": "Göz at",
+    "byKind": "Türe göre",
+    "byPlace": "Konuma göre",
+    "kinds": "Türler",
+    "everything": "Tümü",
+    "seeEverything": "Tümünü gör",
+    "choosePlace": "Nelerin olduğunu görmek için bir konum seçin.",
+    "allPlaces": "Tüm konumlar",
+    "findPlace": "Haritada bul",
+    "found": {
+      "one": "1 sonuç bulundu",
+      "many": "{{n}} sonuç bulundu"
+    },
+    "empty": {
+      "all": "Şu anda hiçbir şey sergilenmiyor.",
+      "kind": "Şu anda bu türde hiçbir şey sergilenmiyor.",
+      "place": "Şu anda burada hiçbir şey sergilenmiyor.",
+      "places": "Henüz göz atılacak bir konum yok.",
+      "search": "“{{query}}” için hiçbir şey bulunamadı. Yazımı kontrol edin veya daha az kelime deneyin."
+    },
+    "place": {
+      "missing": "Bu konum bulunamadı. Yeniden adlandırılmış veya kapatılmış olabilir.",
+      "failed": "Şu anda bu konumda ne olduğu görüntülenemedi."
+    },
+    "more": "Burada bu sayfanın gösterdiğinden daha fazlası var. Özel bir şey bulmak için arama yapın.",
+    "failed": {
+      "title": "Keşfet sayfası yüklenemedi"
+    }
+  },
+  "panel": {
+    "seeAll": "Tümünü gör"
+  },
+  "state": {
+    "loading": "Yükleniyor",
+    "notFound": {
+      "title": "Bu sayfayı bulamadık",
+      "body": "Taşınmış veya kaldırılmış olabilir. Etiketi tekrar taramayı deneyin."
+    },
+    "failed": {
+      "title": "Bu sayfa yüklenemedi",
+      "body": "Bağlantınızı kontrol edin, ardından tekrar deneyin."
+    },
+    "none": {
+      "title": "Burada henüz gösterilecek bir şey yok",
+      "body": "Bu sayfa bir etiket üzerinden açılır. Baktığınız şeyin yanındaki QR kodunu tarayın veya etikete dokunun."
+    }
+  }
+}
