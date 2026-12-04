@@ -1,10 +1,12 @@
 // How one detail's value is drawn, by the field's type. A type this app doesn't know is plain text, so a
 // field type added to Core Exhibits later still shows.
 import type { Detail } from '@/lib/exhibit';
+import { markdownHtml, markdownText } from '@/lib/markdown';
 
 export type Shown =
   | { as: 'text'; text: string }
   | { as: 'lines'; text: string }
+  | { as: 'formatted'; text: string; html: string }
   | { as: 'link'; text: string; href: string };
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/;
@@ -59,7 +61,8 @@ export function showValue({ field, value }: Detail, pageLang: string, words: { y
       return { as: 'link', href: url.toString(), text: url.hostname.replace(/^www\./, '') + (path.length > 1 && path.length <= 24 ? path : '') };
     }
     case 'longtext':
-      return { as: 'lines', text };
+      // Formatted text (Markdown). `text` is its plain words, for cards and the guide.
+      return { as: 'formatted', text: markdownText(text), html: markdownHtml(text) };
     default:
       return text.includes('\n') ? { as: 'lines', text } : { as: 'text', text };
   }

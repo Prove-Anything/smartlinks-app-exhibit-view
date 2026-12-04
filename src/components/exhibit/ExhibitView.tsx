@@ -55,6 +55,10 @@ const Value = ({ detail, lang, t }: { detail: Detail; lang: string; t: ExhibitVi
       </a>
     );
   }
+  if (shown.as === 'formatted') {
+    // Cleaned in markdownHtml (lib/markdown.ts): only text formatting and web links get through.
+    return <div className="prose prose-sm max-w-none text-inherit dark:prose-invert prose-a:text-primary" dangerouslySetInnerHTML={{ __html: shown.html }} />;
+  }
   return <span className={shown.as === 'lines' ? 'whitespace-pre-line' : undefined}>{shown.text}</span>;
 };
 
