@@ -1,9 +1,10 @@
 // The app's own words: English keys in public/i18n/en.json, read with the SDK's per-app words (i18n.forApp).
 //
-// Where the other languages come from: only en.json is in this repo. When the app is published, the platform
-// adds i18n/<lang>.json (fr.json, de.json…) to the published bundle, and at run time the SDK DOWNLOADS the one
-// in use from i18n/ beside this bundle (a static file, not an API call). So if a key that has a translation
-// shows English, check which fr.json was fetched and from where (network list, filter "i18n/").
+// The other languages are in this repo too: public/i18n/<lang>.json (fr.json, de.json…), written when the
+// app is translated and shipped beside the bundle. They are NOT bundled into the code: at run time the SDK
+// DOWNLOADS the one in use from i18n/ beside this bundle (a static file, not an API call). So if a key shows
+// English, first look it up in public/i18n/<lang>.json. If the translation is there, the file isn't being
+// read: check which <lang>.json was fetched and from where (network list, filter "i18n/").
 //
 // Why forApp and not i18n.init / i18n.t: in Portal this app's container and widgets are mounted inside
 // Portal's own page and share Portal's SDK. There i18n.t reads PORTAL's words and i18n.init fetches from
