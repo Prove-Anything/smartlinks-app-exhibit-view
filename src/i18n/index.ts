@@ -19,11 +19,14 @@ export type TranslationKey = string;
 export type T = (key: TranslationKey, params?: Record<string, string | number>) => string;
 
 type Words = ReturnType<typeof i18n.forApp>;
+/** The SDK's i18n as the host provides it: missing on hosts older than SDK 2.2.1. */
+const hostI18n = i18n as Partial<typeof i18n> | undefined;
 type Catalog = { [key: string]: string | Catalog };
 
 /**
- * A host whose SDK is older than 2.2.5 has no forApp (a container uses the HOST's SDK, not ours). Calling
- * it there would stop the whole panel, so show this app's English instead until the host is updated.
+ * A host whose SDK is older than 2.2.5 has no forApp (a container uses the HOST's SDK, not ours), and one
+ * older than 2.2.1 has no i18n at all. Calling either there would stop the whole panel, so show this app's
+ * English instead until the host is updated.
  */
 function englishOnly(cat: Catalog): Words {
   const find = (key: string): string | undefined => {
@@ -43,15 +46,15 @@ function englishOnly(cat: Catalog): Words {
     ready: Promise.resolve(),
     t,
     has: () => false,
-    language: () => i18n.language?.() ?? 'en',
-    subscribe: (fn) => i18n.subscribe?.(fn) ?? (() => undefined),
-    snapshot: () => i18n.snapshot?.() ?? 0,
+    language: () => hostI18n?.language?.() ?? 'en',
+    subscribe: (fn) => hostI18n?.subscribe?.(fn) ?? (() => undefined),
+    snapshot: () => hostI18n?.snapshot?.() ?? 0,
   };
 }
 
 // The English ships inside the bundle, so a panel mounted by a host always has words to show.
 const words: Words =
-  typeof i18n.forApp === 'function' ? i18n.forApp({ catalogs: { en }, moduleUrl: import.meta.url }) : englishOnly(en as Catalog);
+  typeof hostI18n?.forApp === 'function' ? hostI18n.forApp({ catalogs: { en }, moduleUrl: import.meta.url }) : englishOnly(en as Catalog);
 
 /**
  * For this app's own pages (index.html, admin.html), where the page is ours: start the SDK's language
@@ -61,7 +64,7 @@ const words: Words =
 let started: Promise<void> | undefined;
 export const i18nReady = (): Promise<void> =>
   (started ??= i18n.init().then(() => words.ready).catch(() => undefined));
-export const fmt = i18n.format;
+export const fmt = hostI18n?.format;
 
 const t: T = (key, params) => words.t(key, params);
 
@@ -78,7 +81,7 @@ export function useHostLanguage(lang?: string): boolean {
     let live = true;
     // The host's language is normally set already; this covers a host that only passes the prop.
     void words.ready
-      .then(() => (lang ? i18n.setLanguage(lang.trim()) : undefined))
+      .then(() => (lang ? hostI18n?.setLanguage?.(lang.trim()) : undefined))
       .catch(() => undefined)
       .then(() => live && setReady(true));
     return () => {
