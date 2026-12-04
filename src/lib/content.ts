@@ -33,6 +33,20 @@ export async function translateTexts(collectionId: string, lang: string, texts: 
 }
 
 const swap = (m: Map<string, string>, s: string | undefined | null) => (typeof s === 'string' ? (m.get(s) ?? s) : s);
+const SKIP = new Set(['url', 'id', 'thumbnail', 'image', 'file']);
+/** Every piece of wording inside a richer detail (timeline, quote, facts, transcript, labels), leaving files and addresses alone. */
+function collect(v: unknown, out: string[]): void {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => collect(x, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!SKIP.has(k)) collect(x, out);
+}
+function replace(m: Map<string, string>, v: unknown): unknown {
+  if (typeof v === 'string') return swap(m, v);
+  if (Array.isArray(v)) return v.map((x) => replace(m, x));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, SKIP.has(k) ? x : replace(m, x)]));
+  return v;
+}
+
 const bag = (o: unknown): Record<string, unknown> => (o && typeof o === 'object' && !Array.isArray(o) ? (o as Record<string, unknown>) : {});
 
 /** The exhibits with their name, description and text details in the visitor's language. */
@@ -44,7 +58,7 @@ export async function translateProducts<P extends ExhibitProduct>(collectionId: 
   for (const p of products) {
     if (p.name) names.push(p.name);
     if (p.description) descriptions.push(p.description);
-    for (const v of Object.values(bag(bag(bag(p.data).exhibit).details))) if (typeof v === 'string') details.push(v);
+    for (const v of Object.values(bag(bag(bag(p.data).exhibit).details))) collect(v, details);
   }
   const [n, d, v] = await Promise.all([
     translateTexts(collectionId, lang, names, 'exhibit-name'),
@@ -54,7 +68,7 @@ export async function translateProducts<P extends ExhibitProduct>(collectionId: 
   return products.map((p) => {
     const exhibit = bag(bag(p.data).exhibit);
     const values = bag(exhibit.details);
-    const swapped = Object.fromEntries(Object.entries(values).map(([k, val]) => [k, typeof val === 'string' ? swap(v, val) : val]));
+    const swapped = Object.fromEntries(Object.entries(values).map(([k, val]) => [k, replace(v, val)]));
     return {
       ...p,
       name: swap(n, p.name) ?? p.name,
