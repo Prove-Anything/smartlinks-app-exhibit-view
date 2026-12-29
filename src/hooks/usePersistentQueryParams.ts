@@ -52,6 +52,25 @@ function getAppParams(params: Record<string, string>): Record<string, string> {
   return result;
 }
 
+/**
+ * The context this page was opened with, remembered for as long as the page is loaded. A plain link inside
+ * the app (<NavLink to="/finance">, <Navigate to="/list">) drops the query string, and the app then had no
+ * collection. In memory only: another collection is another page load. Not productId / proofId: an app
+ * moves between those itself.
+ */
+const REMEMBERED_PARAMS = ["collectionId", "appId", "lang", "theme", "dark"];
+const remembered: Record<string, string> = {};
+function rememberContext(params: Record<string, string>) {
+  REMEMBERED_PARAMS.forEach(key => {
+    if (params[key]) remembered[key] = params[key];
+  });
+}
+if (typeof window !== "undefined") {
+  rememberContext(parseAllParams(window.location.search));
+  const openedHash = window.location.hash;
+  if (openedHash.includes("?")) rememberContext(parseAllParams(openedHash.substring(openedHash.indexOf("?"))));
+}
+
 export function usePersistentQueryParams() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -75,9 +94,11 @@ export function usePersistentQueryParams() {
   const fromSite: Record<string, string> = {};
   if (site && typeof site.collectionId === "string" && site.collectionId) fromSite.collectionId = site.collectionId;
   if (site && typeof site.appId === "string" && site.appId) fromSite.appId = site.appId;
-  const allParams = { ...fromSite, ...urlParams };
+  rememberContext(urlParams);
+  const allParams = { ...fromSite, ...remembered, ...urlParams };
   const contextParams = getContextParams(allParams);
-  const urlContextParams = getContextParams(urlParams);
+  // What the app's own links carry on: what the URL has, or had when the page was opened.
+  const urlContextParams = getContextParams({ ...remembered, ...urlParams });
   const appParams = getAppParams(allParams);
 
   // ==========================================================================
