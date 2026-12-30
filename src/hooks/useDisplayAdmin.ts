@@ -27,7 +27,7 @@ const forget = (pathPart: string) => {
 async function adminConfig<T extends object>(opts: { collectionId: string; appId: string; productId?: string }): Promise<T> {
   forget(`/app/${encodeURIComponent(opts.appId)}`);
   try {
-    return ((await SL.appConfiguration.getConfig({ ...opts, admin: true } as never)) ?? {}) as T;
+    return ((await SL.appConfiguration.admin.getConfig(opts)) ?? {}) as T;
   } catch (e) {
     // Never saved: that is the default, not an error.
     if (isNotFound(e)) return {} as T;
@@ -62,7 +62,7 @@ export const useKinds = (collectionId: string | undefined) => {
     queryFn: async () => {
       forget(`/facets/${KIND_FACET}`);
       try {
-        return (await SL.facets.get(collectionId!, KIND_FACET, { includeValues: true } as never)) as { values?: Array<{ key: string; name: string; icon?: string | null }> };
+        return await SL.facets.admin.get(KIND_FACET, { collectionId: collectionId!, includeValues: true });
       } catch (e) {
         // No kind has been added yet.
         if (isNotFound(e)) return null;
@@ -117,8 +117,9 @@ export const useExhibits = (collectionId: string | undefined) =>
   useQuery({
     queryKey: ['smartlinks-app-exhibit-view', 'admin', 'exhibits', collectionId],
     queryFn: async (): Promise<ExhibitProduct[]> => {
-      const res = (await SL.products.query(collectionId!, { query: { schemaType: [SCHEMA_TYPE] }, page: { limit: 200, offset: 0 } } as never, true)) as unknown;
-      const items = Array.isArray(res) ? res : ((res as { items?: unknown[] })?.items ?? []);
+      // One page on purpose: enough to find one to preview with.
+      const res = await SL.products.admin.search({ collectionId: collectionId!, filter: { schemaType: [SCHEMA_TYPE] }, limit: 200 });
+      const items = res.items as unknown;
       return (items as ExhibitProduct[]).filter(isExhibit);
     },
     enabled: !!collectionId,
@@ -186,7 +187,7 @@ export const useAdminProduct = (collectionId: string | undefined, productId: str
     queryFn: async () => {
       // Its facts may have been changed a moment ago, on the Overview screen next door.
       forget(`/products/${encodeURIComponent(productId!)}`);
-      return (await SL.products.get(collectionId!, productId!, true)) as unknown as ExhibitProduct;
+      return (await SL.products.admin.get(productId!, { collectionId: collectionId! })) as unknown as ExhibitProduct;
     },
     enabled: !!collectionId && !!productId,
     retry: (count, e) => !isNotFound(e) && count < 2,
@@ -214,7 +215,7 @@ export const useSaveCollectionDisplay = (collectionId: string | undefined, appId
       if (!collectionId) throw new Error('No collection');
       const current = await adminConfig<CollectionDisplayConfig>({ collectionId, appId });
       const config = change(current);
-      await SL.appConfiguration.setConfig({ collectionId, appId, admin: true, config } as never);
+      await SL.appConfiguration.admin.setConfig({ collectionId, appId, config });
       return config;
     },
     onSuccess: (config) => qc.setQueryData(collectionKey(collectionId, appId), config),
@@ -236,7 +237,7 @@ export const useSaveExhibitDisplay = (collectionId: string | undefined, appId: s
       if (!collectionId || !productId) throw new Error('No exhibit');
       const current = await adminConfig<ExhibitDisplayConfig>({ collectionId, appId, productId });
       const config = change(current);
-      await SL.appConfiguration.setConfig({ collectionId, appId, productId, admin: true, config } as never);
+      await SL.appConfiguration.admin.setConfig({ collectionId, appId, productId, config });
       return config;
     },
     onSuccess: (config) => qc.setQueryData(exhibitKey(collectionId, appId, productId), config),

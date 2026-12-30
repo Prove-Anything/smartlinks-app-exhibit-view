@@ -62,7 +62,7 @@
       }
     },
     "saveWith": {
-      "method": "SL.appConfiguration.setConfig",
+      "method": "SL.appConfiguration.admin.setConfig",
       "scope": "collection",
       "admin": true,
       "note": "The four answers go under `defaults`. setConfig replaces the whole saved value: read it first and keep `kinds` as it is."

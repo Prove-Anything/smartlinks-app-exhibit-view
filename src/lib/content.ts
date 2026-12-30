@@ -17,7 +17,8 @@ export async function translateTexts(collectionId: string, lang: string, texts: 
   const unique = [...new Set(texts.filter(worth))];
   if (!lang || unique.length === 0) return out;
   try {
-    const res = await SL.translations.resolve(collectionId, {
+    const res = await SL.translations.resolve({
+      collectionId,
       targetLanguage: lang,
       contentType: 'text/plain',
       context: { surface: 'exhibit-view', field },

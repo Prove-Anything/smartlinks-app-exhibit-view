@@ -20,8 +20,8 @@ export const useListed = (collectionId: string | undefined, ids: string[]) => {
       const found = new Map<string, ExhibitProduct>();
       for (let i = 0; i < wanted.length; i += AT_A_TIME) {
         const some = wanted.slice(i, i + AT_A_TIME);
-        const res = (await SL.products.query(collectionId!, { query: { productIds: some }, page: { limit: some.length, offset: 0 } } as never)) as unknown;
-        const items = (Array.isArray(res) ? res : ((res as { items?: unknown[] })?.items ?? [])) as ExhibitProduct[];
+        const res = await SL.products.search({ collectionId: collectionId!, filter: { productIds: some }, limit: some.length });
+        const items = res.items as unknown as ExhibitProduct[];
         for (const item of items) if (item && typeof item.id === 'string') found.set(item.id, item);
       }
       return translateProducts(collectionId!, lang, wanted.map((id) => found.get(id)).filter((e): e is ExhibitProduct => !!e && onShow(e)));

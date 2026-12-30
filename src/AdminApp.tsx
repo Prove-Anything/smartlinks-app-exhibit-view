@@ -43,7 +43,7 @@ const AdminRoutes = () => {
   // Let the host (Studio, the assistant) open a screen by name without reloading the page.
   useEffect(() => {
     try {
-      return SL.adminViews.onNavigate(manifest.adminViews as never, (to: { path: string }) => go(to.path));
+      return SL.adminViews.onNavigate(manifest.adminViews as SL.AdminView[], (to) => go(to.path));
     } catch {
       return undefined; // an SDK without admin views: the host reloads the frame instead
     }
