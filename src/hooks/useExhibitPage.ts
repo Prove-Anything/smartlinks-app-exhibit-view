@@ -18,9 +18,9 @@ const statusOf = (e: unknown): number | undefined => {
 export const isNotFound = (e: unknown): boolean => statusOf(e) === 404;
 
 /** A config nobody has saved yet is the default, not an error. */
-export async function configOrEmpty<T extends object>(opts: { collectionId: string; appId: string; productId?: string; admin?: boolean }): Promise<T> {
+export async function configOrEmpty<T extends object>(opts: { collectionId: string; appId: string; productId?: string }): Promise<T> {
   try {
-    return ((await SL.appConfiguration.getConfig(opts as never)) ?? {}) as T;
+    return ((await SL.appConfiguration.getConfig(opts)) ?? {}) as T;
   } catch (e) {
     if (isNotFound(e)) return {} as T;
     throw e;
@@ -55,7 +55,7 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
   const productQ = useQuery({
     queryKey: ['smartlinks-app-exhibit-view', 'product', collectionId, productId, lang],
     queryFn: async () => {
-      const found = (await SL.products.get(collectionId!, productId!)) as unknown as ExhibitProduct;
+      const found = (await SL.products.get(productId!, { collectionId: collectionId! })) as unknown as ExhibitProduct;
       return (await translateProducts(collectionId!, lang, [found]))[0];
     },
     enabled: on,
@@ -93,7 +93,7 @@ export function useExhibitPage(collectionId: string | undefined, productId: stri
   const kindNameQ = useQuery({
     queryKey: ['smartlinks-app-exhibit-view', 'kind-name', collectionId, kind?.key, lang],
     queryFn: async () => {
-      const name = kind!.name ?? ((await SL.facets.publicGetValue(collectionId!, KIND_FACET, kind!.key)) as { item?: { name?: string } } | undefined)?.item?.name;
+      const name = kind!.name ?? ((await SL.facets.getValue(kind!.key, { collectionId: collectionId!, facetKey: KIND_FACET })) as { item?: { name?: string } } | undefined)?.item?.name;
       return name ? ((await translateTexts(collectionId!, lang, [name], 'kind-name')).get(name) ?? name) : null;
     },
     enabled: on && exhibit && !!kind,

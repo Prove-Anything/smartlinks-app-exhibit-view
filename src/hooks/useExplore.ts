@@ -19,15 +19,17 @@ export const MOST_EXHIBITS = 600;
 
 interface QueryPage {
   items: ExhibitProduct[];
-  hasMore: boolean;
+  /** Where the next page starts, or null on the last one. */
+  nextCursor: string | null;
 }
 
-/** One page of exhibits. `query` narrows it (a kind, some ids). */
-export async function exhibitsPage(collectionId: string, query: Record<string, unknown>, limit: number, offset = 0): Promise<QueryPage> {
-  const res = (await SL.products.query(collectionId, { query: { schemaType: [SCHEMA_TYPE], ...query }, page: { limit, offset } } as never)) as unknown;
-  const items = (Array.isArray(res) ? res : ((res as { items?: unknown[] })?.items ?? [])) as ExhibitProduct[];
-  const hasMore = !Array.isArray(res) && items.length > 0 && !!(res as { page?: { hasMore?: boolean } })?.page?.hasMore;
-  return { items: items.filter(isExhibit), hasMore };
+type SearchFilter = NonNullable<Parameters<typeof SL.products.search>[0]['filter']>;
+
+/** One page of exhibits. `filter` narrows it (a kind, some ids). */
+export async function exhibitsPage(collectionId: string, filter: SearchFilter, limit: number, cursor?: string): Promise<QueryPage> {
+  const res = await SL.products.search({ collectionId, filter: { schemaType: [SCHEMA_TYPE], ...filter }, limit, cursor });
+  const items = res.items as unknown as ExhibitProduct[];
+  return { items: items.filter(isExhibit), nextCursor: res.nextCursor };
 }
 
 /** Every exhibit, up to MOST_EXHIBITS. `more` says the collection has more than that. */
@@ -37,11 +39,14 @@ export const useAllExhibits = (collectionId: string | undefined) => {
     queryKey: ['smartlinks-app-exhibit-view', 'explore', 'exhibits', collectionId, lang],
     queryFn: async () => {
       const exhibits: ExhibitProduct[] = [];
+      let cursor: string | undefined;
       let more = true;
-      for (let offset = 0; more && offset < MOST_EXHIBITS; offset += PAGE) {
-        const page = await exhibitsPage(collectionId!, {}, PAGE, offset);
+      // Page by page, stopping at MOST_EXHIBITS.
+      for (let read = 0; more && read < MOST_EXHIBITS; read += PAGE) {
+        const page = await exhibitsPage(collectionId!, {}, PAGE, cursor);
         exhibits.push(...page.items);
-        more = page.hasMore;
+        cursor = page.nextCursor ?? undefined;
+        more = !!cursor;
       }
       return { exhibits: await translateProducts(collectionId!, lang, exhibits), more };
     },
@@ -70,8 +75,8 @@ export function useKindsPublic(collectionId: string | undefined) {
     queryKey: ['smartlinks-app-exhibit-view', 'kinds', collectionId, lang],
     queryFn: async () => {
       try {
-        const res = (await SL.facets.publicListValues(collectionId!, KIND_FACET)) as { items?: Array<{ key?: string; name?: string; icon?: string | null }> } | undefined;
-        return await translateNames(collectionId!, lang, res?.items ?? [], 'kind-name');
+        const values = await SL.all((cursor) => SL.facets.listValues({ collectionId: collectionId!, facetKey: KIND_FACET, limit: 200, cursor }));
+        return await translateNames(collectionId!, lang, values, 'kind-name');
       } catch (e) {
         // No kind has been added yet.
         if (isNotFound(e)) return [];
@@ -94,7 +99,7 @@ export function useKindsPublic(collectionId: string | undefined) {
   const kinds = useMemo<KindInfo[]>(
     () =>
       (valuesQ.data ?? [])
-        .filter((v): v is { key: string; name?: string; icon?: string | null } => !!v && typeof v.key === 'string' && !!v.key)
+        .filter((v) => !!v && typeof v.key === 'string' && !!v.key)
         // A kind with no name can't be shown: its key is never put on screen.
         .filter((v) => typeof v.name === 'string' && !!v.name.trim())
         .map((v) => ({
@@ -124,10 +129,8 @@ export const useKindCounts = (collectionId: string | undefined) =>
     queryKey: ['smartlinks-app-exhibit-view', 'kind-counts', collectionId],
     queryFn: async (): Promise<Record<string, number> | null> => {
       try {
-        const res = (await SL.facets.publicQuery(collectionId!, { facetKeys: [KIND_FACET], query: { schemaType: [SCHEMA_TYPE] } } as never)) as
-          | { buckets?: Array<{ facetKey?: string; valueKey?: string; count?: number }> }
-          | undefined;
-        if (!Array.isArray(res?.buckets)) return null;
+        const res = await SL.facets.counts({ collectionId: collectionId!, facetKeys: [KIND_FACET], filter: { schemaType: [SCHEMA_TYPE] } });
+        if (!Array.isArray(res.buckets)) return null;
         const counts: Record<string, number> = {};
         for (const b of res.buckets) if (b?.facetKey === KIND_FACET && typeof b.valueKey === 'string') counts[b.valueKey] = Number(b.count) || 0;
         return counts;
@@ -146,11 +149,9 @@ export const usePlaces = (collectionId: string | undefined) => {
   return useQuery({
     queryKey: ['smartlinks-app-exhibit-view', 'places', collectionId, lang],
     queryFn: async (): Promise<Place[]> => {
-      const res = (await SL.containers.publicList(collectionId!, { containerType: PLACE_TYPE, limit: 500 } as never)) as
-        | { containers?: Array<{ id?: string; containerType?: string; name?: string; ref?: string; description?: string; parentContainerId?: string; deletedAt?: unknown }> }
-        | undefined;
-      const places = (res?.containers ?? [])
-        .filter((c) => !!c && typeof c.id === 'string' && c.containerType === PLACE_TYPE && !c.deletedAt)
+      const found = await SL.all((cursor) => SL.containers.list({ collectionId: collectionId!, containerType: PLACE_TYPE, limit: 200, cursor }));
+      const places = found
+        .filter((c) => !!c && typeof c.id === 'string' && c.containerType === PLACE_TYPE)
         .map((c) => ({
           id: c.id!,
           // Its name, or the business's own label for it. Never its id.
@@ -175,8 +176,8 @@ export function usePlaceProductIds(collectionId: string | undefined, placeIds: s
     queries: placeIds.map((id) => ({
       queryKey: ['smartlinks-app-exhibit-view', 'place-items', collectionId, id],
       queryFn: async (): Promise<string[]> => {
-        const res = (await SL.containers.publicListItems(collectionId!, id, { limit: 500 })) as { items?: Array<{ productId?: string; removedAt?: unknown }> } | undefined;
-        return (res?.items ?? []).filter((i) => !!i && !i.removedAt && typeof i.productId === 'string').map((i) => i.productId!);
+        const items = await SL.all((cursor) => SL.containers.listItems({ collectionId: collectionId!, containerId: id, limit: 200, cursor }));
+        return items.filter((i) => !!i && !i.removedAt && typeof i.productId === 'string').map((i) => i.productId!);
       },
       enabled: !!collectionId,
       retry: 1,

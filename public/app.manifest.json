@@ -6,7 +6,7 @@
     "version": "0.6.4",
     "platformRevision": "R5",
     "moduleFormat": "dual",
-    "sharedDependencies": "v7",
+    "sharedDependencies": "v8",
     "cssBaseline": "v1",
     "respectsHostTheme": true,
     "themeTokens": "v1",
