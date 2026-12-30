@@ -39,7 +39,7 @@ Rules the page follows:
 
 ## What it saves (its own settings)
 
-Collection level, `SL.appConfiguration.getConfig/setConfig({ collectionId, appId })`:
+Collection level, read and saved with `SL.appConfiguration.admin.getConfig` and `admin.setConfig({ collectionId, appId })`:
 
 ```json
 {
@@ -84,22 +84,21 @@ Tapping one opens that exhibit, and its page offers the way back ("Back to East 
 
 ## Changing settings for someone
 
-- Always pass `admin: true`.
+- Use the business's calls, under `SL.appConfiguration.admin`.
 - `setConfig` replaces the whole saved value. Read it first, change the one part, save it all back.
 - After a save, call `SL.invalidateCache()` for that address before reading again: the SDK caches reads.
-- A value that has never been saved comes back as "not found". Treat that as `{}`.
+- A value that has never been saved comes back as `{}`.
 - To put an exhibit back to the usual way, save `{ "display": {} }` for it.
 - Use the detail's `label` when talking to people, never its `key`.
 
 Example: "show the medium at the top for artworks".
 
 ```typescript
-const current = await SL.appConfiguration.getConfig({ collectionId, appId, admin: true }).catch(() => ({}));
+const current = await SL.appConfiguration.admin.getConfig({ collectionId, appId });
 const artwork = current.kinds?.artwork ?? {};
-await SL.appConfiguration.setConfig({
+await SL.appConfiguration.admin.setConfig({
   collectionId,
   appId,
-  admin: true,
   config: {
     ...current,
     kinds: { ...current.kinds, artwork: { ...artwork, featured: [...(artwork.featured ?? ['artist', 'dateMade']), 'medium'].slice(0, 4) } },

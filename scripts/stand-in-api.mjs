@@ -412,7 +412,7 @@ const send = (res, status, body, type = 'application/json') => {
   });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 };
-const notFound = (res, what) => send(res, 404, { code: 404, errorCode: 'NOT_FOUND', message: `${what} not found` });
+const notFound = (res, what) => send(res, 404, { error: { code: 'NOT_FOUND', message: `${what} not found` } });
 const readBody = (req) => new Promise((resolve) => {
   let raw = '';
   req.on('data', (c) => (raw += c));
@@ -420,10 +420,17 @@ const readBody = (req) => new Promise((resolve) => {
 });
 const publicProduct = ({ admin, ...rest }) => rest; // eslint-disable-line no-unused-vars
 
-/** The products a query matches: by type, by words in the name or description, by ids, by a facet's value. */
-function matching(query = {}) {
+/** One page of a list, as the API answers it. The cursor here is just the place to carry on from. */
+function pageOf(all, limit, cursor) {
+  const size = Math.max(1, Math.min(200, Number(limit) || 50));
+  const from = Math.max(0, Number(cursor) || 0);
+  return { items: all.slice(from, from + size), nextCursor: from + size < all.length ? String(from + size) : null, count: all.length };
+}
+
+/** The products a search matches: by type, by words in the name or description, by ids, by a facet's value. */
+function matching({ q, filter: query = {} } = {}) {
   const types = Array.isArray(query?.schemaType) ? query.schemaType.map((t) => String(t).toLowerCase()) : null;
-  const search = String(query?.search ?? '').trim().toLowerCase();
+  const search = String(q ?? '').trim().toLowerCase();
   const ids = Array.isArray(query?.productIds) ? query.productIds : null;
   const facetEquals = query?.facetEquals && typeof query.facetEquals === 'object' ? Object.entries(query.facetEquals) : [];
   return [...products.values()].filter((p) =>
@@ -450,23 +457,20 @@ createServer(async (req, res) => {
   if (collectionId !== COLLECTION) return notFound(res, 'Collection');
 
   // Products
-  let r = rest.match(/^\/products\/query$/);
+  let r = rest.match(/^\/products\/search$/);
   if (r && req.method === 'POST') {
     const body = await readBody(req);
     // A list that can't be read, for checking what the page says then (the exhibit "view-north" lists it).
-    if (Array.isArray(body?.query?.productIds) && body.query.productIds.includes('always-fails')) {
-      return send(res, 500, { code: 500, message: 'stand-in: this list always fails' });
+    if (Array.isArray(body?.filter?.productIds) && body.filter.productIds.includes('always-fails')) {
+      return send(res, 500, { error: { code: 'SERVER_ERROR', message: 'stand-in: this list always fails' } });
     }
-    const all = matching(body?.query);
-    const limit = Math.max(1, Math.min(200, Number(body?.page?.limit) || 50));
-    const offset = Math.max(0, Number(body?.page?.offset) || 0);
-    const items = all.slice(offset, offset + limit).map((p) => (admin ? p : publicProduct(p)));
-    return send(res, 200, { items, page: { limit, offset, returned: items.length, total: all.length, hasMore: offset + limit < all.length } });
+    const page = pageOf(matching(body), body?.limit, body?.cursor);
+    return send(res, 200, { ...page, items: page.items.map((p) => (admin ? p : publicProduct(p))) });
   }
   r = rest.match(/^\/products\/([^/]+)$/);
   if (r && req.method === 'GET') {
     // "broken" always fails, to see what the page says when the product can't be read.
-    if (r[1] === 'broken') return send(res, 500, { code: 500, message: 'Stand-in: this one always fails' });
+    if (r[1] === 'broken') return send(res, 500, { error: { code: 'SERVER_ERROR', message: 'Stand-in: this one always fails' } });
     const p = products.get(r[1]);
     return p ? send(res, 200, admin ? p : publicProduct(p)) : notFound(res, 'Product');
   }
@@ -482,18 +486,18 @@ createServer(async (req, res) => {
   if (r && req.method === 'GET') {
     if (r[1] !== kindFacet.key) return notFound(res, 'Facet');
     const { values, ...facet } = kindFacet;
-    return send(res, 200, { facet, items: values });
+    return send(res, 200, { facet, ...pageOf(values, url.searchParams.get('limit'), url.searchParams.get('cursor')) });
   }
   // How many products have each value, among the products a query matches.
   r = rest.match(/^\/facets\/query$/);
   if (r && req.method === 'POST') {
     const body = await readBody(req);
-    const matched = matching(body?.query);
+    const matched = matching(body);
     const counts = new Map();
     for (const p of matched) for (const v of [].concat(p.facets?.[kindFacet.key] ?? [])) counts.set(v, (counts.get(v) ?? 0) + 1);
     const { values, ...facet } = kindFacet;
     const buckets = values.filter((v) => counts.has(v.key)).map((v) => ({ facetKey: facet.key, valueKey: v.key, name: v.name, count: counts.get(v.key) }));
-    return send(res, 200, { items: [{ facet, values }], buckets, meta: { matchedProducts: matched.length } });
+    return send(res, 200, { items: [{ facet, values }], nextCursor: null, buckets, meta: { matchedProducts: matched.length } });
   }
   r = rest.match(/^\/facets\/([^/]+)\/values\/([^/]+)$/);
   if (r && req.method === 'GET') {
@@ -507,7 +511,7 @@ createServer(async (req, res) => {
   if (r && req.method === 'GET') {
     const type = url.searchParams.get('containerType');
     const list = places.filter((c) => (!type || c.containerType === type) && (admin || c.metadata?.publicListing !== false));
-    return send(res, 200, { containers: list });
+    return send(res, 200, pageOf(list, url.searchParams.get('limit'), url.searchParams.get('cursor')));
   }
   r = rest.match(/^\/containers\/([^/]+)$/);
   if (r && req.method === 'GET') {
@@ -517,25 +521,25 @@ createServer(async (req, res) => {
   r = rest.match(/^\/containers\/([^/]+)\/items$/);
   if (r && req.method === 'GET') {
     // "room-broken" always fails, to see what Explore says when a place can't be read.
-    if (r[1] === 'room-broken') return send(res, 500, { errorText: 'Stand-in: this one always fails' });
-    return places.some((x) => x.id === r[1]) ? send(res, 200, { items: placeItems(r[1]) }) : notFound(res, 'Container');
+    if (r[1] === 'room-broken') return send(res, 500, { error: { code: 'SERVER_ERROR', message: 'Stand-in: this one always fails' } });
+    return places.some((x) => x.id === r[1]) ? send(res, 200, pageOf(placeItems(r[1]), url.searchParams.get('limit'), url.searchParams.get('cursor'))) : notFound(res, 'Container');
   }
 
   // App config: the collection's, or one product's
   r = rest.match(/^(?:\/product\/([^/]+))?\/app\/([^/]+)$/);
   if (r) {
     const key = r[1] ? `${r[2]}/${r[1]}` : r[2];
-    if (req.method === 'GET') return configs.has(key) ? send(res, 200, configs.get(key)) : notFound(res, 'Config');
+    if (req.method === 'GET') return send(res, 200, configs.get(key) ?? {});
     if (req.method === 'POST') {
-      if (!admin) return send(res, 403, { code: 403, errorCode: 'NOT_AUTHORIZED', message: 'Only an admin can save settings' });
+      if (!admin) return send(res, 403, { error: { code: 'NOT_AUTHORIZED', message: 'Only an admin can save settings' } });
       const body = await readBody(req);
       configs.set(key, body);
       return send(res, 200, body);
     }
     if (req.method === 'DELETE') {
-      if (!admin) return send(res, 403, { code: 403, errorCode: 'NOT_AUTHORIZED', message: 'Only an admin can remove settings' });
+      if (!admin) return send(res, 403, { error: { code: 'NOT_AUTHORIZED', message: 'Only an admin can remove settings' } });
       configs.delete(key);
-      return send(res, 200, {});
+      return send(res, 200, { id: r[2], deleted: true });
     }
   }
 
