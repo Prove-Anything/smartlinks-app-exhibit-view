@@ -6,3 +6,57 @@
 
 @source "../components/exhibit";
 @source ".";
+
+/*
+ * Style support (widgets.md): the colours and corners a host may set on a panel's box. Every rule is
+ * for a panel only (.ev-panel), so the screens that share these pieces don't change. With nothing set,
+ * each falls back to the theme.
+ *
+ * The --ev-* values below exist only when the host has chosen the thing they come from (a var() with
+ * nothing to read makes the property invalid, so its fallback is used).
+ */
+.exhibit-view.ev-panel {
+  --ev-theme-accent: var(--sl-color-accent, hsl(var(--primary)));
+  --ev-theme-text: var(--sl-color-fg, hsl(var(--foreground)));
+  --ev-accent-now: var(--sl-widget-accent, var(--ev-theme-accent));
+  /* A chosen text colour sits on the host's own background, so the tiles stop painting theirs. */
+  --ev-clear: color-mix(in srgb, var(--sl-widget-text) 0%, transparent);
+  /* A chosen accent fills the icon discs, and words beside them stay in the text colour (readable). */
+  --ev-fill: var(--sl-widget-accent);
+  --ev-on-fill: color-mix(in srgb, var(--sl-widget-accent) 0%, var(--sl-widget-accent-contrast, var(--sl-color-on-accent, #ffffff)));
+  --ev-fill-label: color-mix(in srgb, var(--sl-widget-accent) 0%, var(--sl-widget-text, var(--ev-theme-text)));
+}
+.exhibit-view.ev-panel .ev-round,
+.exhibit-view.ev-panel .ev-card,
+.exhibit-view.ev-panel .ev-card-blank {
+  border-radius: var(--sl-widget-radius, var(--sl-radius-lg, var(--radius)));
+}
+.exhibit-view.ev-panel .ev-round-pill {
+  border-radius: var(--sl-widget-radius, 9999px);
+}
+.exhibit-view.ev-panel .ev-tile,
+.exhibit-view.ev-panel .ev-card {
+  background-color: var(--ev-clear, var(--sl-color-surface-raised, hsl(var(--card))));
+  color: var(--sl-widget-text, var(--ev-theme-text));
+}
+.exhibit-view.ev-panel .ev-card-name {
+  color: var(--sl-widget-text, var(--ev-theme-text));
+}
+.exhibit-view.ev-panel .ev-more {
+  color: var(--ev-fill-label, var(--sl-widget-text, var(--ev-theme-accent)));
+}
+.exhibit-view.ev-panel .ev-icon {
+  color: var(--ev-accent-now);
+}
+.exhibit-view.ev-panel .ev-disc {
+  background-color: var(--ev-fill, color-mix(in oklab, var(--ev-theme-accent) 10%, transparent));
+  color: var(--ev-on-fill, var(--ev-theme-accent));
+}
+.exhibit-view.ev-panel .ev-tile:hover,
+.exhibit-view.ev-panel .ev-more:hover,
+.exhibit-view.ev-panel button.ev-card:hover {
+  border-color: color-mix(in oklab, var(--ev-accent-now) 60%, transparent);
+}
+.exhibit-view.ev-panel button:focus-visible {
+  --tw-ring-color: var(--ev-accent-now);
+}

@@ -99,6 +99,7 @@
     "components": [
       {
         "name": "ExploreByKind",
+        "styleSupport": { "accent": true, "text": true, "background": "transparent" },
         "description": "Explore by kind: a strip of the kinds of exhibit that have something in them. Tapping one opens Explore narrowed to it. Shown only where the host can open Explore.",
         "sizes": [
           "compact",
@@ -120,6 +121,7 @@
       },
       {
         "name": "ExhibitsOnShow",
+        "styleSupport": { "accent": true, "text": true, "background": "transparent" },
         "description": "On show: a few exhibits that are on show, as a row to swipe through. Tapping one opens it; the row ends in \"See all\" where the host can open Explore.",
         "sizes": [
           "compact",

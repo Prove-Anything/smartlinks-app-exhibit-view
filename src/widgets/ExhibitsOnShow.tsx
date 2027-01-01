@@ -73,11 +73,11 @@ const Row = ({ props, t, lang, links }: { props: ExhibitsOnShowProps } & PanelTo
             type="button"
             onClick={() => open(links, 'browse', kind ? { kind } : undefined)}
             className={cn(
-              'flex h-full min-h-24 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-background p-2 text-xs font-medium text-primary transition-colors hover:border-primary/60',
+              'ev-round ev-more flex h-full min-h-24 w-full flex-col items-center justify-center gap-2 border border-dashed border-border p-2 text-xs font-medium transition-colors',
               FOCUS,
             )}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10">
+            <span className="ev-disc flex h-9 w-9 items-center justify-center rounded-full">
               <ArrowRight className="h-5 w-5" aria-hidden />
             </span>
             {t('panel.seeAll')}

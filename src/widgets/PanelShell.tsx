@@ -35,7 +35,7 @@ export const PanelShell = ({ props, children }: { props: PanelProps; children: (
   const links = asLinks(props.links);
   if (!ready) return null;
   return (
-    <div className={['exhibit-view', props.className].filter(Boolean).join(' ')}>
+    <div className={['exhibit-view', 'ev-panel', props.className].filter(Boolean).join(' ')}>
       <QueryClientProvider client={panelQueryClient}>
         <Quiet>{children({ t, lang, links })}</Quiet>
       </QueryClientProvider>
@@ -45,7 +45,7 @@ export const PanelShell = ({ props, children }: { props: PanelProps; children: (
 
 /** The row a panel's tiles sit in: it scrolls sideways under a thumb, and never widens the page. */
 export const PanelRow = ({ label, children }: { label?: string; children: ReactNode }) => (
-  <ul aria-label={label} className="m-0 flex list-none gap-2.5 overflow-x-auto p-0 pb-3 [scrollbar-width:thin]">
+  <ul aria-label={label} className="-m-1 flex list-none gap-2.5 overflow-x-auto p-1 [scrollbar-width:thin]">
     {children}
   </ul>
 );

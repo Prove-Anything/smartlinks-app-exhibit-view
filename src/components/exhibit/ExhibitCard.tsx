@@ -55,7 +55,7 @@ export const ExhibitCard = ({ product, kind, settings, lang, t, onOpen, showKind
         {showKind && settings.showKind && kind && !small && (
           <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-muted-foreground">{kind.name}</span>
         )}
-        <span className={cn('font-semibold leading-snug text-foreground', small ? 'line-clamp-2 text-xs' : 'text-sm')}>{name}</span>
+        <span className={cn('ev-card-name font-semibold leading-snug text-foreground', small ? 'line-clamp-2 text-xs' : 'text-sm')}>{name}</span>
         {line && !small && <span className="truncate text-xs text-muted-foreground">{line}</span>}
         {away && (
           <span className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
@@ -67,7 +67,7 @@ export const ExhibitCard = ({ product, kind, settings, lang, t, onOpen, showKind
     </>
   );
 
-  const shape = cn('flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card text-left', className);
+  const shape = cn('ev-card flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card text-left', className);
   if (!onOpen) return <div className={shape}>{body}</div>;
   return (
     <button
@@ -85,7 +85,7 @@ export const ExhibitCard = ({ product, kind, settings, lang, t, onOpen, showKind
 
 /** A card's shape while the exhibits are being read. */
 export const ExhibitCardSkeleton = ({ small }: { small?: boolean }) => (
-  <div className="flex h-full w-full animate-pulse flex-col overflow-hidden rounded-lg border border-border" aria-hidden>
+  <div className="ev-card-blank flex h-full w-full animate-pulse flex-col overflow-hidden rounded-lg border border-border" aria-hidden>
     <div className={cn('w-full bg-muted', small ? 'aspect-square' : 'aspect-[4/3]')} />
     <div className={cn('flex flex-col gap-2', small ? 'p-2' : 'p-3')}>
       <div className="h-3 w-3/4 rounded bg-muted" />

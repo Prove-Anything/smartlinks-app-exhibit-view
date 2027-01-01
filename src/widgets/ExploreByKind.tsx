@@ -21,7 +21,7 @@ const Strip = ({ props, t, links }: { props: PanelProps } & PanelTools) => {
     return (
       <div className="flex gap-2.5 overflow-hidden" role="status" aria-label={t('state.loading')}>
         {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className={cn('shrink-0 animate-pulse rounded-lg bg-muted', compact ? 'h-9 w-24 rounded-full' : 'h-20 w-24')} />
+          <div key={i} className={cn('shrink-0 animate-pulse bg-muted', compact ? 'ev-round-pill h-9 w-24' : 'ev-round h-20 w-24')} />
         ))}
       </div>
     );
@@ -36,14 +36,14 @@ const Strip = ({ props, t, links }: { props: PanelProps } & PanelTools) => {
         type="button"
         onClick={onClick}
         className={cn(
-          'border border-border bg-card text-foreground transition-colors hover:border-primary/60',
+          'ev-tile border border-border transition-colors',
           FOCUS,
           compact
-            ? 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm'
-            : 'flex h-full w-24 flex-col items-center gap-1.5 rounded-lg px-2 py-2.5 text-center',
+            ? 'ev-round-pill inline-flex h-9 items-center gap-1.5 px-3 text-sm'
+            : 'ev-round flex h-full w-24 flex-col items-center gap-1.5 px-2 py-2.5 text-center',
         )}
       >
-        <span className={cn('flex shrink-0 items-center justify-center text-primary', !compact && 'h-9 w-9 rounded-full bg-primary/10')}>{icon}</span>
+        <span className={cn('flex shrink-0 items-center justify-center', compact ? 'ev-icon' : 'ev-disc h-9 w-9 rounded-full')}>{icon}</span>
         <span className={cn(compact ? 'whitespace-nowrap' : 'line-clamp-2 text-xs font-medium leading-tight')}>{name}</span>
       </button>
     </li>
