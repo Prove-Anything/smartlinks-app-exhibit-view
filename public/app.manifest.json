@@ -10,7 +10,7 @@
     "cssBaseline": "v1",
     "respectsHostTheme": true,
     "themeTokens": "v1",
-    "appId": "smartlinks-app-exhibit-view",
+    "appId": "exhibit-view",
     "globals": {
       "registry": "__SMARTLINKS__",
       "widgets": "SmartLinksWidgets__smartlinksAppExhibitView",
