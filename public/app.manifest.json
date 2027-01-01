@@ -3,7 +3,7 @@
   "meta": {
     "name": "Visitor page",
     "description": "What a visitor sees of a collection's exhibits: one exhibit's page (its picture and gallery, name, short description and the details its kind has), Explore (every exhibit by kind, by place or by searching) and panels for a home page. Display settings per kind of exhibit, and per exhibit.",
-    "version": "0.6.7",
+    "version": "0.6.8",
     "platformRevision": "R5",
     "moduleFormat": "dual",
     "sharedDependencies": "v8",
@@ -99,7 +99,11 @@
     "components": [
       {
         "name": "ExploreByKind",
-        "styleSupport": { "accent": true, "text": true, "background": "transparent" },
+        "styleSupport": {
+          "accent": true,
+          "text": true,
+          "background": "transparent"
+        },
         "description": "Explore by kind: a strip of the kinds of exhibit that have something in them. Tapping one opens Explore narrowed to it. Shown only where the host can open Explore.",
         "sizes": [
           "compact",
@@ -121,7 +125,11 @@
       },
       {
         "name": "ExhibitsOnShow",
-        "styleSupport": { "accent": true, "text": true, "background": "transparent" },
+        "styleSupport": {
+          "accent": true,
+          "text": true,
+          "background": "transparent"
+        },
         "description": "On show: a few exhibits that are on show, as a row to swipe through. Tapping one opens it; the row ends in \"See all\" where the host can open Explore.",
         "sizes": [
           "compact",
@@ -197,6 +205,58 @@
             "link"
           ]
         }
+      }
+    ]
+  },
+  "docs": {
+    "pages": [
+      {
+        "file": "docs/index.md",
+        "title": "Visitor page",
+        "description": "What the app is for, who uses it and what to do first.",
+        "audience": "team"
+      },
+      {
+        "file": "docs/setup.md",
+        "title": "Setting up",
+        "description": "Get your exhibits' pages looking the way you want.",
+        "audience": "admin"
+      },
+      {
+        "file": "docs/kinds.md",
+        "title": "Every kind, and one kind",
+        "description": "Choose how pages look for all exhibits and for each kind.",
+        "audience": "admin"
+      },
+      {
+        "file": "docs/one-exhibit.md",
+        "title": "One exhibit",
+        "description": "Give a single exhibit its own look.",
+        "audience": "team"
+      },
+      {
+        "file": "docs/settings.md",
+        "title": "Settings",
+        "description": "Every design choice and what it does.",
+        "audience": "admin"
+      },
+      {
+        "file": "docs/visitors.md",
+        "title": "What visitors see",
+        "description": "Exhibit pages, Explore, buttons and languages.",
+        "audience": "team"
+      },
+      {
+        "file": "docs/panels.md",
+        "title": "Home page panels",
+        "description": "Put Explore by kind or On show on your home page.",
+        "audience": "admin"
+      },
+      {
+        "file": "docs/troubleshooting.md",
+        "title": "If something looks wrong",
+        "description": "Why something is missing and how to put it right.",
+        "audience": "team"
       }
     ]
   }
